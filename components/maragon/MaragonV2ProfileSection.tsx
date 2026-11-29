@@ -319,9 +319,11 @@ export const MaragonV2SectionView: React.FC<{ frame: SevenPointFrameView }> = ({
           </p>
         </div>
         <div className="text-[13.5px] leading-relaxed lg:border-l lg:pl-6" style={{ color: '#4A5366', borderColor: RULE }}>
-          <p>
+          <p data-calibration-note={frame.fivePointMean ? '5' : '7'}>
             <b style={{ color: NAVY }}>Vetëm brez, kurrë numër / Band only, never a number.</b>{' '}
-            Gjatë kalibrimit: mesatarja me peshë të barabartë e 5 pikave / during calibration: equal-weight mean of 5 points
+            {frame.fivePointMean
+              ? 'Gjatë kalibrimit: mesatarja me peshë të barabartë e 5 pikave / during calibration: equal-weight mean of 5 points'
+              : 'Mesatarja me peshë të barabartë e 7 pikave / equal-weight mean of 7 points'}
           </p>
           <div className="my-2.5 flex flex-wrap gap-2">
             {SEVEN_POINT_CORE.map((code) => {

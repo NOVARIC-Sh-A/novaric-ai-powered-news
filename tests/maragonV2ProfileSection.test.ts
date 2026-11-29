@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MaragonSevenAxisGraph, MaragonV2ProfileSection, MaragonV2SectionView } from '../components/maragon/MaragonV2ProfileSection';
 import { MaragonPresenterProfilePage } from '../components/maragon/MaragonPresenterProfilePage';
+import { ProfileHeaderPhoto, portraitInitials } from '../components/maragon/MediaPortrait';
 import { mediaProfilesData } from '../data/mediaProfiles';
 import {
   blankSevenPoints,
@@ -132,6 +133,12 @@ test('Fevziu profile section is bands only, with two draft points and an unasses
   const later = renderToStaticMarkup(React.createElement(MaragonV2ProfileSection, { profileId: 'vip_m1', now: AFTER }));
   assert.match(later, /data-overall-band="none"/);
   assert.match(later, /2 nga 7 pika të vlerësuara · 2 of 7 points scored/);
+  assert.match(html, /data-calibration-note="5"/);
+  assert.match(html, /Gjatë kalibrimit: mesatarja me peshë të barabartë e 5 pikave \/ during calibration: equal-weight mean of 5 points/);
+  assert.match(later, /data-calibration-note="7"/);
+  assert.match(later, /Mesatarja me peshë të barabartë e 7 pikave \/ equal-weight mean of 7 points/);
+  assert.doesNotMatch(later, /Gjatë kalibrimit/);
+  assert.doesNotMatch(later, /equal-weight mean of 5 points/);
 });
 
 test('a profile with no scores stays not assessed on every point and both comparison levels', () => {
@@ -162,6 +169,39 @@ test('the profile page heading is MARAGON v2.0', () => {
   }));
   assert.match(html, /Vlerësimi MARAGON<sup aria-hidden="true" class="registered-mark">®<\/sup> v2\.0/);
   assert.match(html, /data-maragon-v2="true"/);
+  assert.match(html, /data-profile-who="true"/);
+  assert.match(html, /data-profile-header-photo="image"/);
+  assert.match(html, /src="\/media-personalities\/portraits\/blendi-fevziu-450x600\.jpg"/);
+  assert.match(html, /«Opinion», TV Klan · Profili i personalitetit mediatik \/ Media personality profile/);
+  assert.match(html, /font-size:\s*40px/);
+  assert.match(html, /letter-spacing:\s*-0\.01em/);
+  assert.match(html, /#5B6478/);
+  assert.doesNotMatch(html, /media-portrait__disc/);
+  assert.doesNotMatch(html, /DRAFT — i brendshëm/);
   assert.doesNotMatch(html, /Vlerësimi MARAGON® v1\.0|MARAGON® v1\.0 assessment/);
   assert.doesNotMatch(html, /Vlerësimi MARAGON<sup[^>]*>®<\/sup> v1\.0/);
+});
+
+test('a missing profile photo shows initials on navy instead of an empty disc', () => {
+  assert.equal(portraitInitials('Blendi FEVZIU'), 'BF');
+  assert.equal(portraitInitials('Grida DUMA'), 'GD');
+  const missing = renderToStaticMarkup(React.createElement(ProfileHeaderPhoto, { src: null, alt: 'Blendi FEVZIU' }));
+  assert.match(missing, /data-profile-header-photo="initials"/);
+  assert.match(missing, /<div class="profile-header-photo__initials"/);
+  assert.match(missing, />BF</);
+  assert.match(missing, /background:\s*#30384B/);
+  assert.match(missing, /border-radius:\s*50%/);
+  assert.doesNotMatch(missing, /<img/);
+  assert.doesNotMatch(missing, /media-portrait__disc/);
+  const shown = renderToStaticMarkup(React.createElement(ProfileHeaderPhoto, {
+    src: '/media-personalities/portraits/blendi-fevziu-450x600.jpg',
+    alt: 'Blendi FEVZIU',
+    objectPosition: '50% 30%',
+  }));
+  assert.match(shown, /data-profile-header-photo="image"/);
+  assert.match(shown, /src="\/media-personalities\/portraits\/blendi-fevziu-450x600\.jpg"/);
+  assert.match(shown, /object-fit:\s*cover/);
+  assert.match(shown, /sizes="\(min-width: 768px\) 128px, 96px"/);
+  assert.doesNotMatch(shown, /<div class="profile-header-photo__initials"/);
+  assert.doesNotMatch(shown, /border:[^;"]*#30384B/);
 });
