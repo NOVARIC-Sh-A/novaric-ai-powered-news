@@ -195,8 +195,11 @@ test('a missing profile photo shows initials on the navy circle', () => {
   assert.match(missing, />BF</);
   assert.match(missing, /Foto në pritje/);
   assert.match(missing, /background:\s*#30384B/);
-  assert.match(missing, /width:\s*72px/);
-  assert.match(missing, /height:\s*72px/);
+  assert.match(missing, /width:\s*168px/);
+  assert.match(missing, /height:\s*168px/);
+  assert.match(missing, /aspect-ratio:\s*7\s*\/\s*9/);
+  assert.match(missing, /#e4191e/);
+  assert.match(missing, /70%/);
   assert.doesNotMatch(missing, /<img/);
   assert.doesNotMatch(missing, /#645E78|#701719|#6E6A8E|#8B1E22/i);
   const contained = renderToStaticMarkup(React.createElement(MediaPortraitCutout, {

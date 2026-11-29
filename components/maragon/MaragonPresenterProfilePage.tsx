@@ -206,8 +206,8 @@ export const MaragonPresenterProfilePage: React.FC<Props> = ({ profile, onBack, 
 
         {/* Identity. Name row follows the approved mock-up `.who` (40px / 800 / -0.01em, sub 15px #5B6478). */}
         <section data-profile-header="true">
-          <div data-profile-who="true" className="flex flex-wrap items-end justify-between" style={{ marginBottom: 20 }}>
-            <div className="flex min-w-0 items-end" style={{ gap: 16 }}>
+          <div data-profile-who="true" className="flex flex-wrap items-center justify-between" style={{ marginBottom: 20 }}>
+            <div className="flex min-w-0 items-center" style={{ gap: 16 }}>
               <MediaPortraitCutout
                 src={showPhoto ? photoUrl : null}
                 cutoutSrc={showPhoto && photoUrl ? ownerSuppliedMediaPortraitCutout(photoUrl) : null}

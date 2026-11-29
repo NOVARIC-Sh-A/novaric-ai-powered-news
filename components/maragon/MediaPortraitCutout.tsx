@@ -1,26 +1,29 @@
 import React, { useId, useState } from 'react';
-import { MUTED, NAVY } from './maragonPresenterUi';
+import { MUTED, NAVY, RED } from './maragonPresenterUi';
 import { portraitInitials } from './MediaPortrait';
 
 /**
- * Profile-header portrait. The shape follows the approved reference:
- * a circle behind the subject, the head and shoulders above the circle,
- * the lower body clipped to the circle. Colours are the existing page
- * tokens: the panel is the page background, the circle is navy.
- * No new palette, no white plate, no ring.
- *
- * A missing cut-out, or one that fails to load, clips the original portrait
- * inside the circle. No portrait at all shows initials on that circle.
+ * Profile-header portrait.
+ * Back to front: a navy circle, a passport-proportion red plate (35×45 mm, 7:9)
+ * at 70% opacity in the site red, then the cut-out. The head fills most of the
+ * plate and may rise a little above its top edge.
+ * No cut-out: the original portrait is clipped to the plate. No portrait: initials.
  */
 const CUTOUT_CSS = `
 .media-portrait-cutout-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
-/* Circle diameter is the measured .who row (h1 49px + 4px + sub 19px = 72px). The panel is only tall enough for the head to rise above that circle. */
-.media-portrait-cutout { position: relative; width: 96px; height: 120px; background: transparent; border: 0; box-shadow: none; }
-.media-portrait-cutout__circle { position: absolute; left: 50%; bottom: 0; width: 72px; height: 72px; transform: translateX(-50%); border-radius: 50%; background: ${NAVY}; overflow: hidden; }
+.media-portrait-cutout { position: relative; width: 120px; height: 140px; background: transparent; border: 0; box-shadow: none; }
+.media-portrait-cutout__circle { position: absolute; left: 50%; bottom: 0; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%; background: ${NAVY}; }
+.media-portrait-cutout__passport { position: absolute; left: 50%; bottom: 6px; width: 90px; aspect-ratio: 7 / 9; transform: translateX(-50%); background: color-mix(in srgb, ${RED} 70%, transparent); overflow: hidden; }
 .media-portrait-cutout__subject { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--portrait-position, 50% 18%); display: block; border: 0; background: transparent; }
-.media-portrait-cutout__subject--cutout { object-position: 50% 0%; }
-.media-portrait-cutout__initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+.media-portrait-cutout__subject--cutout { object-position: 50% 12%; }
+.media-portrait-cutout__initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; }
 .media-portrait-cutout__pending { margin: 4px 0 0; max-width: 9.5rem; text-align: center; font-size: 12px; line-height: 1.3; color: ${MUTED}; }
+@media (min-width: 768px) {
+  .media-portrait-cutout { width: 168px; height: 196px; }
+  .media-portrait-cutout__circle { width: 168px; height: 168px; }
+  .media-portrait-cutout__passport { width: 126px; bottom: 8px; }
+  .media-portrait-cutout__initials { font-size: 36px; }
+}
 `;
 
 type Mode = 'cutout' | 'contained' | 'initials';
@@ -45,7 +48,14 @@ export const MediaPortraitCutout: React.FC<{
         data-media-portrait-cutout={showCutout ? 'cutout' : showPlain ? 'contained' : 'initials'}
         style={{ ['--portrait-position' as string]: objectPosition }}
       >
-        <div className="media-portrait-cutout__circle">
+        <div className="media-portrait-cutout__circle" aria-hidden={showCutout || showPlain ? true : undefined}>
+          {!showCutout && !showPlain ? (
+            <div className="media-portrait-cutout__initials" role="img" aria-label={`${alt}. ${pendingLabel}`}>
+              {portraitInitials(alt)}
+            </div>
+          ) : null}
+        </div>
+        <div className="media-portrait-cutout__passport" data-passport-frame="7x9">
           {showPlain ? (
             <img
               className="media-portrait-cutout__subject"
@@ -57,21 +67,16 @@ export const MediaPortraitCutout: React.FC<{
               }}
             />
           ) : null}
-          {!showCutout && !showPlain ? (
-            <div className="media-portrait-cutout__initials" role="img" aria-label={`${alt}. ${pendingLabel}`}>
-              {portraitInitials(alt)}
-            </div>
-          ) : null}
         </div>
         {showCutout ? (
           <>
             <svg width="0" height="0" aria-hidden="true" focusable="false">
               <defs>
                 <mask id={clipId} maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
-                  {/* 96×120 panel. 72px circle sits on the bottom: centre (0.5, 0.7), radii 36/96 and 36/120. */}
+                  {/* Passport plate is 75% of the stage width, 7:9, sitting just above the bottom.
+                      The mask is that plate plus a short band above it so the head can rise past the top edge. */}
                   <rect width="1" height="1" fill="black" />
-                  <rect x="0" y="0" width="1" height="0.62" fill="white" />
-                  <ellipse cx="0.5" cy="0.7" rx="0.375" ry="0.3" fill="white" />
+                  <rect x="0.125" y="0.08" width="0.75" height="0.88" fill="white" />
                 </mask>
               </defs>
             </svg>
