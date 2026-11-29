@@ -206,19 +206,19 @@ export const MaragonPresenterProfilePage: React.FC<Props> = ({ profile, onBack, 
 
         {/* Identity. Name row follows the approved mock-up `.who` (40px / 800 / -0.01em, sub 15px #5B6478). */}
         <section data-profile-header="true">
-          <div data-profile-who="true" className="flex flex-wrap items-end justify-between gap-4" style={{ marginBottom: 20 }}>
-            <div className="flex items-end gap-4 min-w-0">
+          <div data-profile-who="true" className="flex flex-wrap items-end justify-between" style={{ marginBottom: 20 }}>
+            <div className="flex min-w-0 items-end" style={{ gap: 16 }}>
               <MediaPortraitCutout
                 src={showPhoto ? photoUrl : null}
                 cutoutSrc={showPhoto && photoUrl ? ownerSuppliedMediaPortraitCutout(photoUrl) : null}
                 alt={name}
-                objectPosition={officialPhoto?.objectPosition || '50% 12%'}
+                objectPosition="50% 0%"
                 pendingLabel={t.photoPending}
                 onMissing={() => setImgFailed(true)}
               />
               <div className="min-w-0">
-                <h1 style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-0.01em', color: NAVY, lineHeight: 1.05, margin: 0 }}>{name}</h1>
-                <p data-profile-sub="true" style={{ fontSize: 15, color: '#5B6478', marginTop: 4, marginBottom: 0 }}>{whoSub}</p>
+                <h1 style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-0.01em', color: NAVY, lineHeight: 'normal', margin: 0 }}>{name}</h1>
+                <p data-profile-sub="true" style={{ fontSize: 15, color: '#5B6478', marginTop: 4, marginBottom: 0, lineHeight: 'normal' }}>{whoSub}</p>
               </div>
             </div>
           </div>

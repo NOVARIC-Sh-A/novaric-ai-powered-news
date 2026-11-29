@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { MUTED, NAVY, PAGE_BG } from './maragonPresenterUi';
+import { MUTED, NAVY } from './maragonPresenterUi';
 import { portraitInitials } from './MediaPortrait';
 
 /**
@@ -14,14 +14,13 @@ import { portraitInitials } from './MediaPortrait';
  */
 const CUTOUT_CSS = `
 .media-portrait-cutout-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
-.media-portrait-cutout { position: relative; width: 104px; aspect-ratio: 296 / 338; background: ${PAGE_BG}; border: 0; box-shadow: none; }
-@media (min-width: 640px) { .media-portrait-cutout { width: 136px; } }
-@media (min-width: 768px) { .media-portrait-cutout { width: 168px; } }
-.media-portrait-cutout__circle { position: absolute; left: 50%; top: 75%; width: 52.5%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: ${NAVY}; overflow: hidden; }
+/* Circle diameter is the measured .who row (h1 49px + 4px + sub 19px = 72px). The panel is only tall enough for the head to rise above that circle. */
+.media-portrait-cutout { position: relative; width: 96px; height: 120px; background: transparent; border: 0; box-shadow: none; }
+.media-portrait-cutout__circle { position: absolute; left: 50%; bottom: 0; width: 72px; height: 72px; transform: translateX(-50%); border-radius: 50%; background: ${NAVY}; overflow: hidden; }
 .media-portrait-cutout__subject { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--portrait-position, 50% 18%); display: block; border: 0; background: transparent; }
 .media-portrait-cutout__subject--cutout { object-position: 50% 0%; }
-.media-portrait-cutout__initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; }
-.media-portrait-cutout__pending { margin: 6px 0 0; max-width: 9.5rem; text-align: center; font-size: 12px; line-height: 1.3; color: ${MUTED}; }
+.media-portrait-cutout__initials { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+.media-portrait-cutout__pending { margin: 4px 0 0; max-width: 9.5rem; text-align: center; font-size: 12px; line-height: 1.3; color: ${MUTED}; }
 `;
 
 type Mode = 'cutout' | 'contained' | 'initials';
@@ -69,10 +68,10 @@ export const MediaPortraitCutout: React.FC<{
             <svg width="0" height="0" aria-hidden="true" focusable="false">
               <defs>
                 <mask id={clipId} maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
-                  {/* Head and shoulders stay visible above the circle. The ellipse matches the navy disc. */}
+                  {/* 96×120 panel. 72px circle sits on the bottom: centre (0.5, 0.7), radii 36/96 and 36/120. */}
                   <rect width="1" height="1" fill="black" />
-                  <rect x="0" y="0" width="1" height="0.68" fill="white" />
-                  <ellipse cx="0.5" cy="0.75" rx="0.2625" ry="0.23" fill="white" />
+                  <rect x="0" y="0" width="1" height="0.62" fill="white" />
+                  <ellipse cx="0.5" cy="0.7" rx="0.375" ry="0.3" fill="white" />
                 </mask>
               </defs>
             </svg>
