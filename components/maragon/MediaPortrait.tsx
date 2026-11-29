@@ -1,6 +1,18 @@
 import React, { useId } from 'react';
 import { AwaitingPhoto } from './maragonPresenterUi';
 
+/** Given name + surname initials, for the profile header when no portrait can be shown. */
+export function portraitInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letter = (word: string) => {
+    const ch = [...word].find((c) => /\p{L}/u.test(c));
+    return ch ? ch.toLocaleUpperCase('sq-AL') : '';
+  };
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return letter(parts[0]);
+  return `${letter(parts[0])}${letter(parts[parts.length - 1])}`;
+}
+
 const PORTRAIT_CSS = `
 .media-portrait { position: relative; width: 100%; aspect-ratio: 1 / 1.12; margin: 0; }
 .media-portrait__disc { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; background: #30384b; }

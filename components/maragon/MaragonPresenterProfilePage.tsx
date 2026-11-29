@@ -38,12 +38,12 @@ import {
   type Lang,
 } from './maragonPresenterUi';
 import type { MaragonPillar } from './maragonPresenterTypes';
-import { ownerSuppliedMediaPortraitSrcSet, resolvePresentableMediaPhoto } from '../../utils/officialMediaPhoto';
+import { ownerSuppliedMediaPortraitCutout, resolvePresentableMediaPhoto } from '../../utils/officialMediaPhoto';
 import { MaragonContextNotices, MaragonNoticeProfileLink } from './MaragonContextNotice';
 import { MaragonV2ProfileSection, visibleSevenPointFrame } from './MaragonV2ProfileSection';
 import { confirmedSocialUrls } from '../../utils/maragonSocialAccounts';
 import { ProfileSocialLogos } from '../figurat-politike/ProfileSocialLogos';
-import { MediaPortrait } from './MediaPortrait';
+import { MediaPortraitCutout } from './MediaPortraitCutout';
 import { maragonNoticeVisible } from '../../utils/maragonNoticeNavigation';
 import type { MaragonDisplayState } from '../../data/maragon/maragonContextNotices';
 
@@ -145,6 +145,11 @@ export const MaragonPresenterProfilePage: React.FC<Props> = ({ profile, onBack, 
   const officialPhoto = resolvePresentableMediaPhoto(rec.photo, rec.id);
   const photoUrl = officialPhoto ? officialPhoto.url : null;
   const showPhoto = !!photoUrl && !imgFailed;
+  const kindSq = 'Profili i personalitetit mediatik';
+  const kindEn = 'Media personality profile';
+  const kindLine = lang === 'en' ? `${kindEn} / ${kindSq}` : `${kindSq} / ${kindEn}`;
+  const showLine = [rec.show.name ? `«${rec.show.name}»` : '', rec.show.channel || ''].filter(Boolean).join(', ');
+  const whoSub = [showLine, kindLine].filter(Boolean).join(' · ');
   const years = rec.show.onAirSinceYear != null
     ? Math.max(0, new Date(m.asOf).getFullYear() - rec.show.onAirSinceYear)
     : null;
@@ -199,28 +204,30 @@ export const MaragonPresenterProfilePage: React.FC<Props> = ({ profile, onBack, 
         {internal && anyIndicative && <ReviewProvisionalRibbon lang={lang} />}
         {!internal && anyIndicative && <ProvisionalRibbon />}
 
-        {/* Identity */}
-        <section className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 items-start rounded-lg border bg-white p-5 md:p-6" style={{ borderColor: LINE }}>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-56">
-              <MediaPortrait
+        {/* Identity. Name row follows the approved mock-up `.who` (40px / 800 / -0.01em, sub 15px #5B6478). */}
+        <section data-profile-header="true">
+          <div data-profile-who="true" className="flex flex-wrap items-center justify-between" style={{ marginBottom: 20 }}>
+            <div className="flex min-w-0 items-center" style={{ gap: 16 }}>
+              <MediaPortraitCutout
                 src={showPhoto ? photoUrl : null}
-                srcSet={showPhoto && photoUrl ? ownerSuppliedMediaPortraitSrcSet(photoUrl) : undefined}
+                cutoutSrc={showPhoto && photoUrl ? ownerSuppliedMediaPortraitCutout(photoUrl) : null}
                 alt={name}
-                portraitCutout={profile.portraitCutout === true}
-                objectPosition={officialPhoto?.objectPosition || '50% 18%'}
+                objectPosition="50% 0%"
                 pendingLabel={t.photoPending}
+                onMissing={() => setImgFailed(true)}
               />
+              <div className="min-w-0">
+                <h1 style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-0.01em', color: NAVY, lineHeight: 'normal', margin: 0 }}>{name}</h1>
+                <p data-profile-sub="true" style={{ fontSize: 15, color: '#5B6478', marginTop: 4, marginBottom: 0, lineHeight: 'normal' }}>{whoSub}</p>
+              </div>
             </div>
-            <p className="text-[13px] text-center max-w-[240px] leading-snug" style={{ color: MUTED }}>
+          </div>
+          <div className="rounded-lg border bg-white p-5 md:p-6" style={{ borderColor: LINE }}>
+            <p className="text-[13px] leading-snug mb-3" style={{ color: MUTED }}>
               {showPhoto ? (<>{officialPhoto?.credit}{rec.photo.officialSource?.pageUrl ? (<> · <a href={rec.photo.officialSource.pageUrl} target="_blank" rel="noopener noreferrer" className="underline">{lang === 'en' ? 'source' : 'burimi'}</a></>) : null}</>) : (internal ? (lang === 'en' ? rec.photo.statusNote_en : rec.photo.statusNote_sq) : (lang === 'en' ? 'Photo pending.' : 'Foto në pritje.'))}
             </p>
-            {internal && showPhoto && rec.photo.awaitingOwnerConfirmation && <ConfirmationFlag lang={lang} />}
-          </div>
-          <div>
-            <p className={LABEL_CLASS} style={{ color: MUTED }}>{lang === 'en' ? 'Media personality · TV presenter' : 'Personalitet i medias · Drejtues televiziv'}</p>
-            <h1 className="text-[34px] md:text-[44px] font-bold leading-tight mt-1" style={{ color: NAVY }}>{name}</h1>
-            <div className="flex flex-wrap gap-1.5 mt-3">
+            {internal && showPhoto && rec.photo.awaitingOwnerConfirmation && <div className="mb-3"><ConfirmationFlag lang={lang} /></div>}
+            <div className="flex flex-wrap gap-1.5">
               {rec.roles.map((r) => (
                 <span key={r.sq} className="text-[14px] px-2.5 py-0.5 rounded border" style={{ borderColor: LINE, color: NAVY }}>
                   {lang === 'en' ? r.en : r.sq} <span style={{ color: MUTED }}>/ {lang === 'en' ? r.sq : r.en}</span>

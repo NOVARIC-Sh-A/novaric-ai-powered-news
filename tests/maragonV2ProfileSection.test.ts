@@ -4,6 +4,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MaragonSevenAxisGraph, MaragonV2ProfileSection, MaragonV2SectionView } from '../components/maragon/MaragonV2ProfileSection';
 import { MaragonPresenterProfilePage } from '../components/maragon/MaragonPresenterProfilePage';
+import { portraitInitials } from '../components/maragon/MediaPortrait';
+import { MediaPortraitCutout } from '../components/maragon/MediaPortraitCutout';
 import { mediaProfilesData } from '../data/mediaProfiles';
 import {
   blankSevenPoints,
@@ -132,6 +134,12 @@ test('Fevziu profile section is bands only, with two draft points and an unasses
   const later = renderToStaticMarkup(React.createElement(MaragonV2ProfileSection, { profileId: 'vip_m1', now: AFTER }));
   assert.match(later, /data-overall-band="none"/);
   assert.match(later, /2 nga 7 pika të vlerësuara · 2 of 7 points scored/);
+  assert.match(html, /data-calibration-note="5"/);
+  assert.match(html, /Gjatë kalibrimit: mesatarja me peshë të barabartë e 5 pikave \/ during calibration: equal-weight mean of 5 points/);
+  assert.match(later, /data-calibration-note="7"/);
+  assert.match(later, /Mesatarja me peshë të barabartë e 7 pikave \/ equal-weight mean of 7 points/);
+  assert.doesNotMatch(later, /Gjatë kalibrimit/);
+  assert.doesNotMatch(later, /equal-weight mean of 5 points/);
 });
 
 test('a profile with no scores stays not assessed on every point and both comparison levels', () => {
@@ -162,6 +170,53 @@ test('the profile page heading is MARAGON v2.0', () => {
   }));
   assert.match(html, /Vlerësimi MARAGON<sup aria-hidden="true" class="registered-mark">®<\/sup> v2\.0/);
   assert.match(html, /data-maragon-v2="true"/);
+  assert.match(html, /data-profile-who="true"/);
+  assert.match(html, /data-media-portrait-cutout="cutout"/);
+  assert.match(html, /src="\/media-personalities\/portraits\/blendi-fevziu-cutout\.webp"/);
+  assert.match(html, /#30384B/);
+  assert.match(html, /#f1f5f9/);
+  assert.doesNotMatch(html, /#645E78|#701719|#6E6A8E|#8B1E22/i);
+  assert.match(html, /«Opinion», TV Klan · Profili i personalitetit mediatik \/ Media personality profile/);
+  assert.match(html, /font-size:\s*40px/);
+  assert.match(html, /letter-spacing:\s*-0\.01em/);
+  assert.match(html, /#5B6478/);
+  assert.doesNotMatch(html, /media-portrait__disc/);
+  assert.doesNotMatch(html, /DRAFT — i brendshëm/);
   assert.doesNotMatch(html, /Vlerësimi MARAGON® v1\.0|MARAGON® v1\.0 assessment/);
   assert.doesNotMatch(html, /Vlerësimi MARAGON<sup[^>]*>®<\/sup> v1\.0/);
+});
+
+test('a missing profile photo shows initials on the navy circle', () => {
+  assert.equal(portraitInitials('Blendi FEVZIU'), 'BF');
+  assert.equal(portraitInitials('Grida DUMA'), 'GD');
+  const missing = renderToStaticMarkup(React.createElement(MediaPortraitCutout, { src: null, alt: 'Blendi FEVZIU' }));
+  assert.match(missing, /data-media-portrait-cutout="initials"/);
+  assert.match(missing, /media-portrait-cutout__initials/);
+  assert.match(missing, />BF</);
+  assert.match(missing, /Foto në pritje/);
+  assert.match(missing, /background:\s*#30384B/);
+  assert.match(missing, /width:\s*168px/);
+  assert.match(missing, /height:\s*168px/);
+  assert.match(missing, /aspect-ratio:\s*7\s*\/\s*9/);
+  assert.match(missing, /#e4191e/);
+  assert.match(missing, /70%/);
+  assert.doesNotMatch(missing, /<img/);
+  assert.doesNotMatch(missing, /#645E78|#701719|#6E6A8E|#8B1E22/i);
+  const contained = renderToStaticMarkup(React.createElement(MediaPortraitCutout, {
+    src: '/media-personalities/portraits/ardit-gjebrea-450x600.jpg',
+    alt: 'Ardit GJEBEA',
+  }));
+  assert.match(contained, /data-media-portrait-cutout="contained"/);
+  assert.match(contained, /src="\/media-personalities\/portraits\/ardit-gjebrea-450x600\.jpg"/);
+  assert.doesNotMatch(contained, /clip-path/);
+  const cutout = renderToStaticMarkup(React.createElement(MediaPortraitCutout, {
+    src: '/media-personalities/portraits/blendi-fevziu-450x600.jpg',
+    cutoutSrc: '/media-personalities/portraits/blendi-fevziu-cutout.webp',
+    alt: 'Blendi FEVZIU',
+  }));
+  assert.match(cutout, /data-media-portrait-cutout="cutout"/);
+  assert.match(cutout, /src="\/media-personalities\/portraits\/blendi-fevziu-cutout\.webp"/);
+  assert.match(cutout, /mask:/);
+  assert.match(cutout, /object-fit:\s*cover/);
+  assert.doesNotMatch(cutout, /<div class="media-portrait-cutout__initials"/);
 });

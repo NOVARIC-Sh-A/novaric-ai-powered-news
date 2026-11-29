@@ -1,0 +1,225 @@
+{
+  "model": "u2net_human_seg",
+  "portraits": [
+    {
+      "faceOpaque": 0.97,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.606,
+      "approved": true,
+      "slug": "adi-krasta",
+      "file": "/media-personalities/portraits/adi-krasta-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.786,
+      "approved": true,
+      "slug": "alketa-vejsiu",
+      "file": "/media-personalities/portraits/alketa-vejsiu-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.991,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.757,
+      "approved": true,
+      "slug": "arbana-osmani",
+      "file": "/media-personalities/portraits/arbana-osmani-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.322,
+      "overallOpaque": 0.771,
+      "approved": false,
+      "slug": "ardit-gjebrea",
+      "file": null
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.793,
+      "approved": true,
+      "slug": "arian-cani",
+      "file": "/media-personalities/portraits/arian-cani-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.913,
+      "topCornerOpaque": 0.08,
+      "overallOpaque": 0.728,
+      "approved": true,
+      "slug": "armina-mevlani",
+      "file": "/media-personalities/portraits/armina-mevlani-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.98,
+      "topCornerOpaque": 0.16,
+      "overallOpaque": 0.732,
+      "approved": true,
+      "slug": "bledi-mane",
+      "file": "/media-personalities/portraits/bledi-mane-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.899,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.623,
+      "approved": true,
+      "slug": "blendi-fevziu",
+      "file": "/media-personalities/portraits/blendi-fevziu-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.999,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.661,
+      "approved": true,
+      "slug": "blendi-salaj",
+      "file": "/media-personalities/portraits/blendi-salaj-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.774,
+      "approved": true,
+      "slug": "dalina-buzi",
+      "file": "/media-personalities/portraits/dalina-buzi-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.895,
+      "topCornerOpaque": 0.006,
+      "overallOpaque": 0.674,
+      "approved": true,
+      "slug": "dritan-shakohoxha",
+      "file": "/media-personalities/portraits/dritan-shakohoxha-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.072,
+      "overallOpaque": 0.845,
+      "approved": true,
+      "slug": "eni-vasili",
+      "file": "/media-personalities/portraits/eni-vasili-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 1.0,
+      "overallOpaque": 0.928,
+      "approved": false,
+      "slug": "enkel-demi",
+      "file": null
+    },
+    {
+      "faceOpaque": 0.999,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.691,
+      "approved": true,
+      "slug": "ermal-mamaqi",
+      "file": "/media-personalities/portraits/ermal-mamaqi-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.687,
+      "approved": true,
+      "slug": "ermal-peci",
+      "file": "/media-personalities/portraits/ermal-peci-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.014,
+      "overallOpaque": 0.817,
+      "approved": true,
+      "slug": "grida-duma",
+      "file": "/media-personalities/portraits/grida-duma-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.995,
+      "topCornerOpaque": 0.532,
+      "overallOpaque": 0.805,
+      "approved": false,
+      "slug": "ilva-tare",
+      "file": null
+    },
+    {
+      "faceOpaque": 0.995,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.746,
+      "approved": true,
+      "slug": "inva-mula",
+      "file": "/media-personalities/portraits/inva-mula-cutout.webp"
+    },
+    {
+      "faceOpaque": 1.0,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.688,
+      "approved": true,
+      "slug": "ledion-lico",
+      "file": "/media-personalities/portraits/ledion-lico-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.984,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.656,
+      "approved": true,
+      "slug": "marin-mema",
+      "file": "/media-personalities/portraits/marin-mema-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.995,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.727,
+      "approved": true,
+      "slug": "mustafa-nano",
+      "file": "/media-personalities/portraits/mustafa-nano-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.979,
+      "topCornerOpaque": 0.0,
+      "overallOpaque": 0.686,
+      "approved": true,
+      "slug": "sokol-balla",
+      "file": "/media-personalities/portraits/sokol-balla-cutout.webp"
+    },
+    {
+      "faceOpaque": 0.997,
+      "topCornerOpaque": 0.806,
+      "overallOpaque": 0.846,
+      "approved": false,
+      "slug": "sonila-meco",
+      "file": null
+    },
+    {
+      "faceOpaque": 0.999,
+      "topCornerOpaque": 0.756,
+      "overallOpaque": 0.805,
+      "approved": false,
+      "slug": "ylli-rakipi",
+      "file": null
+    }
+  ],
+  "approved": [
+    "adi-krasta",
+    "alketa-vejsiu",
+    "arbana-osmani",
+    "arian-cani",
+    "armina-mevlani",
+    "bledi-mane",
+    "blendi-fevziu",
+    "blendi-salaj",
+    "dalina-buzi",
+    "dritan-shakohoxha",
+    "eni-vasili",
+    "ermal-mamaqi",
+    "ermal-peci",
+    "grida-duma",
+    "inva-mula",
+    "ledion-lico",
+    "marin-mema",
+    "mustafa-nano",
+    "sokol-balla"
+  ],
+  "rejected": [
+    "ardit-gjebrea",
+    "enkel-demi",
+    "ilva-tare",
+    "sonila-meco",
+    "ylli-rakipi"
+  ]
+}
