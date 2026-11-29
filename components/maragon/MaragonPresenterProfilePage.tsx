@@ -38,12 +38,12 @@ import {
   type Lang,
 } from './maragonPresenterUi';
 import type { MaragonPillar } from './maragonPresenterTypes';
-import { ownerSuppliedMediaPortraitSrcSet, resolvePresentableMediaPhoto } from '../../utils/officialMediaPhoto';
+import { ownerSuppliedMediaPortraitCutout, resolvePresentableMediaPhoto } from '../../utils/officialMediaPhoto';
 import { MaragonContextNotices, MaragonNoticeProfileLink } from './MaragonContextNotice';
 import { MaragonV2ProfileSection, visibleSevenPointFrame } from './MaragonV2ProfileSection';
 import { confirmedSocialUrls } from '../../utils/maragonSocialAccounts';
 import { ProfileSocialLogos } from '../figurat-politike/ProfileSocialLogos';
-import { ProfileHeaderPhoto } from './MediaPortrait';
+import { MediaPortraitCutout } from './MediaPortraitCutout';
 import { maragonNoticeVisible } from '../../utils/maragonNoticeNavigation';
 import type { MaragonDisplayState } from '../../data/maragon/maragonContextNotices';
 
@@ -208,11 +208,12 @@ export const MaragonPresenterProfilePage: React.FC<Props> = ({ profile, onBack, 
         <section data-profile-header="true">
           <div data-profile-who="true" className="flex flex-wrap items-end justify-between gap-4" style={{ marginBottom: 20 }}>
             <div className="flex items-end gap-4 min-w-0">
-              <ProfileHeaderPhoto
+              <MediaPortraitCutout
                 src={showPhoto ? photoUrl : null}
-                srcSet={showPhoto && photoUrl ? ownerSuppliedMediaPortraitSrcSet(photoUrl) : undefined}
+                cutoutSrc={showPhoto && photoUrl ? ownerSuppliedMediaPortraitCutout(photoUrl) : null}
                 alt={name}
-                objectPosition={officialPhoto?.objectPosition || '50% 30%'}
+                objectPosition={officialPhoto?.objectPosition || '50% 12%'}
+                pendingLabel={t.photoPending}
                 onMissing={() => setImgFailed(true)}
               />
               <div className="min-w-0">
