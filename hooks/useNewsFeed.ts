@@ -22,7 +22,7 @@ export function useNewsFeed({
   searchTerm = '',
   selectedSource = null,
   sortBy = 'newest',
-  autoRefreshIntervalMs = 30000,
+  autoRefreshIntervalMs = 120000,
 }: UseNewsFeedOptions) {
   // Server anchor time and clock fallback safety
   const [serverTime, setServerTime] = useState<string>(() => new Date().toISOString());
@@ -56,6 +56,24 @@ export function useNewsFeed({
   const knownLatestIdsRef = useRef<Set<string>>(new Set());
   const inFlightLatestPromiseRef = useRef<Promise<void> | null>(null);
   const lastLatestCallMsRef = useRef<number>(0);
+  const serverTimeRef = useRef<string>(serverTime);
+  const lastAutoFetchMsRef = useRef<number>(0);
+  const AUTO_FETCH_COOLDOWN_MS = 2000;
+
+  const commitServerTime = useCallback((next: string | undefined, fromServer: boolean) => {
+    if (!next) {
+      if (fromServer) return;
+      setIsClientClockFallback(true);
+      return;
+    }
+    if (serverTimeRef.current === next) {
+      if (fromServer) setIsClientClockFallback(false);
+      return;
+    }
+    serverTimeRef.current = next;
+    setServerTime(next);
+    if (fromServer) setIsClientClockFallback(false);
+  }, []);
 
   // Launch Controls / Ramp status
   const [rampControl] = useState(() => {
@@ -77,11 +95,15 @@ export function useNewsFeed({
   // 1. Fetch Section A (Latest) with debounce and request coalescing
   const loadLatest = useCallback(async (isManualRefresh = false) => {
     const now = Date.now();
-    // Debounce rapid successive calls within 300ms unless manual refresh
+    // Debounce rapid successive calls and enforce a short cooldown on automatic refreshes.
     if (!isManualRefresh && inFlightLatestPromiseRef.current && now - lastLatestCallMsRef.current < 300) {
       return inFlightLatestPromiseRef.current;
     }
+    if (!isManualRefresh && now - lastAutoFetchMsRef.current < AUTO_FETCH_COOLDOWN_MS && inFlightLatestPromiseRef.current) {
+      return inFlightLatestPromiseRef.current;
+    }
     lastLatestCallMsRef.current = now;
+    if (!isManualRefresh) lastAutoFetchMsRef.current = now;
 
     const promise = (async () => {
       try {
@@ -98,8 +120,7 @@ export function useNewsFeed({
         });
 
         if (res.serverTime) {
-          setServerTime(res.serverTime);
-          setIsClientClockFallback(false);
+          commitServerTime(res.serverTime, true);
         } else {
           setIsClientClockFallback(true);
           console.warn('[useNewsFeed] Clock safety warning: Server anchor time unavailable. Falling back to client UTC clock...');
@@ -139,7 +160,7 @@ export function useNewsFeed({
 
     inFlightLatestPromiseRef.current = promise;
     return promise;
-  }, [categoryFilter, searchTerm, selectedSource, sortBy]);
+  }, [categoryFilter, searchTerm, selectedSource, sortBy, commitServerTime]);
 
   // 2. Fetch Section B (Archive - initial page)
   const loadArchive = useCallback(async (isManualRefresh = false) => {
@@ -158,7 +179,7 @@ export function useNewsFeed({
       });
 
       if (res.serverTime) {
-        setServerTime(res.serverTime);
+        commitServerTime(res.serverTime, true);
       }
       const items = Array.isArray(res?.items) ? res.items : [];
       setArchiveWindow(res.window || {});
@@ -171,7 +192,7 @@ export function useNewsFeed({
     } finally {
       setIsArchiveLoading(false);
     }
-  }, [categoryFilter, searchTerm, selectedSource, sortBy]);
+  }, [categoryFilter, searchTerm, selectedSource, sortBy, commitServerTime]);
 
   // 3. Load More Archive via cursor pagination
   const loadMoreArchive = useCallback(async () => {
@@ -210,7 +231,7 @@ export function useNewsFeed({
       });
 
       const items = Array.isArray(res?.items) ? res.items : [];
-      const sTime = res.serverTime || serverTime;
+      const sTime = res.serverTime || serverTimeRef.current;
       // Filter items that fall in the gap (between 60m and 16h)
       const gap = items.filter(
         (item) => item?.publishedAt && !isWithinLatestWindow(item.publishedAt, sTime) && !isWithinArchiveWindow(item.publishedAt, sTime)
@@ -219,7 +240,7 @@ export function useNewsFeed({
     } catch (e) {
       // Non-blocking
     }
-  }, [categoryFilter, searchTerm, selectedSource, sortBy, serverTime]);
+  }, [categoryFilter, searchTerm, selectedSource, sortBy]);
 
   // Combined Refresh
   const refreshAll = useCallback(

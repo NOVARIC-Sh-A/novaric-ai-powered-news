@@ -9,6 +9,9 @@ import { seoShellRelativePath } from './utils/seoShell';
 import { loadPublicLiveScoring } from './services/maragonLiveScoringLoad';
 import { GoogleGenAI, Type, Modality } from '@google/genai';
 import type { GenerateContentResponse, LiveServerMessage } from '@google/genai';
+import { mountNewsApi } from './server/newsApi';
+import { mountImageProxy } from './server/imageProxy';
+import { precompressedStatic } from './server/precompressedStatic';
 // Self-contained image resolver tool declaration & fallback executor for server
 const resolveNewsItemImageToolDeclaration: any = {
   name: 'resolve_news_item_image',
@@ -85,6 +88,26 @@ const server = http.createServer(app);
 
 // Enable JSON body parsing for API endpoints
 app.use(express.json({ limit: '10mb' }));
+mountNewsApi(app);
+mountImageProxy(app);
+
+function sendExistingJson(res: Response, filePath: string) {
+  if (!fs.existsSync(filePath)) {
+    res.status(404).json({ error: 'not found' });
+    return;
+  }
+  res.setHeader('Cache-Control', 'public, max-age=60, must-revalidate');
+  res.sendFile(path.resolve(filePath));
+}
+app.get('/data/paragon_scores_export.json', (_req: Request, res: Response) => {
+  sendExistingJson(res, path.resolve(__dirname, 'db/paragon_scores_export.json'));
+});
+app.get('/data/latestNews.json', (_req: Request, res: Response) => {
+  sendExistingJson(res, path.resolve(__dirname, 'data/latestNews.json'));
+});
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok', service: 'novaric-media' });
+});
 
 // Initialize GoogleGenAI client on server
 const getAiClient = (): GoogleGenAI | null => {
@@ -696,10 +719,29 @@ async function startServer() {
   } else {
     // In production, serve built static assets from dist/
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
+    const assetsPath = path.join(distPath, 'assets');
+    app.use('/assets', precompressedStatic(assetsPath, { immutable: true, maxAgeSeconds: 31536000 }));
+    app.use(precompressedStatic(distPath, { immutable: false, maxAgeSeconds: 0 }));
+    app.use(express.static(distPath, { index: false, maxAge: 0 }));
     // Express 5 compatible fallback for SPA routing
-    app.use((_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    app.use((req: Request, res: Response) => {
+      const html = path.join(distPath, 'index.html');
+      const accept = String(req.headers['accept-encoding'] || '');
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      if (accept.includes('br') && fs.existsSync(`${html}.br`)) {
+        res.setHeader('Content-Encoding', 'br');
+        res.setHeader('Vary', 'Accept-Encoding');
+        res.sendFile(html + '.br');
+        return;
+      }
+      if (/\bgzip\b/.test(accept) && fs.existsSync(`${html}.gz`)) {
+        res.setHeader('Content-Encoding', 'gzip');
+        res.setHeader('Vary', 'Accept-Encoding');
+        res.sendFile(html + '.gz');
+        return;
+      }
+      res.sendFile(html);
     });
   }
 

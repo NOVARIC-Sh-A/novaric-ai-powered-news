@@ -14,7 +14,28 @@ import { mediaProfilesData } from "../data/mediaProfiles";
 import { mergeLocalMediaProfiles } from "../utils/mergeLocalMediaProfiles";
 import { businessProfilesData } from "../data/businessProfiles";
 import { mockJudiciaryProfilesData } from "../data/mockJudiciaryProfiles";
-import paragonScoresExport from "../db/paragon_scores_export.json";
+
+type ParagonScoresExport = { profiles?: any[] };
+let paragonScoresExport: ParagonScoresExport | null = null;
+let paragonScoresPromise: Promise<ParagonScoresExport> | null = null;
+
+async function loadParagonScoresExport(): Promise<ParagonScoresExport> {
+  if (paragonScoresExport) return paragonScoresExport;
+  if (!paragonScoresPromise) {
+    paragonScoresPromise = fetch('/data/paragon_scores_export.json')
+      .then((res) => (res.ok ? res.json() : { profiles: [] }))
+      .then((data) => {
+        paragonScoresExport = data || { profiles: [] };
+        return paragonScoresExport;
+      })
+      .catch((error) => {
+        console.warn('Failed to load PARAGON scores export.', error);
+        paragonScoresExport = { profiles: [] };
+        return paragonScoresExport;
+      });
+  }
+  return paragonScoresPromise;
+}
 import { bundledScoresArePublic } from "./paragonPublicationGate";
 import { canonicalProfileId } from "../utils/profileRedirects";
 import { canonicalPoliticianKey } from "../utils/politicianNavigation";
@@ -163,7 +184,8 @@ export const resolvePoliticianId = async (query: string): Promise<number | null>
  * Fetch all VIP profiles from the backend.
  */
 export const fetchAllProfiles = async (): Promise<VipProfile[]> => {
-  const localPoliticians = mergePoliticianCards(((paragonScoresExport?.profiles as any[]) || []).map(staticProfileForPublication));
+  const exportData = await loadParagonScoresExport();
+  const localPoliticians = mergePoliticianCards(((exportData?.profiles as any[]) || []).map(staticProfileForPublication));
   try {
     const data = await apiGet<VipProfileResponseDto[]>("api/profiles");
     if (Array.isArray(data)) {
@@ -192,7 +214,8 @@ export const fetchAllProfiles = async (): Promise<VipProfile[]> => {
  */
 export const fetchPoliticianCards = async (): Promise<VipProfile[]> => {
   const path = 'politicians/cards';
-  const localProfiles = ((paragonScoresExport?.profiles as any[]) || []).map(staticProfileForPublication);
+  const exportData = await loadParagonScoresExport();
+  const localProfiles = ((exportData?.profiles as any[]) || []).map(staticProfileForPublication);
   
   try {
     const res = await apiGet<any>(path);
@@ -298,8 +321,8 @@ export const fetchPoliticianProfile = async (id: string | number): Promise<VipPr
     }
   }
 
-  // 3. Static deployment fallback: the bundled, verified politician export
-  //    (same real dataset the list page renders; no mock/synthetic values).
+  // 3. Static deployment fallback: the published politician export, loaded on demand.
+  await loadParagonScoresExport();
   const bundled = findBundledPolitician(key);
   if (bundled) return bundled;
 

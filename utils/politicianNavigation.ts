@@ -1,4 +1,4 @@
-import scoresExport from '../db/paragon_scores_export.json';
+import slugIndex from '../data/politician-slug-index.json';
 import { canonicalProfileId } from './profileRedirects';
 
 export interface PoliticianRef {
@@ -13,7 +13,7 @@ type StoredProfile = { id?: string; slug?: string | null };
 
 const slugByCanonicalId = new Map<string, string>();
 const idBySlug = new Map<string, string>();
-for (const profile of ((scoresExport as { profiles?: StoredProfile[] }).profiles ?? [])) {
+for (const profile of (slugIndex as StoredProfile[])) {
   const slug = String(profile.slug ?? '').trim().toLowerCase();
   const id = String(profile.id ?? '');
   if (!slug || !id) continue;

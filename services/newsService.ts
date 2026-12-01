@@ -9,8 +9,6 @@ import {
   getNewsWindows,
 } from '../utils/dateWindowUtils';
 import { sanitizeImageUrl } from '../utils/imageUtils';
-import staticNewsRaw from '../data/latestNews.json';
-import { fetchLiveAlbanianFeeds } from './liveAlbanianNewsService';
 import { balanceTitlesPerSource } from '../utils/newsBalancingUtils';
 import { compareNewsListOrder } from '../utils/newsListOrder';
 
@@ -38,11 +36,40 @@ export const getNews = (category?: string, refresh?: boolean, options?: NewsQuer
 /**
  * Fallback articles list populated from latestNews.json with local category filtering
  */
-export const getFallbackArticles = (category?: string): BreakingNewsArticle[] => {
+
+let fallbackArticlesCache: BreakingNewsArticle[] | null = null;
+let fallbackArticlesPromise: Promise<BreakingNewsArticle[]> | null = null;
+
+async function loadFallbackArticles(): Promise<BreakingNewsArticle[]> {
+  if (fallbackArticlesCache) return fallbackArticlesCache;
+  if (!fallbackArticlesPromise) {
+    fallbackArticlesPromise = (async () => {
+      try {
+        const res = await fetch('/data/latestNews.json');
+        if (!res.ok) return [];
+        const raw = await res.json();
+        const nowISO = new Date().toISOString();
+        const list = (Array.isArray(raw) ? raw : [])
+          .map(normalizeBackendNews)
+          .filter((n): n is BreakingNewsArticle => !!n)
+          .map((item) => ({
+            ...item,
+            publishedAt: item.publishedAt || normalizeArticlePublishedAt(item, nowISO),
+          }));
+        fallbackArticlesCache = list;
+        return list;
+      } catch (error) {
+        console.warn('[newsService] Failed to load fallback news JSON:', error);
+        return [];
+      }
+    })();
+  }
+  return fallbackArticlesPromise;
+}
+
+export const getFallbackArticles = async (category?: string): Promise<BreakingNewsArticle[]> => {
   const nowISO = new Date().toISOString();
-  let list = (staticNewsRaw as any[])
-    .map(normalizeBackendNews)
-    .filter((n): n is BreakingNewsArticle => !!n);
+  let list = await loadFallbackArticles();
 
   if (category && category !== 'all') {
     const catLower = category.toLowerCase().trim();
@@ -168,16 +195,6 @@ export const fetchBreakingNews = async (
   category?: string,
   refresh?: boolean
 ): Promise<BreakingNewsArticle[]> => {
-  const isAlbanianOrAll = !category || category === 'all' || category === 'albanian';
-  let liveAlbanian: BreakingNewsArticle[] = [];
-  if (isAlbanianOrAll) {
-    try {
-      liveAlbanian = await fetchLiveAlbanianFeeds(refresh);
-    } catch (e) {
-      console.warn('[newsService] Live Albanian feeds fetch failed:', e);
-    }
-  }
-
   try {
     const response: any = await getNews(category, refresh);
     const data = Array.isArray(response)
@@ -199,7 +216,7 @@ export const fetchBreakingNews = async (
       );
 
       if (sanitized.length > 0) {
-        const merged = deduplicateNewsArticles([...liveAlbanian, ...sanitized]);
+        const merged = deduplicateNewsArticles(sanitized);
         return balanceTitlesPerSource(merged, 3);
       }
     } else {
@@ -210,7 +227,7 @@ export const fetchBreakingNews = async (
   }
 
   // Graceful fallback from local news dataset
-  const mergedFallback = deduplicateNewsArticles([...liveAlbanian, ...getFallbackArticles(category)]);
+  const mergedFallback = deduplicateNewsArticles(await getFallbackArticles(category));
   return balanceTitlesPerSource(mergedFallback, 3);
 };
 
@@ -222,17 +239,6 @@ export const fetchNewsFeed = async (
 ): Promise<NewsApiResponse> => {
   const scope = options.scope || 'all';
   const nowISO = new Date().toISOString();
-  const isAlbanianOrAll = !options.category || options.category === 'all' || options.category === 'albanian';
-
-  // Actively pull fresh real-time Albanian news directly from media APIs
-  let liveAlbanian: BreakingNewsArticle[] = [];
-  if (isAlbanianOrAll) {
-    try {
-      liveAlbanian = await fetchLiveAlbanianFeeds(options.refresh);
-    } catch (e) {
-      console.warn('[newsService] Live Albanian feeds error in fetchNewsFeed:', e);
-    }
-  }
 
   try {
     const response: any = await getNews(options.category, options.refresh, options);
@@ -250,7 +256,7 @@ export const fetchNewsFeed = async (
         .filter((n): n is BreakingNewsArticle => !!n);
 
       const translated = await translateInternationalTitles(normalizedItems);
-      const combined = deduplicateNewsArticles([...liveAlbanian, ...translated]);
+      const combined = deduplicateNewsArticles(translated);
 
       // Apply scope filtering on merged items
       let scopedItems = combined;
@@ -288,7 +294,7 @@ export const fetchNewsFeed = async (
         .map(normalizeBackendNews)
         .filter((n): n is BreakingNewsArticle => !!n);
       const translated = await translateInternationalTitles(normalized);
-      const combined = deduplicateNewsArticles([...liveAlbanian, ...translated]);
+      const combined = deduplicateNewsArticles(translated);
 
       let scopedItems = combined;
       if (scope === 'latest') {
@@ -324,7 +330,7 @@ export const fetchNewsFeed = async (
 
   // Resilient fallback combining live real-time Albanian items + local static archive
   const windows = getNewsWindows(nowISO);
-  let fallbacks = deduplicateNewsArticles([...liveAlbanian, ...getFallbackArticles(options.category)]);
+  let fallbacks = deduplicateNewsArticles(await getFallbackArticles(options.category));
 
   if (options.q) {
     const qLower = options.q.toLowerCase().trim();
