@@ -45,46 +45,6 @@
   <link rel="apple-touch-icon" href="https://novaric.co/wp-content/uploads/2025/07/NOVARIC-Logos_Master-WB-R_12062025_500x500.webp">
   <meta name="google-site-verification" content="TXSFiWbtYsSNe1cMrDtQoKGwz3fQcYGLDaQye4IwnrI" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Helvetica', 'Arial', 'sans-serif'], // Prioritize Helvetica
-            mono: ['Courier New', 'Courier', 'monospace'], // Added for Clinical Data look
-          },
-          colors: {
-            primary: {
-              "50": "#fee2e2",  // Lighter red for shades
-              "100": "#fecaca",
-              "200": "#fca5a5",
-              "300": "#f87171",
-              "400": "#ef4444",
-              "500": "#e4191e",  // NOVARIC Base Red
-              "600": "#dc2626",  // Darker for hover/active
-              "700": "#b91c1c",
-              "800": "#991b1b",
-              "900": "#7f1d1d",
-              "950": "#450a0a"   // Darkest red
-            },
-            'action-border': '#37bdee', // Added custom border color
-            'process-cyan': '#49c0ef',
-            'academy-teal': '#006A6A',
-            'academy-teal-dark': '#005c5c',
-            'academy-blue': '#37BDEE',
-            // Panopticon Colors
-            'void-blue': '#020617', // Deep Void Blue
-            'sapphire': '#0ea5e9',  // Truth/Data
-            'caution': '#f97316',   // Risk
-          },
-          animation: {
-            'spin-slow': 'spin 3s linear infinite',
-          }
-        }
-      }
-    }
-  </script>
 <style>
   html {
     min-height: 100%;
@@ -96,7 +56,7 @@
     min-height: 100vh; /* Ensure body covers at least full viewport height */
     min-height: 100dvh;
     /* Set the background image for the application */
-    background-image: url('https://novaric.co/wp-content/uploads/2025/10/Nora-AI.jpeg');
+    background-image: url('/backgrounds/nora-ai-2000.webp');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -108,7 +68,7 @@
   @media (prefers-color-scheme: dark) {
     body {
       /* Add a semi-transparent overlay to the background image for better text readability in dark mode */
-      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://novaric.co/wp-content/uploads/2025/10/Nora-AI.jpeg');
+      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/backgrounds/nora-ai-2000.webp');
       background-color: #0f172a; /* Fallback color */
       color: #f1f5f9; /* Default dark text color, slate-100 */
       background-repeat: no-repeat;

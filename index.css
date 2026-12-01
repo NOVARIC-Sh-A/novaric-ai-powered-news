@@ -1,5 +1,10 @@
-/* Global styles */
 @import "./styles/brand-tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
 
 /* Global background repeat prevention and cover styling */
 html, body, #root, #app-wrapper {
@@ -7,7 +12,7 @@ html, body, #root, #app-wrapper {
 }
 
 body {
-  background-image: url('https://novaric.co/wp-content/uploads/2025/10/Nora-AI.jpeg');
+  background-image: url('/backgrounds/nora-ai-2000.webp');
   background-size: cover;
   background-position: center center;
   background-attachment: fixed;

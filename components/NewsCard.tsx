@@ -6,6 +6,7 @@ import { AuthenticityBar } from './AuthenticityBar';
 import { renderWithSuperscript } from '../utils/textUtils';
 import { getArticleSourceUrl, getSourceLogo } from '../utils/newsSourceUtils';
 import { sanitizeImageUrl } from '../utils/imageUtils';
+import { newsImageSrc, newsImageSrcSet } from '../utils/newsImageUrl';
 
 interface NewsCardProps {
   item: BreakingNewsArticle;
@@ -95,9 +96,14 @@ export const NewsCard: React.FC<NewsCardProps> = ({ item, onNavigate }) => {
         <div className="overflow-hidden relative h-48 bg-slate-900/60">
           {articleImage ? (
             <img
-              src={articleImage}
+              src={newsImageSrc(articleImage, 800) || articleImage}
+              srcSet={newsImageSrcSet(articleImage)}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+              width={800}
+              height={450}
               alt=""
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={(e) => {
                 // Hide broken or blocked image hotlinks cleanly
