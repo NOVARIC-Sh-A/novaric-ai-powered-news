@@ -242,7 +242,8 @@ export function newsArticleSeo(item: NewsSeoInput): OgFields | null {
   const title = plain(item.title_sq || item.title, 110) || 'Lajm';
   const description = plain(item.content_sq || item.content, 160) || NEWS_LIST_DESCRIPTION;
   const url = `${OG_SITE}/?page=newsArticle&id=${encodeURIComponent(id)}`;
-  const image = (item.imageUrl || item.image || DEFAULT_OG_IMAGE).trim() || DEFAULT_OG_IMAGE;
+  const rawImage = (item.imageUrl || item.image || DEFAULT_OG_IMAGE).trim() || DEFAULT_OG_IMAGE;
+  const image = rawImage.startsWith('/') ? `${OG_SITE}${rawImage}` : rawImage;
   const publishedMs = publicationTimeMs(item.publishedAt);
   const article: Record<string, unknown> = {
     '@type': 'NewsArticle',

@@ -10,6 +10,7 @@ import {
 import { pickFeedImage } from './imageResolverService';
 import { bumpNewsFeedIngestVersion, recordFeedError } from './newsFeedBackend';
 import { deduplicateNewsArticles } from '../utils/dateWindowUtils';
+import { retainEditorialArticles } from './editorialNews';
 
 export interface FeedSource {
   id: string;
@@ -536,13 +537,17 @@ export async function syncRssFeedsToDisk(options?: {
     merged.push(item);
   }
 
+  // Pinned house articles are not part of any feed. Put them back after dedupe
+  // so a matching title or a full rewrite cannot drop them.
+  const protectedMerged = retainEditorialArticles(merged);
+
   // Save merged real news items back to disk
   try {
     const dir = path.dirname(targetPath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(targetPath, JSON.stringify(merged, null, 2), 'utf-8');
+    fs.writeFileSync(targetPath, JSON.stringify(protectedMerged, null, 2), 'utf-8');
   } catch (writeErr) {
     console.error('[rssIngestor] Failed to write latestNews.json:', writeErr);
   }
@@ -555,13 +560,13 @@ export async function syncRssFeedsToDisk(options?: {
     durationMs: Date.now() - startTime,
     totalParsed: freshArticles.length,
     newItemsAdded,
-    totalItemsOnDisk: merged.length,
+    totalItemsOnDisk: protectedMerged.length,
     feeds: feedStatuses,
   };
 
   lastIngestReport = report;
   console.log(
-    `[rssIngestor] Ingest complete: +${newItemsAdded} new articles (${merged.length} total on disk) in ${report.durationMs}ms`
+    `[rssIngestor] Ingest complete: +${newItemsAdded} new articles (${protectedMerged.length} total on disk) in ${report.durationMs}ms`
   );
 
   return report;

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { BreakingNewsArticle, NewsAuthenticityRating, SourceReliabilityRating } from '../types';
+import { ArticleImageCredit, BreakingNewsArticle, NewsAuthenticityRating, SourceReliabilityRating } from '../types';
 import {
   CalendarDaysIcon, GlobeAltIcon, ExclamationTriangleIcon,
   XCircleIcon, InformationCircleIcon, ShareIcon, Activity, CpuChipIcon
@@ -10,6 +10,7 @@ import { NerBreakdownPanel } from './NerBreakdownPanel';
 import { renderWithSuperscript, parseAlbanianDateForISO } from '../utils/textUtils';
 import { getArticleSourceUrl } from '../utils/newsSourceUtils';
 import { DEFAULT_SEO_IMAGE_URL } from '../config/constants';
+import { creditSegments, supplementalEnglishBody, supplementalEnglishTitle } from '../services/editorialNews';
 
 interface NewsArticlePageProps {
   newsItem: BreakingNewsArticle;
@@ -101,6 +102,38 @@ const mapAuthenticityToScore = (rating: NewsAuthenticityRating): number | undefi
     }
 };
 
+function renderPlainLines(text: string): React.ReactNode {
+  const lines = text.split('\n');
+  return lines.map((line, li) => (
+    <React.Fragment key={li}>
+      {renderWithSuperscript(line)}
+      {li < lines.length - 1 && <br />}
+    </React.Fragment>
+  ));
+}
+
+function ImageCreditLine({ credit }: { credit: ArticleImageCredit }) {
+  const segments = creditSegments(credit);
+  if (segments.length === 0) return null;
+  return (
+    <figcaption className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400" data-image-credit="true">
+      {segments.map((segment, index) => segment.href ? (
+        <a
+          key={index}
+          href={segment.href}
+          target="_blank"
+          rel="license noopener noreferrer"
+          className="underline hover:text-primary-600 dark:hover:text-primary-400"
+        >
+          {segment.text}
+        </a>
+      ) : (
+        <React.Fragment key={index}>{segment.text}</React.Fragment>
+      ))}
+    </figcaption>
+  );
+}
+
 const mapReliabilityToScore = (rating: SourceReliabilityRating): number | undefined => {
     switch(rating) {
         case 'VERY_HIGH_REPUTATION': return 95;
@@ -122,6 +155,8 @@ export const NewsArticlePage: React.FC<NewsArticlePageProps> = ({ newsItem, onBa
   } = newsItem;
 
   const parsedContent = useMemo(() => parseContentWithHighlights(content), [content]);
+  const englishBody = supplementalEnglishBody(newsItem);
+  const englishTitle = supplementalEnglishTitle(newsItem);
 
   const effectiveScore = useMemo(() => {
       if (ecosystemRating !== undefined && ecosystemRating !== null) return ecosystemRating;
@@ -232,10 +267,11 @@ export const NewsArticlePage: React.FC<NewsArticlePageProps> = ({ newsItem, onBa
           {imageUrl && (
             <figure className="my-8">
               <img src={imageUrl} alt={title} className="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-md" />
+              {newsItem.imageCredit?.text ? <ImageCreditLine credit={newsItem.imageCredit} /> : null}
             </figure>
           )}
 
-          <div className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 break-words leading-relaxed text-lg font-serif">
+          <div className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 break-words leading-relaxed text-lg font-serif" data-lang="sq">
             {parsedContent.map((segment, index) => {
               const lines = segment.text.split('\n');
               if (segment.isHighlight && segment.alertMessage && segment.alertType) {
@@ -243,13 +279,26 @@ export const NewsArticlePage: React.FC<NewsArticlePageProps> = ({ newsItem, onBa
                 return (
                   <span key={index} className={`${className} cursor-help group relative`} title={segment.alertMessage}>
                     {icon}
-                    {lines.map((line, li) => (<React.Fragment key={li}>{line}{li < lines.length - 1 && <br />}</React.Fragment>))}
+                    {lines.map((line, li) => (<React.Fragment key={li}>{renderWithSuperscript(line)}{li < lines.length - 1 && <br />}</React.Fragment>))}
                   </span>
                 );
               }
-              return lines.map((line, li) => (<React.Fragment key={`${index}-${li}`}>{line}{li < lines.length - 1 && <br />}</React.Fragment>));
+              return lines.map((line, li) => (<React.Fragment key={`${index}-${li}`}>{renderWithSuperscript(line)}{li < lines.length - 1 && <br />}</React.Fragment>));
             })}
           </div>
+
+          {englishBody ? (
+            <div className="mt-12 border-t border-slate-200 pt-8 dark:border-slate-700" data-lang="en">
+              {englishTitle ? (
+                <h2 className="mb-6 text-2xl font-bold leading-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+                  {renderWithSuperscript(englishTitle)}
+                </h2>
+              ) : null}
+              <div className="prose prose-slate dark:prose-invert max-w-none text-lg font-serif leading-relaxed text-slate-700 break-words dark:text-slate-300">
+                {renderPlainLines(englishBody)}
+              </div>
+            </div>
+          ) : null}
 
           <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-700 text-center">
             <button onClick={onBack} className="px-8 py-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 font-black uppercase tracking-widest text-[10px] rounded-md shadow-sm transition-all">&larr; Kthehu Pas</button>

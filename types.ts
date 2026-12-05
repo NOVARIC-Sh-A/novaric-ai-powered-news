@@ -167,6 +167,14 @@ export type NewsImage = {
   fetchedAt: string;
 };
 
+/** Optional photo credit. Absent on feed items, so those pages stay as they are. */
+export interface ArticleImageCredit {
+  text: string;
+  /** Exact phrase inside `text` that should link to the source page. */
+  sourceLabel?: string;
+  sourceUrl?: string;
+}
+
 export interface BreakingNewsArticle {
   id: string;
   title: string;
@@ -176,6 +184,7 @@ export interface BreakingNewsArticle {
   imageThumb?: string | null;
   imageProvenance?: ImageProvenance;
   imageSourceField?: string | null;
+  imageCredit?: ArticleImageCredit;
   feedXml?: any;
   publishedDate: string;
   publishedAt?: string; // ISO 8601 UTC timestamp

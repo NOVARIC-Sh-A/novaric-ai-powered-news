@@ -10,6 +10,7 @@ import { applyOgToIndexHtml, listingOg, mediaListingOg, mediaProfileOg, profileO
 import { mediaProfilesData } from '../data/mediaProfiles';
 import { forecastSeo, homeSeo, maragonAm10Seo, maragonMockupSeo, maragonNoticeSeo, methodologySeo, newsArticleSeo, newsArticleShellName, newsListSeo, NewsSeoInput } from '../utils/routeSeo';
 import { publicationTimeMs } from '../utils/newsListOrder';
+import { retainEditorialArticles } from '../services/editorialNews';
 import { isMaragonNoticeLive } from '../data/maragon/maragonNoticeRelease';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -79,9 +80,11 @@ fs.writeFileSync(path.join(seoDir, 'maragon-analysis.html'), applyOgToIndexHtml(
 }));
 
 const newsPath = path.join(root, 'data', 'latestNews.json');
-const newsItems = fs.existsSync(newsPath)
-  ? JSON.parse(fs.readFileSync(newsPath, 'utf8')) as NewsSeoInput[]
-  : [];
+const newsItems = retainEditorialArticles(
+  fs.existsSync(newsPath)
+    ? JSON.parse(fs.readFileSync(newsPath, 'utf8')) as NewsSeoInput[]
+    : []
+);
 const newsDir = path.join(seoDir, 'news');
 fs.mkdirSync(newsDir, { recursive: true });
 let newsShells = 0;

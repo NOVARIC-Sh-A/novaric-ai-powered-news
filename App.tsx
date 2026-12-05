@@ -59,7 +59,8 @@ import {
 } from './data/businessProfiles';
 import { mockJudiciaryProfilesData } from './data/mockJudiciaryProfiles';
 
-import { fetchBreakingNews } from './services/newsService';
+import { fetchBreakingNews, getFallbackArticles } from './services/newsService';
+import { findEditorialArticle } from './services/editorialNews';
 import { fetchAllProfiles, fetchPoliticianCards, findBundledPolitician } from './services/apiService';
 import { LanguageProvider } from './contexts/LanguageContext';
 
@@ -442,7 +443,9 @@ export const App: React.FC = () => {
         let found = false;
         switch (page) {
           case 'newsArticle': {
-            const newsItem = data.news.find((n) => n.id.toString() === id);
+            const newsItem = data.news.find((n) => n.id.toString() === id)
+              || (id ? findEditorialArticle(String(id)) : null)
+              || (id ? getFallbackArticles().find((n) => n.id.toString() === id) : undefined);
             if (newsItem) {
                 setSelectedNewsItem(newsItem);
                 found = true;

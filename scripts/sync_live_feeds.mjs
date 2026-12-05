@@ -35,8 +35,16 @@ async function sync() {
     merged.push(item);
   }
 
-  fs.writeFileSync(diskPath, JSON.stringify(merged, null, 2), 'utf8');
-  console.log(`[sync] Saved ${merged.length} total articles to ${diskPath}`);
+  let retained = merged;
+  try {
+    const mod = await import('../services/editorialNews.ts');
+    retained = mod.retainEditorialArticles(merged);
+  } catch (err) {
+    console.warn('[sync] Could not load pinned editorial articles:', err);
+  }
+
+  fs.writeFileSync(diskPath, JSON.stringify(retained, null, 2), 'utf8');
+  console.log(`[sync] Saved ${retained.length} total articles to ${diskPath}`);
 }
 
 sync().catch(err => {

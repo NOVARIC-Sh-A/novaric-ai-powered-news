@@ -18,6 +18,7 @@ import {
 } from '../utils/dateWindowUtils';
 import { balanceTitlesPerSource } from '../utils/newsBalancingUtils';
 import { compareNewsListOrder } from '../utils/newsListOrder';
+import { retainEditorialArticles } from './editorialNews';
 
 interface CacheEntry {
   timestamp: number;
@@ -156,7 +157,7 @@ export function loadAllNewsArticles(serverTimeISO: string): BreakingNewsArticle[
     };
   });
 
-  return deduplicateNewsArticles(normalized);
+  return retainEditorialArticles(deduplicateNewsArticles(normalized));
 }
 
 export interface NewsFeedQuery {

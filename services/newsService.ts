@@ -13,6 +13,7 @@ import staticNewsRaw from '../data/latestNews.json';
 import { fetchLiveAlbanianFeeds } from './liveAlbanianNewsService';
 import { balanceTitlesPerSource } from '../utils/newsBalancingUtils';
 import { compareNewsListOrder } from '../utils/newsListOrder';
+import { normalizeImageCredit, retainEditorialArticles } from './editorialNews';
 
 /**
  * GET news from NOVARIC backend with flexible query parameters.
@@ -105,6 +106,7 @@ const normalizeBackendNews = (item: any): BreakingNewsArticle | null => {
     newsAuthenticity: item.newsAuthenticity || item.news_authenticity || 'ACCURACY_UNCLEAR',
     sourceReliability: item.sourceReliability || item.source_reliability || 'UNRELIABLE_UNKNOWN',
     shkoderNewsCategory: item.shkoderNewsCategory || item.shkoder_news_category,
+    imageCredit: normalizeImageCredit(item.imageCredit),
 
     // -----------------------------
     // NER — BACKEND AUTHORITATIVE
@@ -200,7 +202,7 @@ export const fetchBreakingNews = async (
 
       if (sanitized.length > 0) {
         const merged = deduplicateNewsArticles([...liveAlbanian, ...sanitized]);
-        return balanceTitlesPerSource(merged, 3);
+        return keepHouseArticles(balanceTitlesPerSource(merged, 3), category);
       }
     } else {
       console.warn('[newsService] Remote news response was empty or invalid; switching to local news dataset.');
@@ -211,8 +213,16 @@ export const fetchBreakingNews = async (
 
   // Graceful fallback from local news dataset
   const mergedFallback = deduplicateNewsArticles([...liveAlbanian, ...getFallbackArticles(category)]);
-  return balanceTitlesPerSource(mergedFallback, 3);
+  return keepHouseArticles(balanceTitlesPerSource(mergedFallback, 3), category);
 };
+
+function keepHouseArticles(articles: BreakingNewsArticle[], category?: string): BreakingNewsArticle[] {
+  const cat = (category || 'all').toLowerCase();
+  if (cat !== 'all' && cat !== 'international' && cat !== 'global' && !cat.includes('ndërkomb')) {
+    return articles;
+  }
+  return retainEditorialArticles(articles);
+}
 
 /**
  * Structured News Feed Query with time windows, scopes, and cursor pagination
