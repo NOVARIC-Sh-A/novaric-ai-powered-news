@@ -1,4 +1,5 @@
 // utils/officialMediaPhoto.ts
+import cutoutReport from '../data/mediaPortraitCutouts.json';
 // MARAGON® media-personality photos follow the same rule as PARAGON® politician photos
 // (utils/officialPhoto.ts in the repo, photo audit 31.10.2026): a photo is shown only when it comes
 // from an OFFICIAL channel of the person — the broadcaster's programme page or press article, an
@@ -104,6 +105,15 @@ export function ownerSuppliedMediaPortraitSlug(url: unknown): string | null {
 
 export function isOwnerSuppliedMediaPortrait(url: unknown): boolean {
   return ownerSuppliedMediaPortraitSlug(url) !== null;
+}
+
+const APPROVED_MEDIA_CUTOUTS = new Set<string>(cutoutReport.approved);
+
+/** Transparent cut-out for an approved portrait, or null when the cut-out was rejected. */
+export function ownerSuppliedMediaPortraitCutout(url: unknown): string | null {
+  const slug = ownerSuppliedMediaPortraitSlug(url);
+  if (!slug || !APPROVED_MEDIA_CUTOUTS.has(slug)) return null;
+  return `/media-personalities/portraits/${slug}-cutout.webp`;
 }
 
 /** 225×300 alongside 450×600. Undefined unless `url` is an allowlisted portrait. */
