@@ -83,6 +83,31 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const server = http.createServer(app);
 
+// NDQA-I-03: baseline HTTP security headers for media.novaric.al.
+// HSTS without includeSubDomains (novaric.al has subdomains with invalid TLS). CSP starts in Report-Only mode.
+app.disable('x-powered-by');
+app.use((_req: Request, res: Response, next) => {
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader(
+    'Content-Security-Policy-Report-Only',
+    "default-src 'self'; " +
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://esm.sh https://cdn.jsdelivr.net https://www.googletagmanager.com; " +
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+      "img-src 'self' data: blob: https:; " +
+      "font-src 'self' data: https://fonts.gstatic.com; " +
+      "connect-src 'self' https: wss:; " +
+      "media-src 'self' https: blob:; " +
+      "frame-src 'self' https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com; " +
+      "worker-src 'self' blob:; " +
+      "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  );
+  next();
+});
+
 // Enable JSON body parsing for API endpoints
 app.use(express.json({ limit: '10mb' }));
 
