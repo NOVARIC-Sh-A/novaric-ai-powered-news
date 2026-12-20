@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CpuChipIcon, ShieldCheckIcon, BeakerIcon, ExclamationTriangleIcon, ChartBarIcon, ShareIcon, CheckIcon, InstagramIcon, ChatBubbleLeftRightIcon } from './icons';
 import { renderWithSuperscript } from '../utils/textUtils';
-import { AuthorAvatar, NORA_AI_PHOTO } from './AuthorAvatar';
+import { AuthorAvatar } from './AuthorAvatar';
 import GaugeChart from './GaugeChart';
 import { PieChart } from './PieChart';
 import { RadarChart } from './RadarChart';
@@ -39,16 +39,12 @@ const StatCard: React.FC<{ value: string; label: string; }> = ({ value, label })
 export const NoraAiProfilePage: React.FC<NoraAiProfilePageProps> = ({ onBack }) => {
   const { language } = useLanguage();
   const isEnglish = language === 'en';
-  const pageTitle = isEnglish
-    ? `AI Analyst Profile: Nora | NOVARIC®`
-    : `Profili i Analistes së IA: Nora | NOVARIC®`;
-  const pageDescription = isEnglish
-    ? "Meet Nora, the NOVARIC® artificial intelligence analyst. Talk to Nora Live, then read her role, methodology, and ethics."
-    : "Zbuloni rolin, metodologjinë dhe filozofinë e Norës, analistes së inteligjencës artificiale që fuqizon platformën NOVARIC®.";
-  const pageImageUrl = NORA_AI_PHOTO;
+  const pageTitle = 'Fol drejtpërdrejt me Norën — NOVARIC® Media House';
+  const pageDescription = 'Analistja e IA-së e NOVARIC® Media House — fol drejtpërdrejt me zë dhe video në shqip dhe anglisht. Talk live with Nora, NOVARIC®\'s interactive AI analyst.';
+  const pageImageUrl = 'https://media.novaric.al/og/nora-live-hub-v0.14-20261220.jpg';
   const pageUrl = `${CANONICAL_URL.replace(/\/$/, '')}${NORA_PATH}`;
     
-  useSeo(pageTitle, pageDescription, pageImageUrl, pageUrl);
+  useSeo(pageTitle, pageDescription, pageImageUrl, pageUrl, undefined, pageTitle);
 
   const iconClass = "w-7 h-7 text-primary-600 dark:text-primary-400";
 
