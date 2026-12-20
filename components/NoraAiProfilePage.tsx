@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CpuChipIcon, ShieldCheckIcon, BeakerIcon, ExclamationTriangleIcon, ChartBarIcon, ShareIcon, CheckIcon, InstagramIcon } from './icons';
+import { CpuChipIcon, ShieldCheckIcon, BeakerIcon, ExclamationTriangleIcon, ChartBarIcon, ShareIcon, CheckIcon, InstagramIcon, ChatBubbleLeftRightIcon } from './icons';
 import { renderWithSuperscript } from '../utils/textUtils';
 import { AuthorAvatar, NORA_AI_PHOTO } from './AuthorAvatar';
 import GaugeChart from './GaugeChart';
@@ -7,6 +7,10 @@ import { PieChart } from './PieChart';
 import { RadarChart } from './RadarChart';
 import { useSeo } from '../hooks/useSeo';
 import { JsonLd } from './JsonLd';
+import { useLanguage } from '../contexts/LanguageContext';
+import { NoraDidAgentEmbed } from './NoraDidAgentEmbed';
+import { NORA_PATH } from '../utils/noraNavigation';
+import { CANONICAL_URL } from '../config/constants';
 
 interface NoraAiProfilePageProps {
   onBack: () => void;
@@ -33,11 +37,18 @@ const StatCard: React.FC<{ value: string; label: string; }> = ({ value, label })
 
 
 export const NoraAiProfilePage: React.FC<NoraAiProfilePageProps> = ({ onBack }) => {
-  const pageTitle = `Profili i Analistes së IA: Nora | NOVARIC®`;
-  const pageDescription = "Zbuloni rolin, metodologjinë dhe filozofinë e Norës, analistes së inteligjencës artificiale që fuqizon platformën NOVARIC®.";
+  const { language } = useLanguage();
+  const isEnglish = language === 'en';
+  const pageTitle = isEnglish
+    ? `AI Analyst Profile: Nora | NOVARIC®`
+    : `Profili i Analistes së IA: Nora | NOVARIC®`;
+  const pageDescription = isEnglish
+    ? "Meet Nora, the NOVARIC® artificial intelligence analyst. Talk to Nora Live, then read her role, methodology, and ethics."
+    : "Zbuloni rolin, metodologjinë dhe filozofinë e Norës, analistes së inteligjencës artificiale që fuqizon platformën NOVARIC®.";
   const pageImageUrl = NORA_AI_PHOTO;
+  const pageUrl = `${CANONICAL_URL.replace(/\/$/, '')}${NORA_PATH}`;
     
-  useSeo(pageTitle, pageDescription, pageImageUrl, window.location.href);
+  useSeo(pageTitle, pageDescription, pageImageUrl, pageUrl);
 
   const iconClass = "w-7 h-7 text-primary-600 dark:text-primary-400";
 
@@ -139,17 +150,17 @@ export const NoraAiProfilePage: React.FC<NoraAiProfilePageProps> = ({ onBack }) 
     },
     "description": "Nora është një sistem i avancuar i Inteligjencës Artificiale (IA) i projektuar nga NOVARIC®. E bazuar në modelet më të fundit gjuhësorë të Google, Nora është specializuar për të analizuar, verifikuar dhe dekonstruktuar përmbajtjen mediatike në kontekstin unik shqiptar.",
     "image": pageImageUrl,
-    "url": window.location.href,
+    "url": pageUrl,
     "sameAs": "https://aistudio.instagram.com/ai/835800359406469/"
   };
 
   return (
     <main className="flex-grow container mx-auto px-4 py-8">
       <JsonLd data={noraProfileJsonLd} />
-      <div className="max-w-3xl mx-auto bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-lg shadow-xl">
+      <div className="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-lg shadow-xl">
         <div className="mb-6">
             <button onClick={onBack} className="inline-flex items-center px-4 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 font-semibold rounded-md shadow-sm transition">
-                &larr; <span className="ml-2">Kthehu Pas</span>
+                &larr; <span className="ml-2">{isEnglish ? 'Go Back' : 'Kthehu Pas'}</span>
             </button>
         </div>
         
@@ -159,9 +170,30 @@ export const NoraAiProfilePage: React.FC<NoraAiProfilePageProps> = ({ onBack }) 
             Nora (AI)
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-300 mt-2">
-            Analistja e Inteligjencës Artificiale e NOVARIC®
+            {isEnglish
+              ? <>The Artificial Intelligence Analyst of {renderWithSuperscript('NOVARIC®')}</>
+              : <>Analistja e Inteligjencës Artificiale e {renderWithSuperscript('NOVARIC®')}</>}
           </p>
         </header>
+
+        <Section
+          title={isEnglish ? 'Talk to Nora Live' : 'Fol drejtpërdrejt me Norën'}
+          icon={<ChatBubbleLeftRightIcon className={iconClass} />}
+        >
+            <div className="not-prose space-y-4">
+                <p className="text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+                    {isEnglish
+                      ? 'Start a live conversation with Nora, the NOVARIC® interactive AI avatar. Use the microphone or chat in the panel below.'
+                      : 'Filloni një bisedë të drejtpërdrejtë me Norën, avatarin interaktiv të IA-së të NOVARIC®. Përdorni mikrofonin ose chatin në panelin më poshtë.'}
+                </p>
+                <NoraDidAgentEmbed language={isEnglish ? 'en' : 'sq'} />
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEnglish
+                      ? 'Transparency: Nora is an artificial intelligence system, not a human journalist. Live answers can be incomplete or wrong and do not replace editorial review under PARAGON® and NOVARIC® standards.'
+                      : 'Transparencë: Nora është një sistem i inteligjencës artificiale, jo një gazetare njerëzore. Përgjigjet live mund të jenë të paplota ose të pasakta dhe nuk zëvendësojnë rishikimin editorial sipas standardeve PARAGON® dhe NOVARIC®.'}
+                </p>
+            </div>
+        </Section>
 
         <Section title="Kush është Nora?" icon={<CpuChipIcon className={iconClass} />}>
             <p>Nora nuk është një person, por një sistem i avancuar i Inteligjencës Artificiale (IA) i projektuar nga {renderWithSuperscript('NOVARIC®')}. E bazuar në modelet më të fundit gjuhësorë të Google, Nora është specializuar për të analizuar, verifikuar dhe dekonstruktuar përmbajtjen mediatike në kontekstin unik shqiptar, duke aplikuar korniza të avancuara si PARAGON® për vlerësimin e performancës dhe kuadrin hermeneutik për analizë të thelluar kulturore.</p>
