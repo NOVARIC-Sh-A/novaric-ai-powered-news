@@ -30,6 +30,7 @@ import { fetchMaragonReport } from './services/dataService';
 import { canonicalPoliticianKey, findPolitician, politicianPathId, routeFromLocation, POLITICIANS_LIST_PATH } from './utils/politicianNavigation';
 import { findMediaProfile, mediaProfilePath, mediaSlugFor, routeMediaFromLocation, MEDIA_LIST_PATH } from './utils/mediaNavigation';
 import { METHODOLOGY_PATH, routeMethodologyFromLocation } from './utils/methodologyNavigation';
+import { NORA_PATH, routeNoraFromLocation } from './utils/noraNavigation';
 import { MARAGON_NOTICE_PATH, maragonNoticeVisible, routeMaragonNoticeFromLocation } from './utils/maragonNoticeNavigation';
 import { MARAGON_NOTICE_DESCRIPTION, MARAGON_NOTICE_TITLE } from './data/maragon/maragonNoticeContent';
 import { MARAGON_AM10_DESCRIPTION, MARAGON_AM10_PATH, MARAGON_AM10_TITLE } from './utils/routeSeo';
@@ -224,6 +225,11 @@ export const App: React.FC = () => {
         pageTitle = 'NOVARIC® Forecast 2027 | Parashikimi 2027 | Botimi i parë';
         pageDescription = 'Botimi i parë i NOVARIC® Forecast 2027, 18 nëntor 2026, i nënshkruar nga Dr Alban Gj. THIKA. Nuk është këshillë investimi.';
         break;
+      case 'noraAiProfile':
+        pageTitle = 'Profili i Analistes së IA: Nora | NOVARIC®';
+        pageDescription = 'Fol drejtpërdrejt me Norën, analisten e inteligjencës artificiale të NOVARIC®. Nora është një sistem IA, jo një gazetare njerëzore.';
+        pageImageUrl = '/authors/nora-ai.jpg';
+        break;
       case 'maragonAm10':
         pageTitle = MARAGON_AM10_TITLE;
         pageDescription = MARAGON_AM10_DESCRIPTION;
@@ -405,6 +411,19 @@ export const App: React.FC = () => {
         }
         setCurrentPage('analysisMethodology');
         setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${METHODOLOGY_PATH}`);
+        return;
+      }
+
+      if (routeNoraFromLocation(pathname, window.location.search)) {
+        if (
+          typeof window !== 'undefined' &&
+          window.location.protocol !== 'blob:' &&
+          (pathname.replace(/\/+$/, '') !== NORA_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'noraAiProfile' }, '', NORA_PATH);
+        }
+        setCurrentPage('noraAiProfile');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NORA_PATH}`);
         return;
       }
 
@@ -787,6 +806,9 @@ export const App: React.FC = () => {
     } else if (page === 'analysisMethodology' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'analysisMethodology' }, '', METHODOLOGY_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${METHODOLOGY_PATH}`);
+    } else if (page === 'noraAiProfile' && window.location.protocol !== 'blob:') {
+      window.history.pushState({ page: 'noraAiProfile' }, '', NORA_PATH);
+      setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NORA_PATH}`);
     } else if (page === 'maragonNotice' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'maragonNotice' }, '', MARAGON_NOTICE_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${MARAGON_NOTICE_PATH}`);
@@ -851,6 +873,10 @@ export const App: React.FC = () => {
       }
       if (routeMethodologyFromLocation(path, window.location.search)) {
         setCurrentPage('analysisMethodology');
+        return;
+      }
+      if (routeNoraFromLocation(path, window.location.search)) {
+        setCurrentPage('noraAiProfile');
         return;
       }
       if (routeMaragonNoticeFromLocation(path, window.location.search)) {
