@@ -226,9 +226,10 @@ export const App: React.FC = () => {
         pageDescription = 'Botimi i parë i NOVARIC® Forecast 2027, 18 nëntor 2026, i nënshkruar nga Dr Alban Gj. THIKA. Nuk është këshillë investimi.';
         break;
       case 'noraAiProfile':
-        pageTitle = 'Profili i Analistes së IA: Nora | NOVARIC®';
-        pageDescription = 'Fol drejtpërdrejt me Norën, analisten e inteligjencës artificiale të NOVARIC®. Nora është një sistem IA, jo një gazetare njerëzore.';
-        pageImageUrl = '/authors/nora-ai.jpg';
+        pageTitle = 'Fol drejtpërdrejt me Norën — NOVARIC® Media House';
+        pageDescription = 'Analistja e IA-së e NOVARIC® Media House — fol drejtpërdrejt me zë dhe video në shqip dhe anglisht. Talk live with Nora, NOVARIC®\'s interactive AI analyst.';
+        pageImageUrl = 'https://media.novaric.al/og/nora-live-hub-v0.14-20261220.jpg';
+        pageImageAlt = 'Fol drejtpërdrejt me Norën — NOVARIC® Media House';
         break;
       case 'maragonAm10':
         pageTitle = MARAGON_AM10_TITLE;

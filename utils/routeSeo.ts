@@ -194,6 +194,32 @@ export function maragonAm10Seo(): OgFields {
   };
 }
 
+export const NORA_PATH = '/nora';
+export const NORA_SHARE_TITLE = 'Fol drejtpërdrejt me Norën — NOVARIC® Media House';
+export const NORA_SHARE_DESCRIPTION = 'Analistja e IA-së e NOVARIC® Media House — fol drejtpërdrejt me zë dhe video në shqip dhe anglisht. Talk live with Nora, NOVARIC®\'s interactive AI analyst.';
+export const NORA_SHARE_SITE_NAME = 'NOVARIC® Media House';
+export const NORA_SHARE_IMAGE = `${OG_SITE}/og/nora-live-hub-v0.14-20261220.jpg`;
+export const NORA_SHARE_IMAGE_ALT = 'Fol drejtpërdrejt me Norën — NOVARIC® Media House';
+export const NORA_SHARE_IMAGE_WIDTH = 1200;
+export const NORA_SHARE_IMAGE_HEIGHT = 630;
+export const NORA_SHARE_IMAGE_TYPE = 'image/jpeg';
+
+export function noraSeo(): OgFields {
+  return {
+    title: NORA_SHARE_TITLE,
+    documentTitle: NORA_SHARE_TITLE,
+    description: NORA_SHARE_DESCRIPTION,
+    url: `${OG_SITE}${NORA_PATH}`,
+    image: NORA_SHARE_IMAGE,
+    imageAlt: NORA_SHARE_IMAGE_ALT,
+    type: 'website',
+    siteName: NORA_SHARE_SITE_NAME,
+    imageWidth: NORA_SHARE_IMAGE_WIDTH,
+    imageHeight: NORA_SHARE_IMAGE_HEIGHT,
+    imageType: NORA_SHARE_IMAGE_TYPE,
+  };
+}
+
 export function forecastSeo(): OgFields {
   const url = `${OG_SITE}/forecast-2027`;
   return {

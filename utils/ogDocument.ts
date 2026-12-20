@@ -18,6 +18,12 @@ export interface OgFields {
   jsonLd?: unknown;
   robots?: string;
   author?: string;
+  /** When set, used as the HTML document title instead of the default suffix. */
+  documentTitle?: string;
+  siteName?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageType?: string;
 }
 
 export function escapeHtml(value: string): string {
@@ -87,14 +93,19 @@ export function profileOg(profile: { name?: string | null; slug?: string | null;
 
 export function ogMetaBlock(fields: OgFields): string {
   const title = escapeHtml(fields.title);
-  const documentTitle = fields.title.includes('NOVARIC® Lajme me IA')
-    ? title
-    : `${title} | NOVARIC® Lajme me IA`;
+  const documentTitle = fields.documentTitle
+    ? escapeHtml(fields.documentTitle)
+    : fields.title.includes('NOVARIC® Lajme me IA')
+      ? title
+      : `${title} | NOVARIC® Lajme me IA`;
   const description = escapeHtml(fields.description);
   const url = escapeHtml(fields.url);
   const image = escapeHtml(fields.image);
   const imageAlt = escapeHtml(fields.imageAlt);
   const type = fields.type || 'website';
+  const siteName = escapeHtml(fields.siteName || 'NOVARIC® Lajme me IA');
+  const imageWidth = String(fields.imageWidth || 1200);
+  const imageHeight = String(fields.imageHeight || 630);
   const lines = [
     `<title>${documentTitle}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -102,22 +113,30 @@ export function ogMetaBlock(fields: OgFields): string {
     `<link rel="alternate" hreflang="sq" href="${url}" />`,
     `<link rel="alternate" hreflang="x-default" href="${url}" />`,
     `<meta property="og:locale" content="sq_AL" />`,
-    `<meta property="og:site_name" content="NOVARIC® Lajme me IA" />`,
+    `<meta property="og:site_name" content="${siteName}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:image" content="${image}" />`,
+  ];
+  if (fields.imageType) {
+    lines.push(`<meta property="og:image:secure_url" content="${image}" />`);
+    lines.push(`<meta property="og:image:type" content="${escapeHtml(fields.imageType)}" />`);
+  }
+  lines.push(
     `<meta property="og:image:alt" content="${imageAlt}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:width" content="${imageWidth}" />`,
+    `<meta property="og:image:height" content="${imageHeight}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:type" content="${type}" />`,
+  );
+  lines.push(
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:site" content="@novaricmedia" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     `<meta name="twitter:image:alt" content="${imageAlt}" />`,
-  ];
+  );
   if (fields.author) {
     lines.push(`<meta name="author" content="${escapeHtml(fields.author)}" />`);
   }
