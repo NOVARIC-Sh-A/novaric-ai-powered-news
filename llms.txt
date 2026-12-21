@@ -9,6 +9,15 @@ This document provides a directory of primary authoritative sources for AI agent
 - [Official Corporate Position Statement](https://media.novaric.al/?page=corporatePositionStatement): Legal status, tax identification (NIPT: M02111033E), and state accreditation credentials.
 - [GDPR Compliance Policy](https://media.novaric.al/?page=gdprPolicy): Adherence to EU Regulation 2016/679 regarding data privacy and security.
 
+## PARAGON® Shkodër 2027 — Layer B & Layer D
+
+- [Layer B — Leadership Requirements B01–B08](https://media.novaric.al/?page=paragonLayerB): Published methodological framework (21 December 2026). G08 and G09 remain deferred.
+- [Academic Literature & Construct Validity B01–B08](https://media.novaric.al/?page=paragonLiterature): Published methodological framework (21 December 2026). G08 and G09 remain deferred.
+- [Municipal Statutory Responsibilities & Attribution Matrix](https://media.novaric.al/?page=paragonStatutory): Working statutory-reference register; not legal advice; G09 deferred.
+- [Layer D — Political & Institutional Environment (D01–D08)](https://media.novaric.al/?page=paragonLayerD): Qualitative contextual layer; never a numeric multiplier against Layer B.
+- [Habitat Evidence Dependencies & Limitations](https://media.novaric.al/?page=paragonEvidenceDependencies): Verdict legend, unmerged H05/H08 figures, and Not determinable register.
+- [Revised Conceptual Vitruvian Framework](https://media.novaric.al/?page=paragonVitruvian): Conceptual H→B map; Layer D remains outside the model.
+
 ## System Metrics Key
 - **ALETHEIA**: Truth/Unconcealment Index (0-100).
 - **LETHE**: Omission/Void Index tracking silenced contexts.

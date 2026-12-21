@@ -128,7 +128,13 @@ export type Page =
   | 'paragonH07'
   | 'paragonH08'
   | 'paragonH09'
-  | 'paragonH10';
+  | 'paragonH10'
+  | 'paragonLayerB'
+  | 'paragonLiterature'
+  | 'paragonStatutory'
+  | 'paragonLayerD'
+  | 'paragonEvidenceDependencies'
+  | 'paragonVitruvian';
 
 export type SourceType = 'albanian' | 'international' | 'balkan' | 'regional';
 export type NewsAuthenticityRating = 'VERIFIED_ACCURATE' | 'MOSTLY_ACCURATE' | 'PARTIALLY_ACCURATE' | 'ACCURACY_UNCLEAR' | 'POTENTIAL_MISINFORMATION';

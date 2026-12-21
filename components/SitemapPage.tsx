@@ -207,6 +207,13 @@ export const SitemapPage: React.FC<SitemapPageProps> = (props) => {
                 {props.onNavigateToEuropeanEthicsStructures && <PageLink onClick={props.onNavigateToEuropeanEthicsStructures} icon={<DocumentTextIcon className={iconClass}/>}>Strukturat Etike Evropiane</PageLink>}
                 <PageLink onClick={props.onNavigateToParagonVisualizationPage} icon={<PresentationChartLineIcon className={iconClass}/>}>Modeli Analitik PARAGON®</PageLink>
                 <PageLink onClick={props.onNavigateToParagonNetworkMap} icon={<MapIcon className={iconClass}/>}>Harta e Rrjetit PARAGON®</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonShkoder2027' }))} icon={<ChartBarIcon className={iconClass}/>}>PARAGON® Shkodër 2027</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonLayerB' }))} icon={<BookOpenIcon className={iconClass}/>}>Shtresa B — B01–B08</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonLiterature' }))} icon={<BookOpenIcon className={iconClass}/>}>Literatura akademike B01–B08</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonStatutory' }))} icon={<ScaleIcon className={iconClass}/>}>Përgjegjësitë ligjore të bashkisë</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonLayerD' }))} icon={<BuildingLibraryIcon className={iconClass}/>}>Shtresa D — D01–D08</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonEvidenceDependencies' }))} icon={<DocumentTextIcon className={iconClass}/>}>Varësitë e provave të Habitatit</PageLink>
+                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonVitruvian' }))} icon={<PresentationChartLineIcon className={iconClass}/>}>Korniza konceptuale Vitruviane</PageLink>
                 <PageLink onClick={props.onNavigateToPowerNetworkAnalysis} icon={<MapIcon className={iconClass}/>}>Harta e Rrjetit të Pushtetit</PageLink>
                 <PageLink onClick={props.onNavigateToBibliografiaEZgjeruar} icon={<BookOpenIcon className={iconClass}/>}>Bibliografia e Zgjeruar</PageLink>
                 <PageLink onClick={props.onNavigateToJurisprudence} icon={<ScaleIcon className={iconClass}/>}>Përforcimi i Shtetit të Së Drejtës</PageLink>

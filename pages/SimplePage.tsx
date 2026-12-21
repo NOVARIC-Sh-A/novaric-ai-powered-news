@@ -91,6 +91,12 @@ import {
   FakeNewsArchivePage,
   ReputationWarRoom,
   AuthorProfilePage,
+  ParagonLayerBPage,
+  ParagonLiteraturePage,
+  ParagonStatutoryPage,
+  ParagonLayerDPage,
+  ParagonEvidenceDependenciesPage,
+  ParagonVitruvianPage,
 } from '../components';
 import { VipProfile, Page, ParliamentDistrict } from '../types';
 import { runAnalysisForVip } from '../services/paragonEngine';
@@ -738,6 +744,18 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
         return <WhitepaperVisualizationPage onBack={onBack} />;
     case 'aiReadinessMatrix':
         return <AiReadinessMatrixPage onBack={onBack} />;
+    case 'paragonLayerB':
+        return <ParagonLayerBPage onBack={onBack} onNavigatePage={(targetPage: string) => onNavigate(targetPage as Page)} />;
+    case 'paragonLiterature':
+        return <ParagonLiteraturePage onBack={onBack} onNavigatePage={(targetPage: string) => onNavigate(targetPage as Page)} />;
+    case 'paragonStatutory':
+        return <ParagonStatutoryPage onBack={onBack} onNavigatePage={(targetPage: string) => onNavigate(targetPage as Page)} />;
+    case 'paragonLayerD':
+        return <ParagonLayerDPage onBack={onBack} onNavigatePage={(targetPage: string) => onNavigate(targetPage as Page)} />;
+    case 'paragonEvidenceDependencies':
+        return <ParagonEvidenceDependenciesPage onBack={onBack} onNavigatePage={(targetPage: string) => onNavigate(targetPage as Page)} />;
+    case 'paragonVitruvian':
+        return <ParagonVitruvianPage onBack={onBack} onNavigatePage={(targetPage: string) => onNavigate(targetPage as Page)} />;
     default:
       return (
         <div className="container mx-auto p-8">
