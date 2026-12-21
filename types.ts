@@ -117,7 +117,18 @@ export type Page =
   | 'maragonCardMockup'
   | 'maragonProfile'
   | 'authorProfile'
-  | 'profiliIAutorit';
+  | 'profiliIAutorit'
+  | 'paragonShkoder2027'
+  | 'paragonH01'
+  | 'paragonH02'
+  | 'paragonH03'
+  | 'paragonH04'
+  | 'paragonH05'
+  | 'paragonH06'
+  | 'paragonH07'
+  | 'paragonH08'
+  | 'paragonH09'
+  | 'paragonH10';
 
 export type SourceType = 'albanian' | 'international' | 'balkan' | 'regional';
 export type NewsAuthenticityRating = 'VERIFIED_ACCURATE' | 'MOSTLY_ACCURATE' | 'PARTIALLY_ACCURATE' | 'ACCURACY_UNCLEAR' | 'POTENTIAL_MISINFORMATION';

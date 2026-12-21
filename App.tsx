@@ -79,6 +79,9 @@ const WhitepaperVisualizationPage = lazy(() => import('./components/WhitepaperVi
 const AiReadinessMatrixPage = lazy(() => import('./components/AiReadinessMatrixPage').then(m => ({ default: m.AiReadinessMatrixPage as ComponentType<any> })));
 const PoliticiansPage = lazy(() => import('./components/PoliticiansPage').then(m => ({ default: m.PoliticiansPage as ComponentType<any> })));
 const AuthorProfilePage = lazy(() => import('./components/DrAlbanProfilePage').then(m => ({ default: m.AuthorProfilePage as ComponentType<any> })));
+const ParagonShkoder2027Page = lazy(() => import('./components/ParagonShkoder2027Page').then(m => ({ default: m.ParagonShkoder2027Page as ComponentType<any> })));
+const ParagonH01DetailPage = lazy(() => import('./components/ParagonH01DetailPage').then(m => ({ default: m.ParagonH01DetailPage as ComponentType<any> })));
+const ParagonHabitatDetailPage = lazy(() => import('./components/ParagonHabitatDetailPage').then(m => ({ default: m.ParagonHabitatDetailPage as ComponentType<any> })));
 
 interface AppData {
   profiles: VipProfile[];
@@ -292,6 +295,28 @@ export const App: React.FC = () => {
         pageDescription = 'INDIVIDUAL AUTHOR REPRESENTATION, FREEDOM OF EXPRESSION & SOCIAL MEDIA DISCLAIMER. Document ID: NVR-MEDIA-LEG-001. Author: Dr Alban Gj. THIKA (Maltese Citizen).';
         pageImageUrl = '/authors/alban-thika.jpg';
         break;
+      case 'paragonShkoder2027':
+        pageTitle = 'NOVARIC® PARAGON® — Shkodër 2027: Beyond the Status Quo';
+        pageDescription = 'Një kornizë kërkimore e bazuar në evidencë mbi gjendjen e habitatit, kapacitetet drejtuese, potencialin zhvillimor dhe konvergjencën europiane të Bashkisë Shkodër.';
+        break;
+      case 'paragonH01':
+        pageTitle = 'NOVARIC® PARAGON® Shkodër 2027 · H01: Shëndeti Demografik dhe Dinamika e Popullsisë (DRAFT)';
+        pageDescription = 'Evidencë zyrtare demografike (INSTAT Census 2023, Eurostat, GHSL) për pikën e habitatit H01 të PARAGON® Shkodër 2027. DRAFT — në pritje të miratimit nga Dr Alban Gj. THIKA.';
+        break;
+      case 'paragonH02':
+      case 'paragonH03':
+      case 'paragonH04':
+      case 'paragonH05':
+      case 'paragonH06':
+      case 'paragonH07':
+      case 'paragonH08':
+      case 'paragonH09':
+      case 'paragonH10': {
+        const domainCode = currentPage.replace('paragon', '');
+        pageTitle = `NOVARIC® PARAGON® Shkodër 2027 · ${domainCode} (Regjistër i ngrirë v1.0)`;
+        pageDescription = `Regjistër i ngrirë v1.0 (20 dhjetor 2026) për fushën e habitatit ${domainCode} të NOVARIC® PARAGON® Shkodër 2027. Kërkim i brendshëm; pa pikë të përbërë; nuk është publikuar.`;
+        break;
+      }
       default:
         break;
     }
@@ -455,6 +480,12 @@ export const App: React.FC = () => {
         } else if (pathname === MARAGON_AM10_PATH || pathname === `${MARAGON_AM10_PATH}/`) {
           setCurrentPage('maragonAm10');
           setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${MARAGON_AM10_PATH}`);
+          return;
+        } else if (pathname === '/zgjedhjet-vendore-2027/shkoder' || pathname === '/zgjedhjet-vendore-2027/shkoder/') {
+          setCurrentPage('paragonShkoder2027');
+          return;
+        } else if (pathname === '/paragon/h01' || pathname === '/paragon/h01/') {
+          setCurrentPage('paragonH01');
           return;
         }
       }
@@ -884,6 +915,28 @@ export const App: React.FC = () => {
         setCurrentPage('maragonNotice');
         return;
       }
+      if (path === '/zgjedhjet-vendore-2027/shkoder' || path === '/zgjedhjet-vendore-2027/shkoder/' || page === 'paragonShkoder2027') {
+        setCurrentPage('paragonShkoder2027');
+        return;
+      }
+      if (path === '/paragon/h01' || path === '/paragon/h01/' || page === 'paragonH01') {
+        setCurrentPage('paragonH01');
+        return;
+      }
+      if (
+        page === 'paragonH02' ||
+        page === 'paragonH03' ||
+        page === 'paragonH04' ||
+        page === 'paragonH05' ||
+        page === 'paragonH06' ||
+        page === 'paragonH07' ||
+        page === 'paragonH08' ||
+        page === 'paragonH09' ||
+        page === 'paragonH10'
+      ) {
+        setCurrentPage(page);
+        return;
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => {
@@ -1106,6 +1159,31 @@ export const App: React.FC = () => {
       case 'authorProfile':
       case 'profiliIAutorit':
         return <Suspense fallback={<LoadingSpinner />}><AuthorProfilePage onBack={handleNavigateBack} onNavigate={navigateTo} /></Suspense>;
+
+      case 'paragonShkoder2027':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonShkoder2027Page onBack={handleNavigateBack} onOpenH01Detail={() => navigateTo('paragonH01')} /></Suspense>;
+
+      case 'paragonH01':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonH01DetailPage onBack={() => navigateTo('paragonShkoder2027')} /></Suspense>;
+
+      case 'paragonH02':
+      case 'paragonH03':
+      case 'paragonH04':
+      case 'paragonH05':
+      case 'paragonH06':
+      case 'paragonH07':
+      case 'paragonH08':
+      case 'paragonH09':
+      case 'paragonH10':
+        return (
+          <Suspense fallback={<LoadingSpinner />}>
+            <ParagonHabitatDetailPage
+              domainCode={currentPage.replace('paragon', '')}
+              onBack={() => navigateTo('paragonShkoder2027')}
+              onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)}
+            />
+          </Suspense>
+        );
 
       default:
         return <SimplePage

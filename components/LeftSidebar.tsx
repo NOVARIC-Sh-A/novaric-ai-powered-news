@@ -136,6 +136,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             <div className="overflow-y-auto pt-2 animate-fadeIn">
                 <ul className="space-y-2">
                     <CategoryButton
+                        onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonShkoder2027' }))}
+                        icon={<ChartBarIcon className={iconClass} />}
+                        label="PARAGON® Shkodër 2027"
+                        isActive={currentPage === 'paragonShkoder2027'}
+                    />
+                    <CategoryButton
                         onClick={onNavigateToShkoderPolitics || (() => onNavigateToNewsCategory('Politikë'))}
                         icon={<BuildingLibraryIcon className={iconClass} />}
                         label="Politikë"
