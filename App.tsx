@@ -223,6 +223,10 @@ export const App: React.FC = () => {
         pageTitle = 'Official Corporate Position Statement | NOVARIC® Group';
         pageDescription = 'Official corporate statement of NOVARIC® Group regarding operational timeline, compliance, and governance.';
         break;
+      case 'pressReleaseNovaricArt180':
+        pageTitle = 'Gjykata e Shkodrës pushon akuzën për «Fshehje të të ardhurave» (neni 180/1) ndaj Dr Alban Gj. THIKA dhe NOVARIC® Sh.A. – NOVARIC® Lajme me IA';
+        pageDescription = 'Komunikatë e NOVARIC® Sh.A.: me vendimin nr. 806 (2687) / 51-2026-2687, datë 22.06.2026, Gjykata e Shkodrës pushoi akuzën sipas nenit 180/1 të Kodit Penal; pushimi ka marrë formë të prerë.';
+        break;
       case 'nexusHumanistAiGovernance':
         pageTitle = 'NOVARIC® Nexus Humanist AI Code of Conduct & Operations Governance | N-DOC-10010-092026';
         pageDescription = 'Authoritative operational governance standard for artificial intelligence systems, LLMs, and autonomous agents (OpenClaw) under EU AI Act Regulation (EU) 2024/1689 and GDPR.';
@@ -1015,6 +1019,7 @@ export const App: React.FC = () => {
       profiles: appData.profiles,
       onNavigateToJasminaLumanajProfile: () => navigateTo('jasminaLumanajProfile'),
       onNavigateToPressReleaseNovaricVisa: () => navigateTo('pressReleaseNovaricVisa'),
+      onNavigateToPressReleaseNovaricArt180: () => navigateTo('pressReleaseNovaricArt180'),
       onNavigateToShkoderCulture: () => navigateTo('shkoderCulturePage'),
       onNavigateToShkoderShockTherapy: () => navigateTo('shkoderShockTherapy'),
       onNavigateToShkoderPolitics: () => navigateTo('shkoderPoliticsPage'),

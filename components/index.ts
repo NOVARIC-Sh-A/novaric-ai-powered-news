@@ -179,6 +179,7 @@ export * from './MaragonReportPage';
 export * from './MaragonSummaryDisplay';
 export * from './PressConferencesPage';
 export * from './PressReleaseNovaricVisaPage';
+export * from './PressReleaseNovaricArt180Page';
 export * from './ParagonLayerBDShell';
 export * from './ParagonLayerBDHubNav';
 export * from './ParagonLayerBPage';

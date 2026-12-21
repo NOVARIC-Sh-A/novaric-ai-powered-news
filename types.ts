@@ -99,6 +99,7 @@ export type Page =
   | 'jasminaLumanajProfile'
   | 'pressConferences'
   | 'pressReleaseNovaricVisa'
+  | 'pressReleaseNovaricArt180'
   | 'europeanCommission'
   | 'euCodeOfConduct'
   | 'euReferencesArchive'

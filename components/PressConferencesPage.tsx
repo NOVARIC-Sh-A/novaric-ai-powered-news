@@ -6,6 +6,7 @@ import { NewspaperIcon } from './icons';
 interface PressConferencesPageProps {
   onBack: () => void;
   onNavigateToPressReleaseNovaricVisa: () => void;
+  onNavigateToPressReleaseNovaricArt180: () => void;
 }
 
 const PressReleaseCard: React.FC<{ title: string; date: string; summary: string; onClick: () => void }> = ({ title, date, summary, onClick }) => (
@@ -27,7 +28,7 @@ const PressReleaseCard: React.FC<{ title: string; date: string; summary: string;
         {renderWithSuperscript(title)}
       </h3>
       <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 line-clamp-3">
-        {summary}
+        {renderWithSuperscript(summary)}
       </p>
       <span className="mt-4 inline-block font-semibold text-primary-600 dark:text-primary-400 group-hover:underline">
         Lexo të plotë &rarr;
@@ -36,8 +37,15 @@ const PressReleaseCard: React.FC<{ title: string; date: string; summary: string;
   </button>
 );
 
-export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBack, onNavigateToPressReleaseNovaricVisa }) => {
+export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBack, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180 }) => {
   const pressReleases = [
+    {
+      id: 'novaric-art180-dismissal',
+      title: "Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC® Sh.A.",
+      date: "21 Dhjetor, 2026",
+      summary: "NOVARIC® Sh.A. (NUIS M02111033E) bën me dije se me vendimin e seancës paraprake nr. 806 (2687) / 51-2026-2687, datë 22.06.2026, Gjykata e Shkallës së Parë e Juridiksionit të Përgjithshëm Shkodër pushoi akuzën sipas nenit 180/1 të Kodit Penal; pushimi ka marrë formë të prerë.",
+      action: onNavigateToPressReleaseNovaricArt180,
+    },
     {
       id: 'novaric-visa-case',
       title: "“NUK KA BAZË LIGJORE”: NOVARIC® Sh.A. DORËZON PROVAT NË POLICI",

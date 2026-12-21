@@ -16,9 +16,10 @@ import {
 interface CorporatePositionStatementProps {
   onBack: () => void;
   onNavigateToGdpr: () => void;
+  onNavigateToPressReleaseNovaricArt180?: () => void;
 }
 
-export const CorporatePositionStatement: React.FC<CorporatePositionStatementProps> = ({ onBack, onNavigateToGdpr }) => {
+export const CorporatePositionStatement: React.FC<CorporatePositionStatementProps> = ({ onBack, onNavigateToGdpr, onNavigateToPressReleaseNovaricArt180 }) => {
   const pageTitle = "Corporate Position Statement | NOVARIC® Sh.A.";
   const pageDescription = "Official institutional statement of NOVARIC® Sh.A. regarding state accreditation, professional education certifications from the Ministry of Finance, and legal transparency.";
   
@@ -246,6 +247,37 @@ export const CorporatePositionStatement: React.FC<CorporatePositionStatementProp
           </aside>
         </div>
       </main>
+
+      {/* Komunikata për shtyp */}
+      <section className="container mx-auto max-w-4xl px-4 pb-8 font-sans">
+        <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-6 border-l-4 border-blue-900 dark:border-blue-400 pl-4 uppercase tracking-wide">
+          Komunikata për shtyp
+        </h2>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-8">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">21.12.2026</p>
+          <p className="text-[10px] font-black uppercase tracking-widest text-blue-900 dark:text-blue-400 mb-3">
+            KOMUNIKATË PËR SHTYP · NJOFTIM I NOVARIC<sup>®</sup> Sh.A.
+          </p>
+          {onNavigateToPressReleaseNovaricArt180 ? (
+            <button
+              type="button"
+              onClick={onNavigateToPressReleaseNovaricArt180}
+              className="text-left w-full group"
+            >
+              <span className="block text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC<sup>®</sup> Sh.A.
+              </span>
+              <span className="inline-block mt-4 text-[10px] font-black uppercase tracking-widest text-blue-900 dark:text-blue-400 group-hover:underline">
+                Lexo komunikatën →
+              </span>
+            </button>
+          ) : (
+            <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC<sup>®</sup> Sh.A.
+            </p>
+          )}
+        </div>
+      </section>
 
       {/* LEGAL FOOTER */}
       <footer className="container mx-auto max-w-4xl px-4 py-20 border-t border-slate-200 dark:border-slate-800 text-center font-sans">
