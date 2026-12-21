@@ -41,6 +41,7 @@ import { FloatingHomeButton } from './components/FloatingHomeButton';
 import { useSeo } from './hooks/useSeo';
 import { stripHighlights } from './utils/textUtils';
 import { CANONICAL_URL } from './config/constants';
+import { getParagonLayerBDPage, isParagonLayerBDPage } from './data/paragonLayerBDNav';
 import { profileOpenGraph } from './utils/profileShare';
 import { JsonLd } from './components/JsonLd';
 import { UrlShortenerModal } from './components/UrlShortenerModal';
@@ -82,6 +83,12 @@ const AuthorProfilePage = lazy(() => import('./components/DrAlbanProfilePage').t
 const ParagonShkoder2027Page = lazy(() => import('./components/ParagonShkoder2027Page').then(m => ({ default: m.ParagonShkoder2027Page as ComponentType<any> })));
 const ParagonH01DetailPage = lazy(() => import('./components/ParagonH01DetailPage').then(m => ({ default: m.ParagonH01DetailPage as ComponentType<any> })));
 const ParagonHabitatDetailPage = lazy(() => import('./components/ParagonHabitatDetailPage').then(m => ({ default: m.ParagonHabitatDetailPage as ComponentType<any> })));
+const ParagonLayerBPage = lazy(() => import('./components/ParagonLayerBPage').then(m => ({ default: m.ParagonLayerBPage as ComponentType<any> })));
+const ParagonLiteraturePage = lazy(() => import('./components/ParagonLiteraturePage').then(m => ({ default: m.ParagonLiteraturePage as ComponentType<any> })));
+const ParagonStatutoryPage = lazy(() => import('./components/ParagonStatutoryPage').then(m => ({ default: m.ParagonStatutoryPage as ComponentType<any> })));
+const ParagonLayerDPage = lazy(() => import('./components/ParagonLayerDPage').then(m => ({ default: m.ParagonLayerDPage as ComponentType<any> })));
+const ParagonEvidenceDependenciesPage = lazy(() => import('./components/ParagonEvidenceDependenciesPage').then(m => ({ default: m.ParagonEvidenceDependenciesPage as ComponentType<any> })));
+const ParagonVitruvianPage = lazy(() => import('./components/ParagonVitruvianPage').then(m => ({ default: m.ParagonVitruvianPage as ComponentType<any> })));
 
 interface AppData {
   profiles: VipProfile[];
@@ -315,6 +322,17 @@ export const App: React.FC = () => {
         const domainCode = currentPage.replace('paragon', '');
         pageTitle = `NOVARIC® PARAGON® Shkodër 2027 · ${domainCode} (Regjistër i ngrirë v1.0)`;
         pageDescription = `Regjistër i ngrirë v1.0 (20 dhjetor 2026) për fushën e habitatit ${domainCode} të NOVARIC® PARAGON® Shkodër 2027. Kërkim i brendshëm; pa pikë të përbërë; nuk është publikuar.`;
+        break;
+      }
+      case 'paragonLayerB':
+      case 'paragonLiterature':
+      case 'paragonStatutory':
+      case 'paragonLayerD':
+      case 'paragonEvidenceDependencies':
+      case 'paragonVitruvian': {
+        const layerPage = getParagonLayerBDPage(currentPage);
+        pageTitle = layerPage.seoTitle;
+        pageDescription = layerPage.seoDescription;
         break;
       }
       default:
@@ -937,6 +955,10 @@ export const App: React.FC = () => {
         setCurrentPage(page);
         return;
       }
+      if (page && isParagonLayerBDPage(page)) {
+        setCurrentPage(page);
+        return;
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => {
@@ -1161,7 +1183,7 @@ export const App: React.FC = () => {
         return <Suspense fallback={<LoadingSpinner />}><AuthorProfilePage onBack={handleNavigateBack} onNavigate={navigateTo} /></Suspense>;
 
       case 'paragonShkoder2027':
-        return <Suspense fallback={<LoadingSpinner />}><ParagonShkoder2027Page onBack={handleNavigateBack} onOpenH01Detail={() => navigateTo('paragonH01')} /></Suspense>;
+        return <Suspense fallback={<LoadingSpinner />}><ParagonShkoder2027Page onBack={handleNavigateBack} onOpenH01Detail={() => navigateTo('paragonH01')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
 
       case 'paragonH01':
         return <Suspense fallback={<LoadingSpinner />}><ParagonH01DetailPage onBack={() => navigateTo('paragonShkoder2027')} /></Suspense>;
@@ -1184,6 +1206,19 @@ export const App: React.FC = () => {
             />
           </Suspense>
         );
+
+      case 'paragonLayerB':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonLayerBPage onBack={() => navigateTo('paragonShkoder2027')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
+      case 'paragonLiterature':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonLiteraturePage onBack={() => navigateTo('paragonShkoder2027')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
+      case 'paragonStatutory':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonStatutoryPage onBack={() => navigateTo('paragonShkoder2027')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
+      case 'paragonLayerD':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonLayerDPage onBack={() => navigateTo('paragonShkoder2027')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
+      case 'paragonEvidenceDependencies':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonEvidenceDependenciesPage onBack={() => navigateTo('paragonShkoder2027')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
+      case 'paragonVitruvian':
+        return <Suspense fallback={<LoadingSpinner />}><ParagonVitruvianPage onBack={() => navigateTo('paragonShkoder2027')} onNavigatePage={(targetPage: string) => navigateTo(targetPage as Page)} /></Suspense>;
 
       default:
         return <SimplePage

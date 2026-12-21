@@ -52,10 +52,12 @@ import { CandidateParagonProfileCard, PartyFramedPortrait } from './CandidatePar
 import { H01SummaryCard } from './H01SummaryCard';
 import { H01DemographicReviewSection } from './H01DemographicReviewSection';
 import { HabitatModelCCardsGrid } from './HabitatModelCCardsGrid';
+import { ParagonLayerBDHubNav } from './ParagonLayerBDHubNav';
 
 interface ParagonShkoder2027PageProps {
   onBack?: () => void;
   onOpenH01Detail?: () => void;
+  onNavigatePage?: (page: string) => void;
 }
 
 type SectionKey = 's01' | 's02' | 's03' | 's04' | 's05' | 's06' | 's07' | 's08';
@@ -106,6 +108,7 @@ const D_PROTOCOL_ROWS: {
 export const ParagonShkoder2027Page: React.FC<ParagonShkoder2027PageProps> = ({
   onBack,
   onOpenH01Detail,
+  onNavigatePage,
 }) => {
   // Keep Section 01 open by default as entry section of the page
   const [activeSection, setActiveSection] = useState<SectionKey>('s01');
@@ -1583,6 +1586,8 @@ export const ParagonShkoder2027Page: React.FC<ParagonShkoder2027PageProps> = ({
           </div>
         </div>
       )}
+
+      <ParagonLayerBDHubNav onNavigatePage={onNavigatePage} />
     </div>
   );
 };
