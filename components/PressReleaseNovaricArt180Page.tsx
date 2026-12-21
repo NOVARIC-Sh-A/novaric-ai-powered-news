@@ -62,8 +62,8 @@ const FactTable: React.FC<{
   valueHeader: string;
   rows: Array<{ field: React.ReactNode; value: React.ReactNode }>;
 }> = ({ caption, fieldHeader, valueHeader, rows }) => (
-  <div className="overflow-x-auto max-w-full -mx-1 px-1">
-    <table className="min-w-[36rem] w-full text-left text-sm border border-slate-200 dark:border-slate-600">
+  <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
+    <table className="w-full text-left text-sm border border-slate-200 dark:border-slate-600">
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="bg-slate-100 dark:bg-slate-700">
@@ -78,10 +78,10 @@ const FactTable: React.FC<{
       <tbody>
         {rows.map((row, index) => (
           <tr key={index} className="border-b border-slate-200 dark:border-slate-600 last:border-b-0">
-            <th scope="row" className="px-3 py-2 align-top font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/80">
+            <th scope="row" className="px-3 py-2 align-top font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/80 break-words">
               {row.field}
             </th>
-            <td className="px-3 py-2 align-top text-slate-700 dark:text-slate-300">{row.value}</td>
+            <td className="px-3 py-2 align-top text-slate-700 dark:text-slate-300 break-words">{row.value}</td>
           </tr>
         ))}
       </tbody>
@@ -130,11 +130,11 @@ export const PressReleaseNovaricArt180Page: React.FC<PressReleaseNovaricArt180Pa
     };
 
     applySeo();
-    const timer = window.setTimeout(applySeo, 0);
+    const timers = [0, 50, 250, 1000].map((delay) => window.setTimeout(applySeo, delay));
     document.body.classList.add('press-release-art180-print');
 
     return () => {
-      window.clearTimeout(timer);
+      timers.forEach((timer) => window.clearTimeout(timer));
       document.body.classList.remove('press-release-art180-print');
       document.title = previousTitle;
       const restoreLink = document.querySelector('link[rel="canonical"]');
@@ -263,7 +263,7 @@ export const PressReleaseNovaricArt180Page: React.FC<PressReleaseNovaricArt180Pa
   ];
 
   return (
-    <main className="flex-grow container mx-auto px-4 py-8 overflow-x-hidden">
+    <main className="flex-grow container mx-auto px-4 py-8">
       <JsonLd data={structuredData} />
       <style>{`
         @media print {
@@ -285,7 +285,7 @@ export const PressReleaseNovaricArt180Page: React.FC<PressReleaseNovaricArt180Pa
           }
         }
       `}</style>
-      <div className="press-release-art180-article max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-lg p-6 sm:p-10 shadow-xl border border-slate-200 dark:border-slate-700">
+      <div className="press-release-art180-article w-full max-w-3xl mx-auto min-w-0 bg-white dark:bg-slate-800 rounded-lg p-4 sm:p-10 shadow-xl border border-slate-200 dark:border-slate-700">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 press-release-art180-no-print">
           <button
             onClick={onBack}

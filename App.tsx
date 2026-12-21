@@ -963,6 +963,15 @@ export const App: React.FC = () => {
         setCurrentPage(page);
         return;
       }
+      if (page) {
+        setCurrentPage(page as Page);
+        setCurrentUrl(`${CANONICAL_URL}${window.location.search}`);
+        return;
+      }
+      if (!path || path === '/') {
+        setCurrentPage('main');
+        setCurrentUrl(CANONICAL_URL);
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => {
