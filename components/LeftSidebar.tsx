@@ -107,6 +107,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     'shkoderShockTherapy',
     'pressConferences',
     'pressReleaseNovaricVisa',
+    'pressReleaseNovaricArt180',
     'newsFeatureShkreliBeci',
     'openLetterShkreliBeci'
   ].includes(currentPage || '');

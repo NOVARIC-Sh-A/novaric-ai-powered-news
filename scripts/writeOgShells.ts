@@ -102,6 +102,7 @@ const sitemapPages: string[] = [
   'https://media.novaric.al/personalitete-mediatike',
   'https://media.novaric.al/metodologjia',
   'https://media.novaric.al/nora',
+  'https://media.novaric.al/?page=pressReleaseNovaricArt180',
   // The MARAGON® notice is listed only after its approval is recorded.
   ...(isMaragonNoticeLive() ? ['https://media.novaric.al/njoftim-maragon'] : []),
   ...mediaProfilesData

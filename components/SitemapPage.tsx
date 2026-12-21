@@ -96,6 +96,7 @@ interface SitemapPageProps {
   onNavigateToZodiacInfoPage: () => void;
   onNavigateToAiReadinessMatrix: () => void;
   onNavigateToCorporatePositionStatement: () => void;
+  onNavigateToPressReleaseNovaricArt180?: () => void;
   onNavigateToNexusAiGovernance?: () => void;
   onNavigateToForecast2027?: () => void;
   onNavigateToMaragonAm10?: () => void;
@@ -249,6 +250,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = (props) => {
                 <PageLink onClick={props.onNavigateToDeconstructNews} icon={<CpuChipIcon className={iconClass}/>}>Dekonstrukto Lajmin</PageLink>
                 <PageLink onClick={props.onNavigateToAiReadinessMatrix} icon={<CpuChipIcon className={iconClass}/>}>AI Readiness Matrix</PageLink>
                 <PageLink onClick={props.onNavigateToCorporatePositionStatement} icon={<DocumentTextIcon className={iconClass}/>}>Pozicioni Zyrtar Korporativ</PageLink>
+                <PageLink onClick={props.onNavigateToPressReleaseNovaricArt180} icon={<DocumentTextIcon className={iconClass}/>}>Komunikatë për shtyp – 21.12.2026 (neni 180/1)</PageLink>
             </Section>
 
             <Section title="Iniciativat NOVARIC®">

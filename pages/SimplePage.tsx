@@ -75,6 +75,7 @@ import {
   NovaricJournalManifestoPage,
   PressConferencesPage,
   PressReleaseNovaricVisaPage,
+  PressReleaseNovaricArt180Page,
   EuropeanCommissionPage,
   EuCodeOfConductPage,
   EuReferencesArchivePage,
@@ -113,9 +114,10 @@ interface SimplePageProps {
   onBack: () => void;
   onNavigateToJasminaLumanajProfile: () => void;
   onNavigateToPressReleaseNovaricVisa: () => void;
+  onNavigateToPressReleaseNovaricArt180: () => void;
 }
 
-export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profiles, parliamentData, onBack, onNavigateToJasminaLumanajProfile, onNavigateToPressReleaseNovaricVisa }) => {
+export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profiles, parliamentData, onBack, onNavigateToJasminaLumanajProfile, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180 }) => {
   const handleNavigateToVipProfile = (id: string | number) => {
     if (id === 'vip33') {
       onNavigate('authorProfile');
@@ -231,6 +233,7 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
             onNavigateToZodiacInfoPage={() => nav('zodiacInfoPage')}
             onNavigateToAiReadinessMatrix={() => nav('aiReadinessMatrix')}
             onNavigateToCorporatePositionStatement={() => nav('corporatePositionStatement')}
+            onNavigateToPressReleaseNovaricArt180={() => nav('pressReleaseNovaricArt180')}
         />;
     case 'parliamentMembersPage':
         return <Parliament2025Page data={parliamentData || []} profiles={profiles} onBack={onBack} onNavigateToProfilePage={(profile) => onNavigate('vipProfilePage', profile)} />;
@@ -262,7 +265,7 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
                     }}
                 />;
     case 'corporatePositionStatement':
-        return <CorporatePositionStatement onBack={onBack} onNavigateToGdpr={() => onNavigate('gdprPolicy')} />;
+        return <CorporatePositionStatement onBack={onBack} onNavigateToGdpr={() => onNavigate('gdprPolicy')} onNavigateToPressReleaseNovaricArt180={() => onNavigate('pressReleaseNovaricArt180')} />;
     case 'forecast2027':
         return <Forecast2027Page onBack={onBack} />;
     case 'maragonAm10':
@@ -702,9 +705,11 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
     case 'jasminaLumanajProfile':
         return <JasminaLumanajProfilePage onBack={onBack} />;
     case 'pressConferences':
-        return <PressConferencesPage onBack={onBack} onNavigateToPressReleaseNovaricVisa={onNavigateToPressReleaseNovaricVisa} />;
+        return <PressConferencesPage onBack={onBack} onNavigateToPressReleaseNovaricVisa={onNavigateToPressReleaseNovaricVisa} onNavigateToPressReleaseNovaricArt180={onNavigateToPressReleaseNovaricArt180} />;
     case 'pressReleaseNovaricVisa':
         return <PressReleaseNovaricVisaPage onBack={onBack} />;
+    case 'pressReleaseNovaricArt180':
+        return <PressReleaseNovaricArt180Page onBack={onBack} />;
     case 'europeanCommission':
         return <EuropeanCommissionPage onBack={onBack} />;
     case 'euCodeOfConduct':
