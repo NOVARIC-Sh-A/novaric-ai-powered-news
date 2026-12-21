@@ -6,6 +6,7 @@ export type Language = 'sq' | 'en';
 
 interface LanguageContextType {
   language: Language;
+  setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   t: (key: string) => string;
   translations: typeof appTranslations['sq'];
@@ -46,7 +47,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, t, translations: appTranslations[language] }}>
+    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t, translations: appTranslations[language] }}>
       {children}
     </LanguageContext.Provider>
   );
