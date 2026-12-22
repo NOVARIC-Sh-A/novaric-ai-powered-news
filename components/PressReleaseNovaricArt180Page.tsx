@@ -2,6 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { NewspaperIcon, PrinterIcon } from './icons';
 import { JsonLd } from './JsonLd';
 import { useSeo } from '../hooks/useSeo';
+import { PRESS_RELEASE_ART180_URL } from '../utils/pressReleaseArt180Navigation';
+import {
+  PRESS_RELEASE_ART180_DESCRIPTION,
+  PRESS_RELEASE_ART180_TITLE,
+  pressReleaseArt180JsonLd,
+} from '../utils/routeSeo';
 
 interface PressReleaseNovaricArt180PageProps {
   onBack: () => void;
@@ -9,35 +15,13 @@ interface PressReleaseNovaricArt180PageProps {
 
 type PressReleaseLang = 'sq' | 'en';
 
-const PAGE_URL = 'https://media.novaric.al/?page=pressReleaseNovaricArt180';
-const SEO_TITLE_SQ =
-  'Gjykata e Shkodrës pushon akuzën për «Fshehje të të ardhurave» (neni 180/1) ndaj Dr Alban Gj. THIKA dhe NOVARIC® Sh.A. – NOVARIC® Lajme me IA';
-const SEO_DESCRIPTION_SQ =
-  'Komunikatë e NOVARIC® Sh.A.: me vendimin nr. 806 (2687) / 51-2026-2687, datë 22.06.2026, Gjykata e Shkodrës pushoi akuzën sipas nenit 180/1 të Kodit Penal; pushimi ka marrë formë të prerë.';
+const PAGE_URL = PRESS_RELEASE_ART180_URL;
+const SEO_TITLE_SQ = PRESS_RELEASE_ART180_TITLE;
+const SEO_DESCRIPTION_SQ = PRESS_RELEASE_ART180_DESCRIPTION;
 const LOGO_URL =
   'https://novaric.co/wp-content/uploads/2025/07/NOVARIC-Logos_Master-WB-R_12062025_500x500.webp';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'NewsArticle',
-  headline:
-    'Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC® Sh.A.',
-  description: SEO_DESCRIPTION_SQ,
-  inLanguage: ['sq', 'en'],
-  datePublished: '2026-12-21',
-  genre: 'Press release / Corporate communication',
-  keywords:
-    'NOVARIC® Sh.A., Komunikatë për shtyp, Pozicioni Zyrtar Korporativ, Gjykata e Shkodrës, Neni 180/1, Fshehja e të ardhurave, Dr Alban Gj. THIKA',
-  mainEntityOfPage: PAGE_URL,
-  author: { '@type': 'Organization', name: 'NOVARIC® Sh.A.', taxID: 'M02111033E', url: 'https://novaric.eu' },
-  publisher: {
-    '@id': 'https://media.novaric.al/#organization',
-    '@type': 'NewsMediaOrganization',
-    name: 'NOVARIC® Lajme me IA | Shqipëri',
-  },
-  about:
-    'Preliminary-hearing decision No. 806 (2687) / 51-2026-2687 of 22.06.2026, Court Case No. 520005-01558-51-2026, criminal proceeding no. 1751/2024',
-};
+const structuredData = pressReleaseArt180JsonLd();
 
 const Brand: React.FC<{ withSha?: boolean }> = ({ withSha = false }) => (
   <>

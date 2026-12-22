@@ -1,6 +1,7 @@
 import React from 'react';
 import { JsonLd } from './JsonLd';
 import { useSeo } from '../hooks/useSeo';
+import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
 import { 
   ShieldCheckIcon, 
   BuildingLibraryIcon, 
@@ -259,10 +260,13 @@ export const CorporatePositionStatement: React.FC<CorporatePositionStatementProp
             KOMUNIKATË PËR SHTYP · NJOFTIM I NOVARIC<sup>®</sup> Sh.A.
           </p>
           {onNavigateToPressReleaseNovaricArt180 ? (
-            <button
-              type="button"
-              onClick={onNavigateToPressReleaseNovaricArt180}
-              className="text-left w-full group"
+            <a
+              href={PRESS_RELEASE_ART180_PATH}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigateToPressReleaseNovaricArt180();
+              }}
+              className="text-left w-full group block"
             >
               <span className="block text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors leading-snug">
                 Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC<sup>®</sup> Sh.A.
@@ -270,7 +274,7 @@ export const CorporatePositionStatement: React.FC<CorporatePositionStatementProp
               <span className="inline-block mt-4 text-[10px] font-black uppercase tracking-widest text-blue-900 dark:text-blue-400 group-hover:underline">
                 Lexo komunikatën →
               </span>
-            </button>
+            </a>
           ) : (
             <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
               Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC<sup>®</sup> Sh.A.

@@ -1,6 +1,6 @@
-
 import React from 'react';
 import { renderWithSuperscript } from '../utils/textUtils';
+import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
 import { NewspaperIcon } from './icons';
 
 interface PressConferencesPageProps {
@@ -9,11 +9,9 @@ interface PressConferencesPageProps {
   onNavigateToPressReleaseNovaricArt180: () => void;
 }
 
-const PressReleaseCard: React.FC<{ title: string; date: string; summary: string; onClick: () => void }> = ({ title, date, summary, onClick }) => (
-  <button
-    onClick={onClick}
-    className="w-full text-left bg-white dark:bg-slate-800/80 rounded-lg shadow-md hover:shadow-lg focus:shadow-lg transition-all duration-200 ease-in-out overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400 group"
-  >
+const PressReleaseCard: React.FC<{ title: string; date: string; summary: string; onClick: () => void; href?: string }> = ({ title, date, summary, onClick, href }) => {
+  const className = "w-full text-left bg-white dark:bg-slate-800/80 rounded-lg shadow-md hover:shadow-lg focus:shadow-lg transition-all duration-200 ease-in-out overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400 group";
+  const body = (
     <div className="p-6">
       <div className="flex items-center gap-4 mb-3">
         <div className="p-3 bg-primary-100 dark:bg-primary-900/50 rounded-full">
@@ -34,8 +32,29 @@ const PressReleaseCard: React.FC<{ title: string; date: string; summary: string;
         Lexo të plotë &rarr;
       </span>
     </div>
-  </button>
-);
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        onClick={(event) => {
+          event.preventDefault();
+          onClick();
+        }}
+        className={`${className} block`}
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return (
+    <button onClick={onClick} className={className}>
+      {body}
+    </button>
+  );
+};
 
 export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBack, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180 }) => {
   const pressReleases = [
@@ -45,6 +64,7 @@ export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBa
       date: "21 Dhjetor, 2026",
       summary: "NOVARIC® Sh.A. (NUIS M02111033E) bën me dije se me vendimin e seancës paraprake nr. 806 (2687) / 51-2026-2687, datë 22.06.2026, Gjykata e Shkallës së Parë e Juridiksionit të Përgjithshëm Shkodër pushoi akuzën sipas nenit 180/1 të Kodit Penal; pushimi ka marrë formë të prerë.",
       action: onNavigateToPressReleaseNovaricArt180,
+      href: PRESS_RELEASE_ART180_PATH,
     },
     {
       id: 'novaric-visa-case',
@@ -73,6 +93,7 @@ export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBa
               date={pr.date}
               summary={pr.summary}
               onClick={pr.action}
+              href={pr.href}
             />
           ))}
           {pressReleases.length === 0 && (

@@ -32,6 +32,7 @@ import { findMediaProfile, mediaProfilePath, mediaSlugFor, routeMediaFromLocatio
 import { METHODOLOGY_PATH, routeMethodologyFromLocation } from './utils/methodologyNavigation';
 import { NORA_PATH, routeNoraFromLocation } from './utils/noraNavigation';
 import { MARAGON_NOTICE_PATH, maragonNoticeVisible, routeMaragonNoticeFromLocation } from './utils/maragonNoticeNavigation';
+import { PRESS_RELEASE_ART180_PATH, routePressReleaseArt180FromLocation } from './utils/pressReleaseArt180Navigation';
 import { MARAGON_NOTICE_DESCRIPTION, MARAGON_NOTICE_TITLE } from './data/maragon/maragonNoticeContent';
 import { MARAGON_AM10_DESCRIPTION, MARAGON_AM10_PATH, MARAGON_AM10_TITLE } from './utils/routeSeo';
 import { nameSurnameFromFull } from './components/maragon/maragonPresenterUi';
@@ -488,6 +489,19 @@ export const App: React.FC = () => {
         return;
       }
 
+      if (routePressReleaseArt180FromLocation(pathname, window.location.search)) {
+        if (
+          typeof window !== 'undefined' &&
+          window.location.protocol !== 'blob:' &&
+          (pathname.replace(/\/+$/, '') !== PRESS_RELEASE_ART180_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'pressReleaseNovaricArt180' }, '', PRESS_RELEASE_ART180_PATH);
+        }
+        setCurrentPage('pressReleaseNovaricArt180');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+        return;
+      }
+
       if (!page) {
         if (pathname === '/figurat-politike' || pathname === '/figurat-politike/') {
           setCurrentPage('politiciansPage');
@@ -866,6 +880,9 @@ export const App: React.FC = () => {
     } else if (page === 'maragonNotice' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'maragonNotice' }, '', MARAGON_NOTICE_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${MARAGON_NOTICE_PATH}`);
+    } else if (page === 'pressReleaseNovaricArt180' && window.location.protocol !== 'blob:') {
+      window.history.pushState({ page: 'pressReleaseNovaricArt180' }, '', PRESS_RELEASE_ART180_PATH);
+      setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
     } else {
       updateUrl(page, (typeof data === 'string' || typeof data === 'number') ? data : undefined);
     }
@@ -935,6 +952,17 @@ export const App: React.FC = () => {
       }
       if (routeMaragonNoticeFromLocation(path, window.location.search)) {
         setCurrentPage('maragonNotice');
+        return;
+      }
+      if (routePressReleaseArt180FromLocation(path, window.location.search)) {
+        if (
+          window.location.protocol !== 'blob:' &&
+          (path.replace(/\/+$/, '') !== PRESS_RELEASE_ART180_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'pressReleaseNovaricArt180' }, '', PRESS_RELEASE_ART180_PATH);
+        }
+        setCurrentPage('pressReleaseNovaricArt180');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
         return;
       }
       if (path === '/zgjedhjet-vendore-2027/shkoder' || path === '/zgjedhjet-vendore-2027/shkoder/' || page === 'paragonShkoder2027') {
