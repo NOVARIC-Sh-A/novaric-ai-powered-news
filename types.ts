@@ -135,7 +135,8 @@ export type Page =
   | 'paragonStatutory'
   | 'paragonLayerD'
   | 'paragonEvidenceDependencies'
-  | 'paragonVitruvian';
+  | 'paragonVitruvian'
+  | 'novaricShowcase';
 
 export type SourceType = 'albanian' | 'international' | 'balkan' | 'regional';
 export type NewsAuthenticityRating = 'VERIFIED_ACCURATE' | 'MOSTLY_ACCURATE' | 'PARTIALLY_ACCURATE' | 'ACCURACY_UNCLEAR' | 'POTENTIAL_MISINFORMATION';

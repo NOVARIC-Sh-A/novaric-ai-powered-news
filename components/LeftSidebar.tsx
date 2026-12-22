@@ -108,6 +108,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     'pressConferences',
     'pressReleaseNovaricVisa',
     'pressReleaseNovaricArt180',
+    'novaricShowcase',
     'newsFeatureShkreliBeci',
     'openLetterShkreliBeci'
   ].includes(currentPage || '');
@@ -141,6 +142,12 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                         icon={<ChartBarIcon className={iconClass} />}
                         label="PARAGON® Shkodër 2027"
                         isActive={currentPage === 'paragonShkoder2027'}
+                    />
+                    <CategoryButton
+                        onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'novaricShowcase' }))}
+                        icon={<ChartBarIcon className={iconClass} />}
+                        label="NOVARIC® Showcase"
+                        isActive={currentPage === 'novaricShowcase'}
                     />
                     <CategoryButton
                         onClick={onNavigateToShkoderPolitics || (() => onNavigateToNewsCategory('Politikë'))}
