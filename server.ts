@@ -661,6 +661,10 @@ app.use((req: Request, res: Response, next) => {
     res.redirect(301, '/metodologjia');
     return;
   }
+  if (pathOnly === '/' && page === 'pressReleaseNovaricArt180') {
+    res.redirect(301, '/njoftime-shtypi/pushimi-neni-180-novaric-shkoder');
+    return;
+  }
   next();
 });
 app.use((req: Request, res: Response, next) => {

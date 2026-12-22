@@ -22,6 +22,7 @@ import {
     CpuChipIcon
 } from './icons';
 import { renderWithSuperscript } from '../utils/textUtils';
+import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
 
 interface SitemapPageProps {
   onBack: () => void;
@@ -111,12 +112,27 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
   </div>
 );
 
-const PageLink: React.FC<{ onClick?: () => void; children: React.ReactNode; icon?: React.ReactNode }> = ({ onClick, children, icon }) => (
+const PageLink: React.FC<{ onClick?: () => void; href?: string; children: React.ReactNode; icon?: React.ReactNode }> = ({ onClick, href, children, icon }) => (
   <li>
-    <button onClick={onClick} disabled={!onClick} className="flex items-center text-left text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors w-full disabled:opacity-50 disabled:cursor-not-allowed">
-      {icon && <div className="w-6 mr-3 text-primary-500 flex-shrink-0 flex justify-center">{icon}</div>}
-      <span className="hover:underline">{children}</span>
-    </button>
+    {href ? (
+      <a
+        href={href}
+        onClick={(event) => {
+          if (!onClick) return;
+          event.preventDefault();
+          onClick();
+        }}
+        className="flex items-center text-left text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors w-full"
+      >
+        {icon && <div className="w-6 mr-3 text-primary-500 flex-shrink-0 flex justify-center">{icon}</div>}
+        <span className="hover:underline">{children}</span>
+      </a>
+    ) : (
+      <button onClick={onClick} disabled={!onClick} className="flex items-center text-left text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors w-full disabled:opacity-50 disabled:cursor-not-allowed">
+        {icon && <div className="w-6 mr-3 text-primary-500 flex-shrink-0 flex justify-center">{icon}</div>}
+        <span className="hover:underline">{children}</span>
+      </button>
+    )}
   </li>
 );
 
@@ -250,7 +266,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = (props) => {
                 <PageLink onClick={props.onNavigateToDeconstructNews} icon={<CpuChipIcon className={iconClass}/>}>Dekonstrukto Lajmin</PageLink>
                 <PageLink onClick={props.onNavigateToAiReadinessMatrix} icon={<CpuChipIcon className={iconClass}/>}>AI Readiness Matrix</PageLink>
                 <PageLink onClick={props.onNavigateToCorporatePositionStatement} icon={<DocumentTextIcon className={iconClass}/>}>Pozicioni Zyrtar Korporativ</PageLink>
-                <PageLink onClick={props.onNavigateToPressReleaseNovaricArt180} icon={<DocumentTextIcon className={iconClass}/>}>Komunikatë për shtyp – 21.12.2026 (neni 180/1)</PageLink>
+                <PageLink href={PRESS_RELEASE_ART180_PATH} onClick={props.onNavigateToPressReleaseNovaricArt180} icon={<DocumentTextIcon className={iconClass}/>}>Komunikatë për shtyp – 21.12.2026 (neni 180/1)</PageLink>
             </Section>
 
             <Section title="Iniciativat NOVARIC®">

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { applyOgToIndexHtml, listingOg, mediaListingOg, mediaProfileOg, profileOg } from '../utils/ogDocument';
 import { mediaProfilesData } from '../data/mediaProfiles';
-import { forecastSeo, homeSeo, maragonAm10Seo, maragonMockupSeo, maragonNoticeSeo, methodologySeo, newsArticleSeo, newsArticleShellName, newsListSeo, noraSeo, NewsSeoInput } from '../utils/routeSeo';
+import { forecastSeo, homeSeo, maragonAm10Seo, maragonMockupSeo, maragonNoticeSeo, methodologySeo, newsArticleSeo, newsArticleShellName, newsListSeo, noraSeo, pressReleaseArt180Seo, NewsSeoInput } from '../utils/routeSeo';
 import { publicationTimeMs } from '../utils/newsListOrder';
 import { retainEditorialArticles } from '../services/editorialNews';
 import { isMaragonNoticeLive } from '../data/maragon/maragonNoticeRelease';
@@ -58,6 +58,10 @@ const noraDir = path.join(dist, 'nora');
 fs.mkdirSync(noraDir, { recursive: true });
 fs.writeFileSync(path.join(noraDir, 'index.html'), applyOgToIndexHtml(shell, noraSeo()));
 
+const pressReleaseArt180Dir = path.join(dist, 'njoftime-shtypi', 'pushimi-neni-180-novaric-shkoder');
+fs.mkdirSync(pressReleaseArt180Dir, { recursive: true });
+fs.writeFileSync(path.join(pressReleaseArt180Dir, 'index.html'), applyOgToIndexHtml(shell, pressReleaseArt180Seo()));
+
 const noticeDir = path.join(dist, 'njoftim-maragon');
 fs.mkdirSync(noticeDir, { recursive: true });
 fs.writeFileSync(path.join(noticeDir, 'index.html'), applyOgToIndexHtml(shell, maragonNoticeSeo()));
@@ -102,7 +106,7 @@ const sitemapPages: string[] = [
   'https://media.novaric.al/personalitete-mediatike',
   'https://media.novaric.al/metodologjia',
   'https://media.novaric.al/nora',
-  'https://media.novaric.al/?page=pressReleaseNovaricArt180',
+  'https://media.novaric.al/njoftime-shtypi/pushimi-neni-180-novaric-shkoder',
   // The MARAGON® notice is listed only after its approval is recorded.
   ...(isMaragonNoticeLive() ? ['https://media.novaric.al/njoftim-maragon'] : []),
   ...mediaProfilesData
@@ -140,7 +144,7 @@ fs.writeFileSync(path.join(dist, 'sitemap-news.xml'), newsSitemapXml(sitemapNews
 if (!shell.includes('<div id="root">')) {
   throw new Error('SPA root missing from the shell');
 }
-console.log(`og shells listing=1 profiles=${written} mediaListing=1 mediaProfiles=${mediaWritten} forecast=1 maragonAm10=1 nora=1 newsList=1 news=${newsShells}`);
+console.log(`og shells listing=1 profiles=${written} mediaListing=1 mediaProfiles=${mediaWritten} forecast=1 maragonAm10=1 nora=1 pressReleaseArt180=1 newsList=1 news=${newsShells}`);
 
 function escapeXml(value: string): string {
   return value
