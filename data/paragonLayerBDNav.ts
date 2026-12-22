@@ -47,7 +47,7 @@ export const PARAGON_LAYER_BD_PAGES: {
     seoTitle:
       'Literatura akademike dhe vlefshmëria e konstrukteve B01–B08 | NOVARIC® PARAGON® Shkodër 2027',
     seoDescription:
-      'Literatura akademike dhe vlefshmëria e konstrukteve B01–B08. Asnjë dimension nuk ka vlerë normative të mbrojtshme për kryetarët e bashkive. Pa administrim instrumentesh në Fazat VII–IX.',
+      'Bibliografi akademike e zgjeruar dhe vlefshmëria e konstrukteve B01–B08. Asnjë dimension nuk ka vlerë normative të mbrojtshme për kryetarët e bashkive. Pa administrim instrumentesh në Fazat VII–IX.',
   },
   {
     key: 'paragonStatutory',
