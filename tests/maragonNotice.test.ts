@@ -66,8 +66,9 @@ describe('MARAGON® notice route /njoftim-maragon', () => {
   });
 
   it('follows the /metodologjia wiring in server, nginx, App and the shell writer', () => {
-    // Legacy ?page=maragonNotice is handled by the client router only; server.ts carries no MARAGON route (bands-only test).
-    assert.doesNotMatch(read('server.ts'), /maragon/i);
+    // Legacy ?page=maragonNotice is handled by the client router only; server.ts carries no notice page route.
+    // MARAGON live scoring stays on /api/maragon/live-scoring and is covered by the bands-only test.
+    assert.doesNotMatch(read('server.ts'), /maragonNotice|njoftim-maragon/);
     const nginx = read('nginx.conf');
     assert.match(nginx, /\$arg_page = maragonNotice\) \{\s*return 301 \/njoftim-maragon;/);
     assert.match(nginx, /location = \/njoftim-maragon \{\s*try_files \/njoftim-maragon\/index\.html \/index\.html;/);

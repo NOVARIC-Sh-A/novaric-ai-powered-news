@@ -23,6 +23,7 @@ import {
 } from './icons';
 import { renderWithSuperscript } from '../utils/textUtils';
 import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
+import { NOVARIC_SHOWCASE_PATH } from '../utils/novaricShowcaseNavigation';
 
 interface SitemapPageProps {
   onBack: () => void;
@@ -98,6 +99,7 @@ interface SitemapPageProps {
   onNavigateToAiReadinessMatrix: () => void;
   onNavigateToCorporatePositionStatement: () => void;
   onNavigateToPressReleaseNovaricArt180?: () => void;
+  onNavigateToNovaricShowcase?: () => void;
   onNavigateToNexusAiGovernance?: () => void;
   onNavigateToForecast2027?: () => void;
   onNavigateToMaragonAm10?: () => void;
@@ -273,6 +275,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = (props) => {
                 <PageLink onClick={props.onNavigateToNovaricAcademy} icon={<AcademicCapIcon className={iconClass}/>}>NOVARIC<sup>®</sup> Academy</PageLink>
                 <PageLink onClick={props.onNavigateToNovaricMediaHouse} icon={<BriefcaseIcon className={iconClass}/>}>NOVARIC<sup>®</sup> Media House</PageLink>
                 <PageLink onClick={props.onNavigateToNovaricJournalManifesto} icon={<BookOpenIcon className={iconClass}/>}>NOVARIC<sup>®</sup> AI Journal</PageLink>
+                <PageLink href={NOVARIC_SHOWCASE_PATH} onClick={props.onNavigateToNovaricShowcase} icon={<PresentationChartLineIcon className={iconClass}/>}>NOVARIC<sup>®</sup> Showcase (2026–2027)</PageLink>
             </Section>
 
             <Section title="Informacion & Politika">

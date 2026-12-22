@@ -1,4 +1,5 @@
 import { PRESS_RELEASE_ART180_PATH } from './pressReleaseArt180Navigation';
+import { NOVARIC_SHOWCASE_PATH } from './novaricShowcaseNavigation';
 import { MARAGON_AM10_PATH, NORA_PATH, newsArticleShellName } from './routeSeo';
 
 /** Dist-relative HTML shell for a request, when one was written at build time. */
@@ -10,6 +11,7 @@ export function seoShellRelativePath(pathname: string, search = ''): string | nu
   if (path === '/njoftim-maragon') return 'njoftim-maragon/index.html';
   if (path === NORA_PATH) return 'nora/index.html';
   if (path === PRESS_RELEASE_ART180_PATH) return 'njoftime-shtypi/pushimi-neni-180-novaric-shkoder/index.html';
+  if (path === NOVARIC_SHOWCASE_PATH) return 'novaric-showcase/index.html';
   if (path === '/personalitete-mediatike') return 'personalitete-mediatike/index.html';
   const mediaProfile = path.match(/^\/personalitete-mediatike\/([a-z0-9-]+)$/);
   if (mediaProfile) return `personalitete-mediatike/${mediaProfile[1]}/index.html`;
@@ -19,6 +21,9 @@ export function seoShellRelativePath(pathname: string, search = ''): string | nu
   if ((path === '/' || path === '') && page === 'noraAiProfile') return 'nora/index.html';
   if ((path === '/' || path === '') && page === 'pressReleaseNovaricArt180') {
     return 'njoftime-shtypi/pushimi-neni-180-novaric-shkoder/index.html';
+  }
+  if ((path === '/' || path === '') && page === 'novaricShowcase') {
+    return 'novaric-showcase/index.html';
   }
   if (page === 'maragonAm10') return 'maragon-am10/index.html';
   if (page === 'newsList') return 'seo/news-list.html';

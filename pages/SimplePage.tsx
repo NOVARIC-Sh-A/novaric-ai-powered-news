@@ -234,6 +234,7 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
             onNavigateToAiReadinessMatrix={() => nav('aiReadinessMatrix')}
             onNavigateToCorporatePositionStatement={() => nav('corporatePositionStatement')}
             onNavigateToPressReleaseNovaricArt180={() => nav('pressReleaseNovaricArt180')}
+            onNavigateToNovaricShowcase={() => nav('novaricShowcase')}
         />;
     case 'parliamentMembersPage':
         return <Parliament2025Page data={parliamentData || []} profiles={profiles} onBack={onBack} onNavigateToProfilePage={(profile) => onNavigate('vipProfilePage', profile)} />;

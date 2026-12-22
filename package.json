@@ -21,9 +21,11 @@
     "cheerio": "^1.2.0",
     "express": "^5.3.0",
     "lucide-react": "^0.475.0",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-chartjs-2": "^5.3.0",
     "react-dom": "^18.3.1",
+    "recharts": "^3.11.3",
     "rss-parser": "^3.13.0",
     "ws": "^8.22.0",
     "zod": "^3.24.2"
@@ -31,6 +33,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^22.13.4",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@types/ws": "^8.18.2",

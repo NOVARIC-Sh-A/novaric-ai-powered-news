@@ -33,6 +33,7 @@ import { METHODOLOGY_PATH, routeMethodologyFromLocation } from './utils/methodol
 import { NORA_PATH, routeNoraFromLocation } from './utils/noraNavigation';
 import { MARAGON_NOTICE_PATH, maragonNoticeVisible, routeMaragonNoticeFromLocation } from './utils/maragonNoticeNavigation';
 import { PRESS_RELEASE_ART180_PATH, routePressReleaseArt180FromLocation } from './utils/pressReleaseArt180Navigation';
+import { NOVARIC_SHOWCASE_PATH, routeNovaricShowcaseFromLocation } from './utils/novaricShowcaseNavigation';
 import { MARAGON_NOTICE_DESCRIPTION, MARAGON_NOTICE_TITLE } from './data/maragon/maragonNoticeContent';
 import { MARAGON_AM10_DESCRIPTION, MARAGON_AM10_PATH, MARAGON_AM10_TITLE } from './utils/routeSeo';
 import { nameSurnameFromFull } from './components/maragon/maragonPresenterUi';
@@ -90,6 +91,7 @@ const ParagonStatutoryPage = lazy(() => import('./components/ParagonStatutoryPag
 const ParagonLayerDPage = lazy(() => import('./components/ParagonLayerDPage').then(m => ({ default: m.ParagonLayerDPage as ComponentType<any> })));
 const ParagonEvidenceDependenciesPage = lazy(() => import('./components/ParagonEvidenceDependenciesPage').then(m => ({ default: m.ParagonEvidenceDependenciesPage as ComponentType<any> })));
 const ParagonVitruvianPage = lazy(() => import('./components/ParagonVitruvianPage').then(m => ({ default: m.ParagonVitruvianPage as ComponentType<any> })));
+const NovaricShowcasePage = lazy(() => import('./components/NovaricShowcasePage').then(m => ({ default: m.NovaricShowcasePage as ComponentType<any> })));
 
 interface AppData {
   profiles: VipProfile[];
@@ -340,6 +342,10 @@ export const App: React.FC = () => {
         pageDescription = layerPage.seoDescription;
         break;
       }
+      case 'novaricShowcase':
+        pageTitle = 'NOVARIC® Showcase — Media me AI, Inteligjenca e Tregut & Modernizimi i Biznesit';
+        pageDescription = 'Të dhëna të verifikuara QKB për Qarkun Shkodër (2026–2027), studio live e kartave mediatike 4:5 dhe vetë-kontroll i gatishmërisë digjitale nga NOVARIC® Media House.';
+        break;
       default:
         break;
     }
@@ -499,6 +505,19 @@ export const App: React.FC = () => {
         }
         setCurrentPage('pressReleaseNovaricArt180');
         setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+        return;
+      }
+
+      if (routeNovaricShowcaseFromLocation(pathname, window.location.search)) {
+        if (
+          typeof window !== 'undefined' &&
+          window.location.protocol !== 'blob:' &&
+          (pathname.replace(/\/+$/, '') !== NOVARIC_SHOWCASE_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'novaricShowcase' }, '', NOVARIC_SHOWCASE_PATH);
+        }
+        setCurrentPage('novaricShowcase');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NOVARIC_SHOWCASE_PATH}`);
         return;
       }
 
@@ -883,6 +902,9 @@ export const App: React.FC = () => {
     } else if (page === 'pressReleaseNovaricArt180' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'pressReleaseNovaricArt180' }, '', PRESS_RELEASE_ART180_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+    } else if (page === 'novaricShowcase' && window.location.protocol !== 'blob:') {
+      window.history.pushState({ page: 'novaricShowcase' }, '', NOVARIC_SHOWCASE_PATH);
+      setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NOVARIC_SHOWCASE_PATH}`);
     } else {
       updateUrl(page, (typeof data === 'string' || typeof data === 'number') ? data : undefined);
     }
@@ -963,6 +985,17 @@ export const App: React.FC = () => {
         }
         setCurrentPage('pressReleaseNovaricArt180');
         setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+        return;
+      }
+      if (routeNovaricShowcaseFromLocation(path, window.location.search)) {
+        if (
+          window.location.protocol !== 'blob:' &&
+          (path.replace(/\/+$/, '') !== NOVARIC_SHOWCASE_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'novaricShowcase' }, '', NOVARIC_SHOWCASE_PATH);
+        }
+        setCurrentPage('novaricShowcase');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NOVARIC_SHOWCASE_PATH}`);
         return;
       }
       if (path === '/zgjedhjet-vendore-2027/shkoder' || path === '/zgjedhjet-vendore-2027/shkoder/' || page === 'paragonShkoder2027') {
@@ -1351,6 +1384,16 @@ export const App: React.FC = () => {
     onNavigateToShkoderSocial: () => navigateTo('shkoderSocialPage'),
     onNavigateToShkoderShockTherapy: () => navigateTo('shkoderShockTherapy'),
   };
+
+  if (currentPage === 'novaricShowcase') {
+    return (
+      <LanguageProvider>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#0f172a]"><LoadingSpinner /></div>}>
+          <NovaricShowcasePage onBackToPortal={() => navigateToMain()} />
+        </Suspense>
+      </LanguageProvider>
+    );
+  }
 
   return (
     <LanguageProvider>

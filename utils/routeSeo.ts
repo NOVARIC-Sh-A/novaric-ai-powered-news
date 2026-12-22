@@ -8,6 +8,7 @@ import {
   MARAGON_NOTICE_TITLE,
 } from '../data/maragon/maragonNoticeContent';
 import { PRESS_RELEASE_ART180_PATH } from './pressReleaseArt180Navigation';
+import { NOVARIC_SHOWCASE_PATH } from './novaricShowcaseNavigation';
 
 export const HOME_TITLE = 'NOVARIC® Lajme me IA | Shqipëri';
 export const HOME_DESCRIPTION = 'Lajme me inteligjencë artificiale për Shqipërinë. Verifikim faktesh, analizë dhe publikime nga NOVARIC®.';
@@ -250,6 +251,34 @@ export function pressReleaseArt180JsonLd() {
     },
     about:
       'Preliminary-hearing decision No. 806 (2687) / 51-2026-2687 of 22.06.2026, Court Case No. 520005-01558-51-2026, criminal proceeding no. 1751/2024',
+  };
+}
+
+export const NOVARIC_SHOWCASE_TITLE =
+  'NOVARIC® Showcase — Media me AI, Inteligjenca e Tregut & Modernizimi i Biznesit';
+export const NOVARIC_SHOWCASE_DESCRIPTION =
+  'Të dhëna të verifikuara QKB për Qarkun Shkodër (2026–2027), studio live e kartave mediatike 4:5 dhe vetë-kontroll i gatishmërisë digjitale nga NOVARIC® Media House.';
+
+export function novaricShowcaseSeo(): OgFields {
+  const url = `${OG_SITE}${NOVARIC_SHOWCASE_PATH}`;
+  return {
+    title: NOVARIC_SHOWCASE_TITLE,
+    documentTitle: NOVARIC_SHOWCASE_TITLE,
+    description: NOVARIC_SHOWCASE_DESCRIPTION,
+    url,
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: NOVARIC_SHOWCASE_TITLE,
+    type: 'website',
+    jsonLd: graph([{
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: NOVARIC_SHOWCASE_TITLE,
+      description: NOVARIC_SHOWCASE_DESCRIPTION,
+      inLanguage: ['sq', 'en'],
+      isPartOf: { '@id': `${OG_SITE}/#website` },
+      publisher: { '@id': `${OG_SITE}/#organization` },
+    }]),
   };
 }
 
