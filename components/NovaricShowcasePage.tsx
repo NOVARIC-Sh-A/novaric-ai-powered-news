@@ -126,8 +126,24 @@ export const NovaricShowcasePage: React.FC<NovaricShowcasePageProps> = ({
   return (
     <div
       lang={lang}
-      className="min-h-screen w-full bg-[#f8fafc] text-[#0f172a] font-sans antialiased"
+      className="novaric-showcase min-h-screen w-full bg-[#f8fafc] text-[#2F384B] font-sans antialiased"
     >
+      <style>{
+        [
+          ['bg', 'background-color'], ['text', 'color'], ['border', 'border-color'],
+        ].map(([prefix, property]) => {
+          const tones = [
+            'black', 'slate-800', 'slate-900', 'slate-950', 'gray-900', 'gray-950',
+            'blue-600', 'blue-700', 'blue-800', 'blue-900', 'blue-950',
+            '[#000000]', '[#000]', '[#020617]', '[#0f172a]', '[#111827]',
+            '[#1e293b]', '[#30384b]', '[#0e7490]', '[#007ab5]', '[#0369a1]',
+          ];
+          const selectors = tones.map(tone =>
+            '.novaric-showcase [class~="' + prefix + '-' + tone + '" i]'
+          );
+          return selectors.join(', ') + ' { ' + property + ': #2F384B; }';
+        }).join('\n')
+      }</style>
       <ShowcaseMasthead
         lang={lang}
         onChangeLang={setLang}
