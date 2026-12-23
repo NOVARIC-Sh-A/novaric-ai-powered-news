@@ -22,6 +22,39 @@ import {
   ShowcaseNewsItem,
 } from '../../data/novaricShowcaseData';
 
+const galleryAlt: Record<string, [string,string]> = {
+  "/shkodra-42.webp": [
+    "Rruga këmbësore me dyqane në Shkodër",
+    "Pedestrian street with shops in Shkodër"
+  ],
+  "/shkodra-49.webp": [
+    "Kartolinë nga Thethi",
+    "Postcard from Theth"
+  ],
+  "/shkodra-7.webp": [
+    "Shëtitore me pemë në Shkodër",
+    "Tree-lined promenade in Shkodër"
+  ],
+  "/shkodra-37.webp": [
+    "Fasadë me orë dhe flamuj në Shkodër",
+    "Facade with clock and flags in Shkodër"
+  ],
+  "/shkodra-36.webp": [
+    "Fasada e Marubit në Shkodër",
+    "Marubi facade in Shkodër"
+  ],
+  "/shkodra-55.webp": [
+    "Tarraca e Galeri Shkodra",
+    "Galeri Shkodra terrace"
+  ]
+};
+
+const galleryPhotos = Object.keys(galleryAlt);
+const galleryStories = EXAMPLE_PREVIEW_STORIES.map((story, index) => ({
+  ...story,
+  imageUrl: galleryPhotos[index] ?? story.imageUrl,
+}));
+
 type SocialPlatform = 'instagram' | 'facebook' | 'x' | 'whatsapp' | 'telegram';
 
 interface MediaHouseStudioModuleProps {
@@ -104,7 +137,7 @@ export const MediaHouseStudioModule: React.FC<MediaHouseStudioModuleProps> = ({
   openFirstCardSignal = 0,
 }) => {
   const copy = SHOWCASE_COPY[lang];
-  const [stories, setStories] = useState<ShowcaseNewsItem[]>(EXAMPLE_PREVIEW_STORIES);
+  const [stories, setStories] = useState<ShowcaseNewsItem[]>(galleryStories);
   const [isLiveFeed, setIsLiveFeed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<NewsCategoryKey>('all');
@@ -156,7 +189,7 @@ export const MediaHouseStudioModule: React.FC<MediaHouseStudioModuleProps> = ({
       setStories(mapped);
       setIsLiveFeed(true);
     } catch {
-      setStories(EXAMPLE_PREVIEW_STORIES);
+      setStories(galleryStories);
       setIsLiveFeed(false);
     } finally {
       window.clearTimeout(timeoutId);
@@ -346,10 +379,10 @@ export const MediaHouseStudioModule: React.FC<MediaHouseStudioModuleProps> = ({
                 >
                   <div>
                     {/* Letterboxed uncropped photo frame on dark slate with thin #e4191e side edges */}
-                    <div className="bg-[#0f172a] border-x-[3px] border-[#e4191e] aspect-[16/10] w-full flex items-center justify-center overflow-hidden">
+                    <div className={`bg-[#0f172a] border-x-[3px] border-[#e4191e] ${story.isExamplePreview ? 'aspect-[4/5]' : 'aspect-[16/10]'} w-full flex items-center justify-center overflow-hidden`}>
                       <img
                         src={story.imageUrl}
-                        alt={title}
+                        alt={galleryAlt[story.imageUrl]?.[lang === 'sq' ? 0 : 1] ?? title}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-contain"
                       />
@@ -459,7 +492,7 @@ export const MediaHouseStudioModule: React.FC<MediaHouseStudioModuleProps> = ({
                   <div className="bg-[#020617] border-x-[4px] border-[#e4191e] flex-1 min-h-0 flex items-center justify-center overflow-hidden px-1 py-1">
                     <img
                       src={selectedStory.imageUrl}
-                      alt={lang === 'sq' ? selectedStory.titleSq : selectedStory.titleEn}
+                      alt={galleryAlt[selectedStory.imageUrl]?.[lang === 'sq' ? 0 : 1] ?? (lang === 'sq' ? selectedStory.titleSq : selectedStory.titleEn)}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-contain"
                     />
@@ -597,6 +630,19 @@ export const MediaHouseStudioModule: React.FC<MediaHouseStudioModuleProps> = ({
           </div>
         </div>
       )}
+
+      <section aria-labelledby="shkoder-map-title" className="mt-12 border-t-4 border-[#E4191E] bg-white p-4">
+        <h2 id="shkoder-map-title" className="text-2xl font-bold text-[#2F384B]">
+          {lang === 'sq' ? 'Harta e bizneseve të Shkodrës' : 'Shkodër business map'}
+        </h2>
+        <p className="my-3 text-sm text-slate-700">
+          {lang === 'sq' ? 'Harta ka mbulim të pjesshëm. Ndryshimet e pikave ruhen vetëm në këtë shfletues.' : 'Coverage is partial. Pin edits are saved only in this browser.'}
+        </p>
+        <a href="/shkoder-v1.html" target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+          {lang === 'sq' ? 'Hape hartën në skedë të re' : 'Open the map in a new tab'}
+        </a>
+        <iframe loading="lazy" title={lang === 'sq' ? 'Bizneset në Shkodër' : 'Businesses in Shkodër'} src="/shkoder-v1.html" className="mt-4 w-full border-0" style={{ height: 'clamp(640px, 80dvh, 940px)' }} />
+      </section>
     </section>
   );
 };
