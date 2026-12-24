@@ -717,9 +717,40 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #profile #shareCard:focus-visible{outline:3px solid #009AE4;outline-offset:2px}
 #profile #shareLink{width:100%;box-sizing:border-box;font-size:16px;padding:8px}
 @media(max-width:520px){#profile #shareCard{flex-basis:100%}}
+/* NVR-IT-SHOWCASE-2026-002: share menu, language switch */
+#profile .langsw{float:right;display:inline-flex;border:1px solid #ffffff80;border-radius:6px;overflow:hidden;margin-left:8px}
+#profile .langsw button{background:transparent;color:white;border:0;border-radius:0;padding:3px 9px;font-size:12px;font-weight:700;min-height:28px}
+#profile .langsw button[aria-pressed=true]{background:#009AE4;color:#fff}
+#profile .langsw button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#profile .top button[data-close]{margin-left:8px}
+#shareMenu{width:min(460px,94vw);max-width:94vw;padding:0;border:0;border-radius:12px;color:#2F384B;font-family:Arimo,Arial,sans-serif;box-shadow:0 20px 90px #14253766;max-height:92dvh}
+#shareMenu::backdrop{background:#13203699}
+#shareMenu .sm-top{background:#2F384B;color:#fff;padding:16px 18px;border-bottom:4px solid #009AE4;display:flow-root;overflow-wrap:anywhere}
+#shareMenu .sm-top button{float:right;background:transparent;color:#fff;border:0;font-size:22px;line-height:1;padding:2px 8px}
+#shareMenu .sm-top small{color:#abe1ff;letter-spacing:1.2px;font-weight:700;display:block}
+#shareMenu .sm-top h2{font-size:19px;margin:6px 0 2px;line-height:1.2}
+#shareMenu .sm-top .sm-sub{font-size:13px;color:#e6eef6}
+#shareMenu .sm-body{padding:14px 16px 16px}
+#shareMenu .sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#shareMenu .sm-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;border:1px solid #cfd9e3;border-radius:8px;background:#fff;color:#2F384B;font-weight:700;font-size:15px;text-decoration:none;text-align:left;cursor:pointer}
+#shareMenu .sm-opt:hover{background:#eff7fc;border-color:#009AE4}
+#shareMenu .sm-opt:focus-visible,#shareMenu .sm-top button:focus-visible,#shareMenu .sm-url button:focus-visible{outline:3px solid #009AE4;outline-offset:2px}
+#shareMenu .sm-opt .sm-ico{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#2F384B;color:#fff}
+#shareMenu .sm-opt.sm-primary{background:#2F384B;color:#fff;border-color:#2F384B}
+#shareMenu .sm-opt.sm-primary:hover{background:#20293b}
+#shareMenu .sm-opt.sm-primary .sm-ico{background:#009AE4}
+#shareMenu .sm-opt[hidden]{display:none}
+#shareMenu .sm-url{display:flex;gap:6px;margin-top:12px}
+#shareMenu .sm-url input{flex:1;min-width:0;font:13px Arimo,Arial,sans-serif;padding:9px;border:1px solid #cfd9e3;border-radius:7px;color:#2F384B;background:#f6f9fb}
+#shareMenu .sm-url button{background:#2F384B;color:#fff;border-color:#2F384B;font-weight:700;min-height:44px}
+#shareMenu .sm-status{min-height:20px;margin-top:10px;font-size:13px;font-weight:700;color:#006B50}
+#shareMenu .sm-note{margin-top:6px;font-size:12px;color:#55687c}
+#shareMenu .sm-warn{padding:12px;border-radius:8px;background:#fff4e5;border:1px solid #e0a23a;color:#5a3a00;font-weight:700}
+@media(max-width:420px){#shareMenu .sm-grid{grid-template-columns:1fr}#shareMenu .sm-opt{min-height:44px;padding:7px 10px}}
 #editor,#profile{width:min(580px,95vw);max-width:95vw;padding:0;max-height:90dvh;box-shadow:0 20px 90px #14253755}dialog .top{background:#2f384b;color:white;padding:20px;border-bottom:4px solid #009ae4;overflow-wrap:anywhere}dialog .top button{float:right;background:transparent;padding:4px 10px}dialog h2{line-height:1.15;margin:9px 0}dialog .top small{color:#abe1ff;letter-spacing:1.3px;font-weight:bold}.inside{padding:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fields label{min-width:0;font-size:13px;font-weight:bold}.fields :is(input,select,textarea){width:100%;font:15px Arial;margin-top:3px;border:1px solid #bacad5;border-radius:6px;padding:9px}.full{grid-column:1/-1}.action,#add{color:white;background:#006b50;border-color:#006b50;font-weight:bold}.line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.line button{flex:auto}.row{display:grid;grid-template-columns:32% 1fr;border-bottom:1px solid #e2eaf0;padding:9px 0;font-size:14px;overflow-wrap:anywhere}.row span{color:#586e84}.row div{white-space:pre-wrap}#dock{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#fff;padding:12px;border-radius:9px;box-shadow:0 4px 24px #24394e44;z-index:2000;width:min(410px,90vw)}#dock button{margin-top:7px}#feedback{font-size:12px;color:#006b50}#feedback:empty{display:none}.mini{font:bold 13px Arial;color:#006b50;padding:7px 0}#editor footer{position:sticky;bottom:0;padding:10px 14px;border-top:1px solid #ccdce6;background:white;display:flex;gap:6px}#editor footer button{flex:auto;font-size:14px}#profile .action{padding:10px 16px}#map.placing{cursor:crosshair}#map.placing .leaflet-marker-pane{opacity:.95}#map.placing .leaflet-marker-icon{pointer-events:auto}#profile a{font-weight:bold}#help{font-size:11px}#profile .top button{margin-left:8px}#tools{grid-column:1/-1}#feedback{grid-column:1/-1}
 </style>
 <dialog id="profile"></dialog>
+<dialog id="shareMenu" aria-labelledby="smTitle"></dialog>
 <dialog id="editor"><form id="form"><div class="top"><small>NOVARIC®　/　GIS</small><h2 id="heading"></h2></div><div class="inside"><div class="fields" id="fields"></div><small>Vetëm të dhëna publike biznesi. Mos vendosni të dhëna personale ose adresa private. Koordinatat janë në formatin WGS 84.</small></div><footer><button type=button onclick="cancel()">Anulo</button><button type=button id="move">Zhvendos në hartë</button><button class="action" id="save">Ruaj</button></footer></form></dialog>
 <div hidden id="dock">Klikoni në hartë ose tërhiqni shenjën e gjelbër.<br><button id="back">Anulo</button> <button class="action" id="use">Përdor këtë pikë</button></div>
 <main><aside><h1>Bizneset në hartë</h1><nav id="tools"><button onclick="show(0)">NOVARIC®</button><button id="add">+ Shto pikë</button><button id="copyMap">Shkarko HTML</button></nav><div id="feedback"></div><input id=q type=search placeholder="Emri, rruga, qyteti ose NIPT…" aria-label="Kërko"><select id=area aria-label="Bashkia"><option value="">Të gjitha bashkitë</option></select><select id=cat aria-label="Sektori"><option value="">Të gjithë sektorët</option></select><nav><button id=reset>Rikthe</button><button id=town>Qyteti</button><button id=download>GeoJSON</button><button onclick="document.getElementById('info').showModal()">Burimi</button></nav><div id=stats></div><div id=list></div><div id=help>🟢 Lokale　🔴 OSM　🔵 Vendndodhje e përafërt<br>OSM + NOVARIC® · Sateliti kërkon internet · Mbulim i pjesshëm</div></aside><div id=map></div></main>
@@ -776,7 +807,7 @@ function render(k,v){
 function pinStatus(p){if(p.id==='company/novaric'&&p.lat===42.0673&&p.lon===19.5114)return 'Vendndodhje e përafërt në rrugë · hyrja e pakonfirmuar';return changes[p.id]?'Pikë lokale':p.id.startsWith('node/')?'Pikë OSM':'Pozicion i përafërt'}
 function card(i){
  let p=unpack(D[i]),id=p.id;
- let h='<div class="top"><button aria-label="Mbyll" onclick="$(\'profile\').close()">×</button><small>'+esc(p.category.toUpperCase())+'　 /　 '+esc(p.municipality)+'</small><h2>'+esc(p.name)+'</h2>'+esc([p.street,p.number,p.city,p.postcode].filter(Boolean).join(', ')||p.municipality)+'</div><div class="inside"><div class="line"><button class="action" id="modify" onclick="edit('+i+')">Redakto profilin</button><button id="moveDirect" onclick="edit('+i+');place(false)">Zhvendos pikën</button><button type="button" id="shareCard"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Shpërndaj</button></div><div role="status" id="shareStatus"></div><input hidden readonly aria-label="Lidhja për kopjim" id="shareLink">';
+ let h='<div class="top"><button data-close aria-label="Mbyll" onclick="$(\'profile\').close()">×</button><span class="langsw" role="group" aria-label="Gjuha / Language"><button type="button" data-lang="sq" aria-pressed="true">SQ</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span><small>'+esc(p.category.toUpperCase())+'　 /　 '+esc(p.municipality)+'</small><h2>'+esc(p.name)+'</h2>'+esc([p.street,p.number,p.city,p.postcode].filter(Boolean).join(', ')||p.municipality)+'</div><div class="inside"><div class="line"><button class="action" id="modify" onclick="edit('+i+')"><span data-lbl="edit">Redakto profilin</span></button><button id="moveDirect" onclick="edit('+i+');place(false)"><span data-lbl="move">Zhvendos pikën</span></button><button type="button" id="shareCard"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span data-lbl="share">Shpërndaj</span></button></div><div role="status" id="shareStatus"></div><input hidden readonly aria-label="Lidhja për kopjim" id="shareLink">';
  for(let k of ['legal','nipt','brand','kind','description','phone','email','website','hours','facebook','instagram','wheelchair','reference','date'])if(p[k]||['phone','email','website','hours'].includes(k))h+='<div class="row"><span>'+labels[k]+'</span><div>'+(p[k]?render(k,p[k]):'—')+'</div></div>';
  h+='<div class="mini">'+pinStatus(p)+' · '+p.lat.toFixed(6)+', '+p.lon.toFixed(6)+'</div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon+'">Google Maps ↗</a>　'+(id.startsWith('local/')||id.startsWith('company/')?'':('<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/'+id+'">OSM ↗</a>'))+'<p><small>— Nuk ka të dhëna. Ndryshimet lokale nuk përditësojnë OSM ose QKB.</small></p>';
  if(changes[id])h+='<button onclick="revert('+i+')">'+(id.startsWith('local/')?'Hiq pikën e shtuar':'Rikthe të dhënat origjinale')+'</button>';
@@ -861,29 +892,138 @@ for(const el of document.querySelectorAll('header,aside,#profile,#editor,#info')
 function profileURL(id){
  return 'https://media.novaric.al/shkoder-v1.html#business='+encodeURIComponent(id);
 }
-function setupSharing(p){
- const button=$('shareCard'),status=$('shareStatus'),field=$('shareLink');
- const local=p.id.startsWith('local/');
- const url=local?'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon:profileURL(p.id);
- if(local) button.lastChild.textContent='Shpërndaj vendndodhjen';
- const note=local?'Pikë lokale. Ndahet vetëm vendndodhja në Google Maps.':changes[p.id]?'Ndahet profili publik pa ndryshimet lokale.':'';
- status.textContent=note;
- button.onclick=async()=>{
-   field.hidden=true;
-   status.textContent=note;
-   if(navigator.share){
-     try{await navigator.share({title:local?'Vendndodhja':original.find(d=>d[5]===p.id)?.[0]||'Profil biznesi',url});return}
-     catch(err){if(err.name==='AbortError')return}
-   }
-   try{await navigator.clipboard.writeText(url);status.textContent='Lidhja u kopjua. '+note}
-   catch{field.value=url;field.hidden=false;field.focus();field.select();status.textContent='Kopjo lidhjen e përzgjedhur. '+note}
+/* ---- NVR-IT-SHOWCASE-2026-002: share menu with SQ/EN labels ---- */
+const SHARE_I18N={
+ sq:{edit:'Redakto profilin',move:'Zhvendos pikën',share:'Shpërndaj',close:'Mbyll',title:'Shpërndaj profilin',
+  native:'Ndaj me pajisjen',whatsapp:'WhatsApp',facebook:'Facebook',linkedin:'LinkedIn',messenger:'Messenger',telegram:'Telegram',email:'Email',copy:'Kopjo lidhjen',
+  copied:'Lidhja u kopjua.',copyFail:'Kopjoni lidhjen e përzgjedhur.',cancelled:'Ndarja u anulua.',
+  local:'Kjo pikë është krijuar lokalisht dhe nuk është publikuar. Pikat lokale të papublikuara nuk mund të shpërndahen publikisht.',
+  edited:'Ndahet profili publik pa ndryshimet lokale.',
+  messengerDesktop:'Messenger në kompjuter nuk pranon lidhje direkte; lidhja u kopjua — ngjiteni në Messenger.',
+  messengerDesktopFail:'Messenger në kompjuter nuk pranon lidhje direkte; kopjoni lidhjen më poshtë dhe ngjiteni në Messenger.',
+  urlLabel:'Lidhja direkte e profilit',notFound:'Profili nuk u gjet.',via:'në NOVARIC® Showcase'},
+ en:{edit:'Edit profile',move:'Move pin',share:'Share',close:'Close',title:'Share profile',
+  native:'Share via device',whatsapp:'WhatsApp',facebook:'Facebook',linkedin:'LinkedIn',messenger:'Messenger',telegram:'Telegram',email:'Email',copy:'Copy link',
+  copied:'Link copied.',copyFail:'Copy the selected link.',cancelled:'Sharing cancelled.',
+  local:'This pin was created locally and is not published. Local unpublished pins cannot be shared publicly.',
+  edited:'The public profile is shared without local changes.',
+  messengerDesktop:'Messenger on desktop cannot take a direct link; the link was copied — paste it into Messenger.',
+  messengerDesktopFail:'Messenger on desktop cannot take a direct link; copy the link below and paste it into Messenger.',
+  urlLabel:'Direct profile link',notFound:'Profile not found.',via:'on NOVARIC® Showcase'}
+};
+let shareLang=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='sq')return q;const s=localStorage.getItem('novaric-gis-lang');if(s==='en'||s==='sq')return s}catch{}return 'sq'})();
+const T=k=>SHARE_I18N[shareLang][k];
+let shareTarget=null;
+function applyLang(){
+ document.documentElement.lang=shareLang;
+ const p=$('profile');
+ for(const el of p.querySelectorAll('[data-lbl]'))el.textContent=T(el.dataset.lbl);
+ for(const b of p.querySelectorAll('.langsw button'))b.setAttribute('aria-pressed',b.dataset.lang===shareLang?'true':'false');
+ const c=p.querySelector('[data-close]');if(c)c.setAttribute('aria-label',T('close'));
+ for(const b of p.querySelectorAll('.langsw button'))b.onclick=()=>setLang(b.dataset.lang);
+ if(shareTarget&&!shareTarget.id.startsWith('local/')){const s=$('shareStatus');if(s&&!s.dataset.transient)s.textContent=changes[shareTarget.id]?T('edited'):''}
+ if($('shareMenu').open)renderShareMenu();
+}
+function setLang(l){if(l!=='sq'&&l!=='en')return;shareLang=l;try{localStorage.setItem('novaric-gis-lang',l)}catch{}applyLang()}
+const SM_ICONS={
+ native:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
+ whatsapp:'<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path d="M9 9c.5 2.5 2.5 4.5 5 5l1-1.2 1.8.8-.4 1.6c-3 .4-7-3.3-7.4-6.3L10.6 8z"/>',
+ facebook:'<path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6H14v-6h2.4l.6-3.5H14V8.8c0-.5.3-.8.8-.8z" fill="currentColor" stroke="none"/>',
+ linkedin:'<rect x="4" y="9" width="3.2" height="11"/><circle cx="5.6" cy="5.6" r="1.8"/><path d="M10.5 20V9h3v1.6A3.4 3.4 0 0 1 20 13.4V20h-3.2v-6a1.8 1.8 0 0 0-3.3-1v7z"/>',
+ messenger:'<path d="M12 4a8 7 0 0 0-8 7 6.6 6.6 0 0 0 2.6 5.2L6 20l3.6-1.8A9 9 0 0 0 12 18a8 7 0 0 0 8-7 8 7 0 0 0-8-7z"/><path d="M8 13l2.6-2.8 2 1.6L16 9l-2.6 2.8-2-1.6z"/>',
+ telegram:'<path d="M21 4L3 11l6 2 2 6 3-4 4 3z"/><path d="M9 13l8-6-6 7"/>',
+ email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
+};
+function smIcon(k){return '<span class="sm-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SM_ICONS[k]+'</svg></span>'}
+function shareName(p){return original.find(d=>d[5]===p.id)?.[0]||p.name||'Profil biznesi'}
+function isMobileDevice(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches)}
+function shareLinks(p){
+ const url=profileURL(p.id),name=shareName(p),u=encodeURIComponent(url),text=name+' — NOVARIC® Showcase';
+ return {
+  whatsapp:'https://wa.me/?text='+encodeURIComponent(text+'\n'+url),
+  facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+  linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,
+  messenger:isMobileDevice()?'fb-messenger://share/?link='+u:null,
+  telegram:'https://t.me/share/url?url='+u+'&text='+encodeURIComponent(text),
+  email:'mailto:?subject='+encodeURIComponent(text)+'&body='+encodeURIComponent(name+'\n'+url)
  };
 }
+function renderShareMenu(){
+ const p=shareTarget;if(!p)return;
+ const m=$('shareMenu'),local=p.id.startsWith('local/');
+ const head='<div class="sm-top"><button type="button" id="smClose" aria-label="'+attr(T('close'))+'">×</button><small>NOVARIC®　/　SHOWCASE</small><h2 id="smTitle">'+esc(T('title'))+'</h2><div class="sm-sub">'+esc(local?p.name:shareName(p))+'</div></div>';
+ if(local){
+  m.innerHTML=head+'<div class="sm-body"><div class="sm-warn" role="alert" id="smLocalWarn">'+esc(T('local'))+'</div></div>';
+ }else{
+  const L=shareLinks(p),native=typeof navigator.share==='function';
+  const link=(k,href,extra)=>'<a class="sm-opt" data-ch="'+k+'" href="'+attr(href)+'" '+extra+'>'+smIcon(k)+'<span>'+esc(T(k))+'</span></a>';
+  let g='<div class="sm-grid">';
+  if(native)g+='<button type="button" class="sm-opt sm-primary" data-ch="native" id="smNative">'+smIcon('native')+'<span>'+esc(T('native'))+'</span></button>';
+  g+=link('whatsapp',L.whatsapp,'target="_blank" rel="noopener noreferrer"');
+  g+=link('facebook',L.facebook,'target="_blank" rel="noopener noreferrer"');
+  g+=link('linkedin',L.linkedin,'target="_blank" rel="noopener noreferrer"');
+  g+=L.messenger?link('messenger',L.messenger,'rel="noopener noreferrer"'):'<button type="button" class="sm-opt" data-ch="messenger" id="smMessenger">'+smIcon('messenger')+'<span>'+esc(T('messenger'))+'</span></button>';
+  g+=link('telegram',L.telegram,'target="_blank" rel="noopener noreferrer"');
+  g+=link('email',L.email,'rel="noopener noreferrer"');
+  g+='<button type="button" class="sm-opt'+(native?'':' sm-primary')+'" data-ch="copy" id="smCopy">'+smIcon('copy')+'<span>'+esc(T('copy'))+'</span></button>';
+  g+='</div>';
+  g+='<div class="sm-url"><input readonly id="smUrl" aria-label="'+attr(T('urlLabel'))+'" value="'+attr(profileURL(p.id))+'"><button type="button" id="smCopy2" aria-label="'+attr(T('copy'))+'">⧉</button></div>';
+  g+='<div class="sm-status" role="status" aria-live="polite" id="smStatus"></div>';
+  const note=changes[p.id]?T('edited'):'';
+  g+='<div class="sm-note" id="smNote">'+esc(note)+'</div>';
+  m.innerHTML=head+'<div class="sm-body">'+g+'</div>';
+ }
+ $('smClose').onclick=()=>m.close();
+ if(!local){
+  const st=$('smStatus');
+  const n=$('smNative');if(n)n.onclick=()=>nativeShare(p,st);
+  const cp=()=>copyShareLink(profileURL(p.id),st);
+  $('smCopy').onclick=cp;$('smCopy2').onclick=cp;
+  const ms=$('smMessenger');if(ms)ms.onclick=async()=>{const ok=await copyText(profileURL(p.id));st.textContent=ok?T('messengerDesktop'):T('messengerDesktopFail');if(!ok){$('smUrl').focus();$('smUrl').select()}};
+ }
+}
+function setShareStatus(el,msg){if(el)el.textContent=msg}
+async function copyText(text){
+ try{if(navigator.clipboard&&window.isSecureContext!==false){await navigator.clipboard.writeText(text);return true}}catch{}
+ try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);const ok=document.execCommand('copy');ta.remove();return !!ok}catch{return false}
+}
+async function copyShareLink(url,st){
+ const ok=await copyText(url);
+ if(ok){setShareStatus(st,T('copied'));return}
+ const f=$('smUrl');if(f){f.focus();f.select()}
+ setShareStatus(st,T('copyFail'));
+}
+async function nativeShare(p,st){
+ try{await navigator.share({title:shareName(p),text:shareName(p)+' — NOVARIC® Showcase',url:profileURL(p.id)})}
+ catch(err){if(err&&err.name==='AbortError'){setShareStatus(st,T('cancelled'));return}setShareStatus(st,'')}
+}
+function openShareMenu(p){
+ shareTarget=p;
+ renderShareMenu();
+ const m=$('shareMenu');
+ if(!m.open)m.showModal();
+ const first=m.querySelector('.sm-grid .sm-opt, #smClose');if(first)first.focus();
+}
+function setupSharing(p){
+ shareTarget=p;
+ const button=$('shareCard'),status=$('shareStatus');
+ const local=p.id.startsWith('local/');
+ button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','shareMenu');
+ status.textContent=local?'':changes[p.id]?T('edited'):'';
+ button.onclick=()=>openShareMenu(p);
+ applyLang();
+}
+(function initShareMenu(){
+ const m=$('shareMenu');
+ m.addEventListener('click',e=>{if(e.target===m){const r=m.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)m.close()}});
+ m.addEventListener('close',()=>{const b=$('shareCard');if(b&&$('profile').open)b.focus()});
+})();
 function openSharedCard(){
  const key=new URLSearchParams(location.hash.slice(1)).get('business');
  if(!key||key.startsWith('local/'))return;
  const index=D.findIndex(d=>d[5]===key);
- if(index<0){$('stats').textContent='Profili nuk u gjet.';return}
+ if(index<0){$('stats').textContent=T('notFound');return}
  if($('profile').open)$('profile').close();
  show(index);
 }
