@@ -24,6 +24,7 @@ import {
 import { renderWithSuperscript } from '../utils/textUtils';
 import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
 import { NOVARIC_SHOWCASE_PATH } from '../utils/novaricShowcaseNavigation';
+import { PARAGON_SHKODER_2027_PATH } from '../utils/paragonShkoder2027Navigation';
 
 interface SitemapPageProps {
   onBack: () => void;
@@ -226,7 +227,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = (props) => {
                 {props.onNavigateToEuropeanEthicsStructures && <PageLink onClick={props.onNavigateToEuropeanEthicsStructures} icon={<DocumentTextIcon className={iconClass}/>}>Strukturat Etike Evropiane</PageLink>}
                 <PageLink onClick={props.onNavigateToParagonVisualizationPage} icon={<PresentationChartLineIcon className={iconClass}/>}>Modeli Analitik PARAGON®</PageLink>
                 <PageLink onClick={props.onNavigateToParagonNetworkMap} icon={<MapIcon className={iconClass}/>}>Harta e Rrjetit PARAGON®</PageLink>
-                <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonShkoder2027' }))} icon={<ChartBarIcon className={iconClass}/>}>PARAGON® Shkodër 2027</PageLink>
+                <PageLink href={PARAGON_SHKODER_2027_PATH} onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonShkoder2027' }))} icon={<ChartBarIcon className={iconClass}/>}>PARAGON® Shkodër 2027</PageLink>
                 <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonLayerB' }))} icon={<BookOpenIcon className={iconClass}/>}>Shtresa B — B01–B08</PageLink>
                 <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonLiterature' }))} icon={<BookOpenIcon className={iconClass}/>}>Literatura akademike B01–B08</PageLink>
                 <PageLink onClick={() => window.dispatchEvent(new CustomEvent('app:navigate', { detail: 'paragonStatutory' }))} icon={<ScaleIcon className={iconClass}/>}>Përgjegjësitë ligjore të bashkisë</PageLink>

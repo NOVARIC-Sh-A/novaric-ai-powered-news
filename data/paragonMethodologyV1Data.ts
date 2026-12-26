@@ -13,7 +13,7 @@ export const METHODOLOGY_DOCUMENT_META = {
   researchDirection: 'Dr. Alban Gj. THIKA',
   platform: 'NOVARIC® Media House',
   website: 'https://media.novaric.al',
-  route: '/?page=paragonShkoder2027',
+  route: '/paragon-shkoder-2027',
   statusSq: 'VETËM PARAPAMJE — në pritje të autorizimit shprehimor të publikimit nga Dr. Alban Gj. THIKA përmes NOVARIC® Governance & Knowledge Hub',
   statusEn: 'PREVIEW ONLY — pending explicit publication authorisation by Dr. Alban Gj. THIKA through the NOVARIC® Governance & Knowledge Hub',
   missingEvidenceSq: '«N/A — E pavlerësueshme për shkak të mungesës së evidencës së mjaftueshme.»',

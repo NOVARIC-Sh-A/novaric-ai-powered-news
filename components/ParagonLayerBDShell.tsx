@@ -108,7 +108,7 @@ export const ParagonLayerBDShell: React.FC<ParagonLayerBDShellProps> = ({
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <a
-                href="/?page=paragonShkoder2027"
+                href="/paragon-shkoder-2027"
                 onClick={(e) => handleLinkClick(e, 'paragonShkoder2027')}
                 className={`inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-900 border border-[#009AE4] text-[#009AE4] hover:text-[#2F384B] dark:hover:text-white hover:bg-[#009AE4]/[0.05] transition-colors ${FOCUS_RING}`}
               >
@@ -177,7 +177,7 @@ export const ParagonLayerBDShell: React.FC<ParagonLayerBDShellProps> = ({
             >
               <div className="flex flex-wrap items-center gap-x-1 gap-y-1">
                 <a
-                  href="/?page=paragonShkoder2027"
+                  href="/paragon-shkoder-2027"
                   onClick={(e) => handleLinkClick(e, 'paragonShkoder2027')}
                   className={`px-2.5 py-1.5 text-xs text-[#009AE4] hover:text-[#2F384B] dark:hover:text-white border-b-2 border-transparent hover:border-slate-300 ${FOCUS_RING}`}
                 >
