@@ -34,6 +34,11 @@ import { NORA_PATH, routeNoraFromLocation } from './utils/noraNavigation';
 import { MARAGON_NOTICE_PATH, maragonNoticeVisible, routeMaragonNoticeFromLocation } from './utils/maragonNoticeNavigation';
 import { PRESS_RELEASE_ART180_PATH, routePressReleaseArt180FromLocation } from './utils/pressReleaseArt180Navigation';
 import { NOVARIC_SHOWCASE_PATH, routeNovaricShowcaseFromLocation } from './utils/novaricShowcaseNavigation';
+import {
+  PARAGON_SHKODER_2027_PATH,
+  isParagonShkoder2027CanonicalLocation,
+  routeParagonShkoder2027FromLocation,
+} from './utils/paragonShkoder2027Navigation';
 import { MARAGON_NOTICE_DESCRIPTION, MARAGON_NOTICE_TITLE } from './data/maragon/maragonNoticeContent';
 import { MARAGON_AM10_DESCRIPTION, MARAGON_AM10_PATH, MARAGON_AM10_TITLE } from './utils/routeSeo';
 import { nameSurnameFromFull } from './components/maragon/maragonPresenterUi';
@@ -181,7 +186,8 @@ export const App: React.FC = () => {
       if (id && (typeof id === 'string' || typeof id === 'number')) {
         params.set('id', id.toString());
       }
-      newPath = `?${params.toString()}`;
+      // Absolute `/` so a path page such as /paragon-shkoder-2027 does not keep its path.
+      newPath = `/?${params.toString()}`;
     }
 
     const state = {
@@ -194,7 +200,7 @@ export const App: React.FC = () => {
     } else {
       window.history.pushState(state, '', newPath);
     }
-    setCurrentUrl(`${CANONICAL_URL}${newPath === '/' ? '' : newPath}`);
+    setCurrentUrl(newPath === '/' ? CANONICAL_URL : `${CANONICAL_URL.replace(/\/$/, '')}${newPath}`);
   };
 
   useEffect(() => {
@@ -521,6 +527,19 @@ export const App: React.FC = () => {
         return;
       }
 
+      if (routeParagonShkoder2027FromLocation(pathname, window.location.search)) {
+        if (
+          typeof window !== 'undefined' &&
+          window.location.protocol !== 'blob:' &&
+          !isParagonShkoder2027CanonicalLocation(pathname, window.location.search)
+        ) {
+          window.history.replaceState({ page: 'paragonShkoder2027' }, '', PARAGON_SHKODER_2027_PATH);
+        }
+        setCurrentPage('paragonShkoder2027');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PARAGON_SHKODER_2027_PATH}`);
+        return;
+      }
+
       if (!page) {
         if (pathname === '/figurat-politike' || pathname === '/figurat-politike/') {
           setCurrentPage('politiciansPage');
@@ -535,9 +554,6 @@ export const App: React.FC = () => {
         } else if (pathname === MARAGON_AM10_PATH || pathname === `${MARAGON_AM10_PATH}/`) {
           setCurrentPage('maragonAm10');
           setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${MARAGON_AM10_PATH}`);
-          return;
-        } else if (pathname === '/zgjedhjet-vendore-2027/shkoder' || pathname === '/zgjedhjet-vendore-2027/shkoder/') {
-          setCurrentPage('paragonShkoder2027');
           return;
         } else if (pathname === '/paragon/h01' || pathname === '/paragon/h01/') {
           setCurrentPage('paragonH01');
@@ -905,6 +921,9 @@ export const App: React.FC = () => {
     } else if (page === 'novaricShowcase' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'novaricShowcase' }, '', NOVARIC_SHOWCASE_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NOVARIC_SHOWCASE_PATH}`);
+    } else if (page === 'paragonShkoder2027' && window.location.protocol !== 'blob:') {
+      window.history.pushState({ page: 'paragonShkoder2027' }, '', PARAGON_SHKODER_2027_PATH);
+      setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PARAGON_SHKODER_2027_PATH}`);
     } else {
       updateUrl(page, (typeof data === 'string' || typeof data === 'number') ? data : undefined);
     }
@@ -998,8 +1017,15 @@ export const App: React.FC = () => {
         setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NOVARIC_SHOWCASE_PATH}`);
         return;
       }
-      if (path === '/zgjedhjet-vendore-2027/shkoder' || path === '/zgjedhjet-vendore-2027/shkoder/' || page === 'paragonShkoder2027') {
+      if (routeParagonShkoder2027FromLocation(path, window.location.search)) {
+        if (
+          window.location.protocol !== 'blob:' &&
+          !isParagonShkoder2027CanonicalLocation(path, window.location.search)
+        ) {
+          window.history.replaceState({ page: 'paragonShkoder2027' }, '', PARAGON_SHKODER_2027_PATH);
+        }
         setCurrentPage('paragonShkoder2027');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PARAGON_SHKODER_2027_PATH}`);
         return;
       }
       if (path === '/paragon/h01' || path === '/paragon/h01/' || page === 'paragonH01') {

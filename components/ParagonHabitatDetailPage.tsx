@@ -45,7 +45,7 @@ export const ParagonHabitatDetailPage: React.FC<ParagonHabitatDetailPageProps> =
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <a
-              href="/?page=paragonShkoder2027"
+              href="/paragon-shkoder-2027"
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
                   return;

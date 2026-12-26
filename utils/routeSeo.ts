@@ -9,6 +9,7 @@ import {
 } from '../data/maragon/maragonNoticeContent';
 import { PRESS_RELEASE_ART180_PATH } from './pressReleaseArt180Navigation';
 import { NOVARIC_SHOWCASE_PATH } from './novaricShowcaseNavigation';
+import { PARAGON_SHKODER_2027_PATH } from './paragonShkoder2027Navigation';
 
 export const HOME_TITLE = 'NOVARIC® Lajme me IA | Shqipëri';
 export const HOME_DESCRIPTION = 'Lajme me inteligjencë artificiale për Shqipërinë. Verifikim faktesh, analizë dhe publikime nga NOVARIC®.';
@@ -258,6 +259,34 @@ export const NOVARIC_SHOWCASE_TITLE =
   'NOVARIC® Showcase — Media me AI, Inteligjenca e Tregut & Modernizimi i Biznesit';
 export const NOVARIC_SHOWCASE_DESCRIPTION =
   'Të dhëna të verifikuara QKB për Qarkun Shkodër (2026–2027), studio live e kartave mediatike 4:5 dhe vetë-kontroll i gatishmërisë digjitale nga NOVARIC® Media House.';
+
+export const PARAGON_SHKODER_2027_TITLE =
+  'NOVARIC® PARAGON® — Shkodër 2027: Beyond the Status Quo';
+export const PARAGON_SHKODER_2027_DESCRIPTION =
+  'Një kornizë kërkimore e bazuar në evidencë mbi gjendjen e habitatit, kapacitetet drejtuese, potencialin zhvillimor dhe konvergjencën europiane të Bashkisë Shkodër.';
+
+export function paragonShkoder2027Seo(): OgFields {
+  const url = `${OG_SITE}${PARAGON_SHKODER_2027_PATH}`;
+  return {
+    title: PARAGON_SHKODER_2027_TITLE,
+    documentTitle: PARAGON_SHKODER_2027_TITLE,
+    description: PARAGON_SHKODER_2027_DESCRIPTION,
+    url,
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: PARAGON_SHKODER_2027_TITLE,
+    type: 'website',
+    jsonLd: graph([{
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: PARAGON_SHKODER_2027_TITLE,
+      description: PARAGON_SHKODER_2027_DESCRIPTION,
+      inLanguage: ['sq', 'en'],
+      isPartOf: { '@id': `${OG_SITE}/#website` },
+      publisher: { '@id': `${OG_SITE}/#organization` },
+    }]),
+  };
+}
 
 export function novaricShowcaseSeo(): OgFields {
   const url = `${OG_SITE}${NOVARIC_SHOWCASE_PATH}`;

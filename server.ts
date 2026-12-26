@@ -669,6 +669,14 @@ app.use((req: Request, res: Response, next) => {
     res.redirect(301, '/novaric-showcase');
     return;
   }
+  if (pathOnly === '/' && page === 'paragonShkoder2027') {
+    res.redirect(301, '/paragon-shkoder-2027');
+    return;
+  }
+  if (pathOnly === '/paragonShkoder2027' || pathOnly === '/zgjedhjet-vendore-2027/shkoder') {
+    res.redirect(301, '/paragon-shkoder-2027');
+    return;
+  }
   next();
 });
 app.use((req: Request, res: Response, next) => {
