@@ -68,6 +68,33 @@ export function creditSegments(credit?: ArticleImageCredit | null): Array<{ text
   return segments;
 }
 
+const URL_IN_TEXT = /https?:\/\/[^\s]+/g;
+
+/** Split house-article lines so verified source URLs can render as links. */
+export function urlSegments(text: string): Array<{ text: string; href?: string }> {
+  if (!text) return [];
+  const segments: Array<{ text: string; href?: string }> = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  const pattern = new RegExp(URL_IN_TEXT.source, 'g');
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ text: text.slice(lastIndex, match.index) });
+    }
+    let href = match[0];
+    let trailing = '';
+    while (/[.,;:!?)]$/.test(href)) {
+      trailing = href.slice(-1) + trailing;
+      href = href.slice(0, -1);
+    }
+    if (href) segments.push({ text: href, href });
+    if (trailing) segments.push({ text: trailing });
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) segments.push({ text: text.slice(lastIndex) });
+  return segments.length > 0 ? segments : [{ text }];
+}
+
 /** Full English text for a house article. Short RSS excerpts stay hidden, as they are today. */
 export function supplementalEnglishBody(item: { content?: string; content_en?: string }): string {
   const english = item.content_en || '';
