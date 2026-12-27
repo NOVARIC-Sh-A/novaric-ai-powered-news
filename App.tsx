@@ -33,6 +33,7 @@ import { METHODOLOGY_PATH, routeMethodologyFromLocation } from './utils/methodol
 import { NORA_PATH, routeNoraFromLocation } from './utils/noraNavigation';
 import { MARAGON_NOTICE_PATH, maragonNoticeVisible, routeMaragonNoticeFromLocation } from './utils/maragonNoticeNavigation';
 import { PRESS_RELEASE_ART180_PATH, routePressReleaseArt180FromLocation } from './utils/pressReleaseArt180Navigation';
+import { PRESS_RELEASE_CLARIFICATION_PATH, routePressReleaseClarificationFromLocation } from './utils/pressReleaseClarificationNavigation';
 import { NOVARIC_SHOWCASE_PATH, routeNovaricShowcaseFromLocation } from './utils/novaricShowcaseNavigation';
 import {
   PARAGON_SHKODER_2027_PATH,
@@ -235,6 +236,10 @@ export const App: React.FC = () => {
       case 'pressReleaseNovaricArt180':
         pageTitle = 'Gjykata e Shkodrës pushon akuzën për «Fshehje të të ardhurave» (neni 180/1) ndaj Dr Alban Gj. THIKA dhe NOVARIC® Sh.A. – NOVARIC® Lajme me IA';
         pageDescription = 'Komunikatë e NOVARIC® Sh.A.: me vendimin nr. 806 (2687) / 51-2026-2687, datë 22.06.2026, Gjykata e Shkodrës pushoi akuzën sipas nenit 180/1 të Kodit Penal; pushimi ka marrë formë të prerë.';
+        break;
+      case 'pressReleaseNovaricClarification':
+        pageTitle = 'Public Clarification on Visa Outcomes, Service Fees and Refund Requests – NOVARIC® Lajme me IA';
+        pageDescription = 'NOVARIC® Sh.A. public clarification: NOVARIC® does not guarantee visa outcomes, which rest solely with the competent authorities; administrative relocation services are distinct from NOVARIC® Academy tuition; refund requests are reviewed on their merits.';
         break;
       case 'nexusHumanistAiGovernance':
         pageTitle = 'NOVARIC® Nexus Humanist AI Code of Conduct & Operations Governance | N-DOC-10010-092026';
@@ -511,6 +516,19 @@ export const App: React.FC = () => {
         }
         setCurrentPage('pressReleaseNovaricArt180');
         setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+        return;
+      }
+
+      if (routePressReleaseClarificationFromLocation(pathname, window.location.search)) {
+        if (
+          typeof window !== 'undefined' &&
+          window.location.protocol !== 'blob:' &&
+          (pathname.replace(/\/+$/, '') !== PRESS_RELEASE_CLARIFICATION_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'pressReleaseNovaricClarification' }, '', PRESS_RELEASE_CLARIFICATION_PATH);
+        }
+        setCurrentPage('pressReleaseNovaricClarification');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_CLARIFICATION_PATH}`);
         return;
       }
 
@@ -918,6 +936,9 @@ export const App: React.FC = () => {
     } else if (page === 'pressReleaseNovaricArt180' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'pressReleaseNovaricArt180' }, '', PRESS_RELEASE_ART180_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+    } else if (page === 'pressReleaseNovaricClarification' && window.location.protocol !== 'blob:') {
+      window.history.pushState({ page: 'pressReleaseNovaricClarification' }, '', PRESS_RELEASE_CLARIFICATION_PATH);
+      setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_CLARIFICATION_PATH}`);
     } else if (page === 'novaricShowcase' && window.location.protocol !== 'blob:') {
       window.history.pushState({ page: 'novaricShowcase' }, '', NOVARIC_SHOWCASE_PATH);
       setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${NOVARIC_SHOWCASE_PATH}`);
@@ -1004,6 +1025,18 @@ export const App: React.FC = () => {
         }
         setCurrentPage('pressReleaseNovaricArt180');
         setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_ART180_PATH}`);
+        return;
+      }
+
+      if (routePressReleaseClarificationFromLocation(path, window.location.search)) {
+        if (
+          window.location.protocol !== 'blob:' &&
+          (path.replace(/\/+$/, '') !== PRESS_RELEASE_CLARIFICATION_PATH || window.location.search)
+        ) {
+          window.history.replaceState({ page: 'pressReleaseNovaricClarification' }, '', PRESS_RELEASE_CLARIFICATION_PATH);
+        }
+        setCurrentPage('pressReleaseNovaricClarification');
+        setCurrentUrl(`${CANONICAL_URL.replace(/\/$/, '')}${PRESS_RELEASE_CLARIFICATION_PATH}`);
         return;
       }
       if (routeNovaricShowcaseFromLocation(path, window.location.search)) {
@@ -1116,6 +1149,7 @@ export const App: React.FC = () => {
       onNavigateToJasminaLumanajProfile: () => navigateTo('jasminaLumanajProfile'),
       onNavigateToPressReleaseNovaricVisa: () => navigateTo('pressReleaseNovaricVisa'),
       onNavigateToPressReleaseNovaricArt180: () => navigateTo('pressReleaseNovaricArt180'),
+      onNavigateToPressReleaseNovaricClarification: () => navigateTo('pressReleaseNovaricClarification'),
       onNavigateToShkoderCulture: () => navigateTo('shkoderCulturePage'),
       onNavigateToShkoderShockTherapy: () => navigateTo('shkoderShockTherapy'),
       onNavigateToShkoderPolitics: () => navigateTo('shkoderPoliticsPage'),

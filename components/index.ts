@@ -180,6 +180,7 @@ export * from './MaragonSummaryDisplay';
 export * from './PressConferencesPage';
 export * from './PressReleaseNovaricVisaPage';
 export * from './PressReleaseNovaricArt180Page';
+export * from './PressReleaseNovaricClarificationPage';
 export * from './ParagonLayerBDShell';
 export * from './ParagonLayerBDHubNav';
 export * from './ParagonLayerBPage';

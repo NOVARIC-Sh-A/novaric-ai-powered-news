@@ -100,6 +100,7 @@ export type Page =
   | 'pressConferences'
   | 'pressReleaseNovaricVisa'
   | 'pressReleaseNovaricArt180'
+  | 'pressReleaseNovaricClarification'
   | 'europeanCommission'
   | 'euCodeOfConduct'
   | 'euReferencesArchive'

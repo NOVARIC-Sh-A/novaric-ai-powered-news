@@ -23,6 +23,7 @@ import {
 } from './icons';
 import { renderWithSuperscript } from '../utils/textUtils';
 import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
+import { PRESS_RELEASE_CLARIFICATION_PATH } from '../utils/pressReleaseClarificationNavigation';
 import { NOVARIC_SHOWCASE_PATH } from '../utils/novaricShowcaseNavigation';
 import { PARAGON_SHKODER_2027_PATH } from '../utils/paragonShkoder2027Navigation';
 
@@ -100,6 +101,7 @@ interface SitemapPageProps {
   onNavigateToAiReadinessMatrix: () => void;
   onNavigateToCorporatePositionStatement: () => void;
   onNavigateToPressReleaseNovaricArt180?: () => void;
+  onNavigateToPressReleaseNovaricClarification?: () => void;
   onNavigateToNovaricShowcase?: () => void;
   onNavigateToNexusAiGovernance?: () => void;
   onNavigateToForecast2027?: () => void;
@@ -270,6 +272,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = (props) => {
                 <PageLink onClick={props.onNavigateToAiReadinessMatrix} icon={<CpuChipIcon className={iconClass}/>}>AI Readiness Matrix</PageLink>
                 <PageLink onClick={props.onNavigateToCorporatePositionStatement} icon={<DocumentTextIcon className={iconClass}/>}>Pozicioni Zyrtar Korporativ</PageLink>
                 <PageLink href={PRESS_RELEASE_ART180_PATH} onClick={props.onNavigateToPressReleaseNovaricArt180} icon={<DocumentTextIcon className={iconClass}/>}>Komunikatë për shtyp – 21.12.2026 (neni 180/1)</PageLink>
+                <PageLink href={PRESS_RELEASE_CLARIFICATION_PATH} onClick={props.onNavigateToPressReleaseNovaricClarification} icon={<DocumentTextIcon className={iconClass}/>}>Komunikatë për shtyp – 27.12.2026 (sqarim publik)</PageLink>
             </Section>
 
             <Section title="Iniciativat NOVARIC®">

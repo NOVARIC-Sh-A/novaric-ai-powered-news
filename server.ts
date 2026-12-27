@@ -665,6 +665,10 @@ app.use((req: Request, res: Response, next) => {
     res.redirect(301, '/njoftime-shtypi/pushimi-neni-180-novaric-shkoder');
     return;
   }
+  if (pathOnly === '/' && page === 'pressReleaseNovaricClarification') {
+    res.redirect(301, '/njoftime-shtypi/sqarim-publik-vizat-tarifat-rimbursimet');
+    return;
+  }
   if (pathOnly === '/' && page === 'novaricShowcase') {
     res.redirect(301, '/novaric-showcase');
     return;

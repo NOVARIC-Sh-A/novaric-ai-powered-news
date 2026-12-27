@@ -1,12 +1,14 @@
 import React from 'react';
 import { renderWithSuperscript } from '../utils/textUtils';
 import { PRESS_RELEASE_ART180_PATH } from '../utils/pressReleaseArt180Navigation';
+import { PRESS_RELEASE_CLARIFICATION_PATH } from '../utils/pressReleaseClarificationNavigation';
 import { NewspaperIcon } from './icons';
 
 interface PressConferencesPageProps {
   onBack: () => void;
   onNavigateToPressReleaseNovaricVisa: () => void;
   onNavigateToPressReleaseNovaricArt180: () => void;
+  onNavigateToPressReleaseNovaricClarification: () => void;
 }
 
 const PressReleaseCard: React.FC<{ title: string; date: string; summary: string; onClick: () => void; href?: string }> = ({ title, date, summary, onClick, href }) => {
@@ -56,8 +58,16 @@ const PressReleaseCard: React.FC<{ title: string; date: string; summary: string;
   );
 };
 
-export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBack, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180 }) => {
+export const PressConferencesPage: React.FC<PressConferencesPageProps> = ({ onBack, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180, onNavigateToPressReleaseNovaricClarification }) => {
   const pressReleases = [
+    {
+      id: 'novaric-public-clarification',
+      title: "Sqarim publik për rezultatet e vizave, tarifat e shërbimit dhe kërkesat për rimbursim",
+      date: "27 Dhjetor, 2026",
+      summary: "NOVARIC® Sh.A. sqaron se nuk garanton rezultatet e vizave, të cilat janë vetëm në kompetencën e autoriteteve kompetente konsullore dhe shtetërore; dallon shërbimet administrative të zhvendosjes dhe të këshillimit nga mësimdhënia e NOVARIC® Academy; konfirmon se kërkesat e shkruara për rimbursim shqyrtohen sipas themelit të tyre në përputhje me marrëveshjen e zbatueshme dhe ligjin e detyrueshëm; dhe refuzon presionin shtrëngues dhe pretendimet publike të rreme ose shpifëse, duke pohuar të drejtën për të komunikuar ligjërisht me autoritetet kompetente.",
+      action: onNavigateToPressReleaseNovaricClarification,
+      href: PRESS_RELEASE_CLARIFICATION_PATH,
+    },
     {
       id: 'novaric-art180-dismissal',
       title: "Gjykata e Shkodrës pushon me vendim të formës së prerë akuzën për «Fshehje të të ardhurave» (neni 180/1 i Kodit Penal) ndaj Dr Alban Gj. THIKA dhe NOVARIC® Sh.A.",
