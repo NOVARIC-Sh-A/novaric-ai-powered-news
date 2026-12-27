@@ -108,6 +108,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     'pressConferences',
     'pressReleaseNovaricVisa',
     'pressReleaseNovaricArt180',
+    'pressReleaseNovaricClarification',
     'novaricShowcase',
     'newsFeatureShkreliBeci',
     'openLetterShkreliBeci'

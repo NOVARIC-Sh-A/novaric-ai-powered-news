@@ -1,4 +1,5 @@
 import { PRESS_RELEASE_ART180_PATH } from './pressReleaseArt180Navigation';
+import { PRESS_RELEASE_CLARIFICATION_PATH } from './pressReleaseClarificationNavigation';
 import { NOVARIC_SHOWCASE_PATH } from './novaricShowcaseNavigation';
 import { PARAGON_SHKODER_2027_PATH } from './paragonShkoder2027Navigation';
 import { MARAGON_AM10_PATH, NORA_PATH, newsArticleShellName } from './routeSeo';
@@ -12,6 +13,7 @@ export function seoShellRelativePath(pathname: string, search = ''): string | nu
   if (path === '/njoftim-maragon') return 'njoftim-maragon/index.html';
   if (path === NORA_PATH) return 'nora/index.html';
   if (path === PRESS_RELEASE_ART180_PATH) return 'njoftime-shtypi/pushimi-neni-180-novaric-shkoder/index.html';
+  if (path === PRESS_RELEASE_CLARIFICATION_PATH) return 'njoftime-shtypi/sqarim-publik-vizat-tarifat-rimbursimet/index.html';
   if (path === NOVARIC_SHOWCASE_PATH) return 'novaric-showcase/index.html';
   if (path === PARAGON_SHKODER_2027_PATH) return 'paragon-shkoder-2027/index.html';
   if (path === '/personalitete-mediatike') return 'personalitete-mediatike/index.html';
@@ -23,6 +25,9 @@ export function seoShellRelativePath(pathname: string, search = ''): string | nu
   if ((path === '/' || path === '') && page === 'noraAiProfile') return 'nora/index.html';
   if ((path === '/' || path === '') && page === 'pressReleaseNovaricArt180') {
     return 'njoftime-shtypi/pushimi-neni-180-novaric-shkoder/index.html';
+  }
+  if ((path === '/' || path === '') && page === 'pressReleaseNovaricClarification') {
+    return 'njoftime-shtypi/sqarim-publik-vizat-tarifat-rimbursimet/index.html';
   }
   if ((path === '/' || path === '') && page === 'novaricShowcase') {
     return 'novaric-showcase/index.html';

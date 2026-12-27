@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { applyOgToIndexHtml, listingOg, mediaListingOg, mediaProfileOg, profileOg } from '../utils/ogDocument';
 import { mediaProfilesData } from '../data/mediaProfiles';
-import { forecastSeo, homeSeo, maragonAm10Seo, maragonMockupSeo, maragonNoticeSeo, methodologySeo, newsArticleSeo, newsArticleShellName, newsListSeo, noraSeo, novaricShowcaseSeo, paragonShkoder2027Seo, pressReleaseArt180Seo, NewsSeoInput } from '../utils/routeSeo';
+import { forecastSeo, homeSeo, maragonAm10Seo, maragonMockupSeo, maragonNoticeSeo, methodologySeo, newsArticleSeo, newsArticleShellName, newsListSeo, noraSeo, novaricShowcaseSeo, paragonShkoder2027Seo, pressReleaseArt180Seo, pressReleaseClarificationSeo, NewsSeoInput } from '../utils/routeSeo';
 import { publicationTimeMs } from '../utils/newsListOrder';
 import { retainEditorialArticles } from '../services/editorialNews';
 import { isMaragonNoticeLive } from '../data/maragon/maragonNoticeRelease';
@@ -61,6 +61,10 @@ fs.writeFileSync(path.join(noraDir, 'index.html'), applyOgToIndexHtml(shell, nor
 const pressReleaseArt180Dir = path.join(dist, 'njoftime-shtypi', 'pushimi-neni-180-novaric-shkoder');
 fs.mkdirSync(pressReleaseArt180Dir, { recursive: true });
 fs.writeFileSync(path.join(pressReleaseArt180Dir, 'index.html'), applyOgToIndexHtml(shell, pressReleaseArt180Seo()));
+
+const pressReleaseClarificationDir = path.join(dist, 'njoftime-shtypi', 'sqarim-publik-vizat-tarifat-rimbursimet');
+fs.mkdirSync(pressReleaseClarificationDir, { recursive: true });
+fs.writeFileSync(path.join(pressReleaseClarificationDir, 'index.html'), applyOgToIndexHtml(shell, pressReleaseClarificationSeo()));
 
 const novaricShowcaseDir = path.join(dist, 'novaric-showcase');
 fs.mkdirSync(novaricShowcaseDir, { recursive: true });
@@ -115,6 +119,7 @@ const sitemapPages: string[] = [
   'https://media.novaric.al/metodologjia',
   'https://media.novaric.al/nora',
   'https://media.novaric.al/njoftime-shtypi/pushimi-neni-180-novaric-shkoder',
+  'https://media.novaric.al/njoftime-shtypi/sqarim-publik-vizat-tarifat-rimbursimet',
   'https://media.novaric.al/novaric-showcase',
   'https://media.novaric.al/paragon-shkoder-2027',
   // The MARAGON® notice is listed only after its approval is recorded.
@@ -154,7 +159,7 @@ fs.writeFileSync(path.join(dist, 'sitemap-news.xml'), newsSitemapXml(sitemapNews
 if (!shell.includes('<div id="root">')) {
   throw new Error('SPA root missing from the shell');
 }
-console.log(`og shells listing=1 profiles=${written} mediaListing=1 mediaProfiles=${mediaWritten} forecast=1 maragonAm10=1 nora=1 pressReleaseArt180=1 novaricShowcase=1 paragonShkoder2027=1 newsList=1 news=${newsShells}`);
+console.log(`og shells listing=1 profiles=${written} mediaListing=1 mediaProfiles=${mediaWritten} forecast=1 maragonAm10=1 nora=1 pressReleaseArt180=1 pressReleaseClarification=1 novaricShowcase=1 paragonShkoder2027=1 newsList=1 news=${newsShells}`);
 
 function escapeXml(value: string): string {
   return value

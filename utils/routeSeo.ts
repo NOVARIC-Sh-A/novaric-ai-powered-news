@@ -8,6 +8,7 @@ import {
   MARAGON_NOTICE_TITLE,
 } from '../data/maragon/maragonNoticeContent';
 import { PRESS_RELEASE_ART180_PATH } from './pressReleaseArt180Navigation';
+import { PRESS_RELEASE_CLARIFICATION_PATH } from './pressReleaseClarificationNavigation';
 import { NOVARIC_SHOWCASE_PATH } from './novaricShowcaseNavigation';
 import { PARAGON_SHKODER_2027_PATH } from './paragonShkoder2027Navigation';
 
@@ -323,6 +324,53 @@ export function pressReleaseArt180Seo(): OgFields {
     type: 'article',
     author: 'NOVARIC® Sh.A.',
     jsonLd: pressReleaseArt180JsonLd(),
+  };
+}
+
+export const PRESS_RELEASE_CLARIFICATION_TITLE =
+  'Public Clarification on Visa Outcomes, Service Fees and Refund Requests – NOVARIC® Lajme me IA';
+export const PRESS_RELEASE_CLARIFICATION_DESCRIPTION =
+  'NOVARIC® Sh.A. public clarification: NOVARIC® does not guarantee visa outcomes, which rest solely with the competent authorities; administrative relocation services are distinct from NOVARIC® Academy tuition; refund requests are reviewed on their merits.';
+export const PRESS_RELEASE_CLARIFICATION_HEADLINE =
+  'Public Clarification on Visa Outcomes, Service Fees and Refund Requests';
+
+export function pressReleaseClarificationJsonLd() {
+  const url = `${OG_SITE}${PRESS_RELEASE_CLARIFICATION_PATH}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: PRESS_RELEASE_CLARIFICATION_HEADLINE,
+    alternativeHeadline:
+      'Sqarim publik për rezultatet e vizave, tarifat e shërbimit dhe kërkesat për rimbursim',
+    description: PRESS_RELEASE_CLARIFICATION_DESCRIPTION,
+    inLanguage: ['en', 'sq'],
+    datePublished: '2026-12-27',
+    genre: 'Press release / Corporate communication',
+    keywords:
+      'NOVARIC® Sh.A., Press release, Komunikatë për shtyp, Public clarification, Sqarim publik, Visa outcomes, Refund requests',
+    url,
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'NOVARIC® Sh.A.', taxID: 'M02111033E', url: 'https://novaric.eu' },
+    publisher: {
+      '@id': 'https://media.novaric.al/#organization',
+      '@type': 'NewsMediaOrganization',
+      name: 'NOVARIC® Lajme me IA | Shqipëri',
+    },
+  };
+}
+
+export function pressReleaseClarificationSeo(): OgFields {
+  const url = `${OG_SITE}${PRESS_RELEASE_CLARIFICATION_PATH}`;
+  return {
+    title: PRESS_RELEASE_CLARIFICATION_TITLE,
+    documentTitle: PRESS_RELEASE_CLARIFICATION_TITLE,
+    description: PRESS_RELEASE_CLARIFICATION_DESCRIPTION,
+    url,
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: PRESS_RELEASE_CLARIFICATION_TITLE,
+    type: 'article',
+    author: 'NOVARIC® Sh.A.',
+    jsonLd: pressReleaseClarificationJsonLd(),
   };
 }
 

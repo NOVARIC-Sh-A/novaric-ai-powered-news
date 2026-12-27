@@ -76,6 +76,7 @@ import {
   PressConferencesPage,
   PressReleaseNovaricVisaPage,
   PressReleaseNovaricArt180Page,
+  PressReleaseNovaricClarificationPage,
   EuropeanCommissionPage,
   EuCodeOfConductPage,
   EuReferencesArchivePage,
@@ -115,9 +116,10 @@ interface SimplePageProps {
   onNavigateToJasminaLumanajProfile: () => void;
   onNavigateToPressReleaseNovaricVisa: () => void;
   onNavigateToPressReleaseNovaricArt180: () => void;
+  onNavigateToPressReleaseNovaricClarification: () => void;
 }
 
-export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profiles, parliamentData, onBack, onNavigateToJasminaLumanajProfile, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180 }) => {
+export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profiles, parliamentData, onBack, onNavigateToJasminaLumanajProfile, onNavigateToPressReleaseNovaricVisa, onNavigateToPressReleaseNovaricArt180, onNavigateToPressReleaseNovaricClarification }) => {
   const handleNavigateToVipProfile = (id: string | number) => {
     if (id === 'vip33') {
       onNavigate('authorProfile');
@@ -234,6 +236,7 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
             onNavigateToAiReadinessMatrix={() => nav('aiReadinessMatrix')}
             onNavigateToCorporatePositionStatement={() => nav('corporatePositionStatement')}
             onNavigateToPressReleaseNovaricArt180={() => nav('pressReleaseNovaricArt180')}
+            onNavigateToPressReleaseNovaricClarification={() => nav('pressReleaseNovaricClarification')}
             onNavigateToNovaricShowcase={() => nav('novaricShowcase')}
         />;
     case 'parliamentMembersPage':
@@ -706,11 +709,13 @@ export const SimplePage: React.FC<SimplePageProps> = ({ page, onNavigate, profil
     case 'jasminaLumanajProfile':
         return <JasminaLumanajProfilePage onBack={onBack} />;
     case 'pressConferences':
-        return <PressConferencesPage onBack={onBack} onNavigateToPressReleaseNovaricVisa={onNavigateToPressReleaseNovaricVisa} onNavigateToPressReleaseNovaricArt180={onNavigateToPressReleaseNovaricArt180} />;
+        return <PressConferencesPage onBack={onBack} onNavigateToPressReleaseNovaricVisa={onNavigateToPressReleaseNovaricVisa} onNavigateToPressReleaseNovaricArt180={onNavigateToPressReleaseNovaricArt180} onNavigateToPressReleaseNovaricClarification={onNavigateToPressReleaseNovaricClarification} />;
     case 'pressReleaseNovaricVisa':
         return <PressReleaseNovaricVisaPage onBack={onBack} />;
     case 'pressReleaseNovaricArt180':
         return <PressReleaseNovaricArt180Page onBack={onBack} />;
+    case 'pressReleaseNovaricClarification':
+        return <PressReleaseNovaricClarificationPage onBack={onBack} />;
     case 'europeanCommission':
         return <EuropeanCommissionPage onBack={onBack} />;
     case 'euCodeOfConduct':
