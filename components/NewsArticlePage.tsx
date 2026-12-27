@@ -10,7 +10,7 @@ import { NerBreakdownPanel } from './NerBreakdownPanel';
 import { renderWithSuperscript, parseAlbanianDateForISO } from '../utils/textUtils';
 import { getArticleSourceUrl } from '../utils/newsSourceUtils';
 import { DEFAULT_SEO_IMAGE_URL } from '../config/constants';
-import { creditSegments, supplementalEnglishBody, supplementalEnglishTitle } from '../services/editorialNews';
+import { creditSegments, supplementalEnglishBody, supplementalEnglishTitle, urlSegments } from '../services/editorialNews';
 
 interface NewsArticlePageProps {
   newsItem: BreakingNewsArticle;
@@ -102,11 +102,27 @@ const mapAuthenticityToScore = (rating: NewsAuthenticityRating): number | undefi
     }
 };
 
+function renderLinkedLine(text: string): React.ReactNode {
+  return urlSegments(text).map((segment, index) => segment.href ? (
+    <a
+      key={index}
+      href={segment.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline hover:text-primary-600 dark:hover:text-primary-400 break-all"
+    >
+      {segment.text}
+    </a>
+  ) : (
+    <React.Fragment key={index}>{renderWithSuperscript(segment.text)}</React.Fragment>
+  ));
+}
+
 function renderPlainLines(text: string): React.ReactNode {
   const lines = text.split('\n');
   return lines.map((line, li) => (
     <React.Fragment key={li}>
-      {renderWithSuperscript(line)}
+      {renderLinkedLine(line)}
       {li < lines.length - 1 && <br />}
     </React.Fragment>
   ));
@@ -283,7 +299,7 @@ export const NewsArticlePage: React.FC<NewsArticlePageProps> = ({ newsItem, onBa
                   </span>
                 );
               }
-              return lines.map((line, li) => (<React.Fragment key={`${index}-${li}`}>{renderWithSuperscript(line)}{li < lines.length - 1 && <br />}</React.Fragment>));
+              return lines.map((line, li) => (<React.Fragment key={`${index}-${li}`}>{renderLinkedLine(line)}{li < lines.length - 1 && <br />}</React.Fragment>));
             })}
           </div>
 
