@@ -1,23 +1,124 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQQGM45EB1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  
-    gtag('config', 'G-DQQGM45EB1');
-  </script>
   <meta charset="UTF-8">
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WZN3GQZT');</script>
-  <!-- End Google Tag Manager -->
+  <!-- NDQA-I-07 (approved 22 Dec 2026): Google tag (gtag.js) + Google Tag Manager consent-gated -->
+  <script>
+  window.NV_CONSENT_CFG = {
+    clarityId: '__CLARITY_PROJECT_ID_MEDIA__', /* replace with the Microsoft Clarity project ID for media.novaric.al */
+    load: function (addScript, w, d) {
+      /* Google tag (gtag.js) GA4 G-DQQGM45EB1 */
+      addScript('https://www.googletagmanager.com/gtag/js?id=G-DQQGM45EB1');
+      w.gtag('js', new Date());
+      w.gtag('config', 'G-DQQGM45EB1');
+      /* Google Tag Manager GTM-WZN3GQZT */
+      w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      addScript('https://www.googletagmanager.com/gtm.js?id=GTM-WZN3GQZT');
+    }
+  };
+  (function (w, d) {
+    var KEY = 'nv-consent-choice';
+    var CFG = w.NV_CONSENT_CFG || {};
+    var CLARITY_ID = CFG.clarityId || '';
+    var loaded = false, scheduled = false;
+
+    w.dataLayer = w.dataLayer || [];
+    function gtag() { w.dataLayer.push(arguments); }
+    w.gtag = w.gtag || gtag;
+    w.gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: 'denied', functionality_storage: 'denied', personalization_storage: 'denied',
+      security_storage: 'granted'
+    });
+
+    function choice() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
+    function allowed() { return choice() === 'all'; }
+    function addScript(src) { var j = d.createElement('script'); j.async = true; j.src = src; (d.head || d.documentElement).appendChild(j); }
+
+    function loadClarity() {
+      if (!CLARITY_ID || CLARITY_ID.indexOf('__') === 0 || w.__nvClarityLoaded) return;
+      w.__nvClarityLoaded = true;
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(w, d, 'clarity', 'script', CLARITY_ID);
+      w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    }
+
+    function inject() {
+      if (loaded || !allowed()) return;
+      loaded = true;
+      w.gtag('consent', 'update', { analytics_storage: 'granted' });
+      (CFG.load || function () {})(addScript, w, d);
+      loadClarity();
+    }
+    function idle() { if ('requestIdleCallback' in w) { w.requestIdleCallback(inject, { timeout: 3000 }); } else { w.setTimeout(inject, 1500); } }
+    function schedule() {
+      if (loaded || !allowed()) return;
+      if (scheduled) { inject(); return; }
+      scheduled = true;
+      if (d.readyState === 'complete') { idle(); } else { w.addEventListener('load', idle); }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) { w.addEventListener(e, inject, { once: true, passive: true, capture: true }); });
+    }
+
+    function isTracking(n) { return /^_ga/.test(n) || /^_gid$/.test(n) || /^_gat/.test(n) || /^_gcl_/.test(n) || /^_dc_gtm_/.test(n) || n === '_clck' || n === '_clsk' || n === '_uetsid' || n === '_uetvid'; }
+    function domains() {
+      var h = w.location.hostname, p = h.split('.'), out = ['', h, '.' + h];
+      if (p.length > 2) { var b = p.slice(-2).join('.'); out.push(b, '.' + b); }
+      if (p.length > 3) { var b3 = p.slice(-3).join('.'); out.push(b3, '.' + b3); }
+      return out;
+    }
+    function clearTracking() {
+      var names = {};
+      try { d.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (n && isTracking(n)) names[n] = 1; }); } catch (e) {}
+      Object.keys(names).forEach(function (n) { domains().forEach(function (dm) { try { d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (dm ? '; domain=' + dm : ''); } catch (e) {} }); });
+      ['_uetvid', '_uetvid_exp', '_uetsid', '_uetsid_exp', '_clck', '_clsk'].forEach(function (k) { try { w.localStorage.removeItem(k); } catch (e) {} });
+    }
+
+    function banner() { return d.getElementById('nv-consent'); }
+    function settingsBtn() { return d.getElementById('nv-consent-settings'); }
+    function refreshUi() {
+      var b = banner(), s = settingsBtn(), c = choice();
+      if (b && c === null) b.hidden = false;
+      if (s) s.hidden = (c === null);
+    }
+    function stopIfWithdrawn() {
+      if (allowed()) return;
+      var wasLoaded = loaded; clearTracking();
+      if (wasLoaded) { w.location.reload(); }
+    }
+    function onClick(ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      var b = t.closest('[data-consent]');
+      if (b && b.closest('#nv-consent')) {
+        var v = b.getAttribute('data-consent');
+        try { w.localStorage.setItem(KEY, v); } catch (e) {}
+        var bn = banner(); if (bn) bn.hidden = true;
+        refreshUi();
+        if (v === 'all') { schedule(); } else { stopIfWithdrawn(); }
+        return;
+      }
+      var o = t.closest('[data-consent-open]');
+      if (o) {
+        ev.preventDefault();
+        try { w.localStorage.removeItem(KEY); } catch (e) {}
+        var bn2 = banner(); if (bn2) { bn2.hidden = false; }
+        var s2 = settingsBtn(); if (s2) s2.hidden = true;
+        stopIfWithdrawn();
+      }
+    }
+    function init() {
+      if (!allowed()) { clearTracking(); } else { schedule(); }
+      d.addEventListener('click', onClick, false);
+      w.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { refreshUi(); if (allowed()) { schedule(); } else { stopIfWithdrawn(); } } });
+      refreshUi();
+    }
+    if (d.readyState === 'loading') { d.addEventListener('DOMContentLoaded', init); } else { init(); }
+    if (allowed()) { schedule(); }
+    w.nvAnalyticsConsent = { allowed: allowed, clearTracking: clearTracking };
+  })(window, document);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOVARIC® Lajme me IA | Shqipëri</title>
   <meta name="description" content="Lajme me inteligjencë artificiale për Shqipërinë. Verifikim faktesh, analizë dhe publikime nga NOVARIC®." />
@@ -351,12 +452,30 @@
 <link rel="stylesheet" href="/index.css">
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZN3GQZT"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  <!-- Google Tag Manager noscript iframe removed: consent cannot be given without JavaScript (NDQA-I-07). -->
   <div id="root"></div>
   <div id="toast-portal"></div>
   <script type="module" src="/index.tsx"></script>
+<style id="nv-consent-css">
+#nv-consent.nv-consent{position:fixed;inset:auto 0 0 0;background:#2F384B;color:#fff;padding:12px 0;z-index:2147483000;box-shadow:0 -4px 20px rgba(0,0,0,.25);font-family:Helvetica,Arial,sans-serif}
+#nv-consent[hidden],#nv-consent-settings[hidden]{display:none!important}
+#nv-consent .nv-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:0 16px}
+#nv-consent p{margin:0;font-size:14px;line-height:1.45;color:#DCE3EB;flex:1 1 26rem}
+#nv-consent a{color:#C9E2F7;text-decoration:underline}
+#nv-consent .nv-btn{cursor:pointer;border-radius:6px;padding:9px 16px;font-size:14px;font-weight:600;border:1px solid #fff;line-height:1.2}
+#nv-consent .nv-btn--ghost-light{background:transparent;color:#fff}
+#nv-consent .nv-btn--primary{background:#fff;color:#2F384B}
+#nv-consent .nv-btn:focus-visible,#nv-consent-settings:focus-visible{outline:3px solid #00A3E0;outline-offset:2px}
+#nv-consent-settings{position:fixed;left:12px;bottom:12px;z-index:2147482000;background:#2F384B;color:#fff;border:1px solid #fff;border-radius:16px;padding:6px 12px;font:600 12px Helvetica,Arial,sans-serif;cursor:pointer;opacity:.92}
+@media (max-width:480px){#nv-consent .nv-btn{flex:1 1 40%}}
+</style>
+<div aria-label="Cookie consent" class="nv-consent" hidden id="nv-consent" role="region">
+<div class="nv-wrap">
+<p>Ne p&euml;rdorim cookies thelb&euml;sore q&euml; kjo faqe t&euml; funksionoj&euml;. D&euml;shirojm&euml; t&euml; p&euml;rdorim cookies opsionale analitike (Google Analytics, Microsoft Clarity) p&euml;r ta p&euml;rmir&euml;suar, vet&euml;m me p&euml;lqimin tuaj. / We use essential cookies to make this site work. We would like to use optional analytics cookies (Google Analytics, Microsoft Clarity) to improve it, only with your consent. Shihni / See our <a href="/?page=privacy">Politika e Privat&euml;sis&euml; / Privacy Policy</a>.</p>
+<button class="nv-btn nv-btn--ghost-light" data-consent="essential" type="button">Prano vet&euml;m thelb&euml;soret / Accept essential only</button>
+<button class="nv-btn nv-btn--primary" data-consent="all" type="button">Prano t&euml; gjitha / Accept all</button>
+</div>
+</div>
+<button type="button" id="nv-consent-settings" data-consent-open hidden>Menaxho cookies / Cookie settings</button>
 </body>
 </html>
