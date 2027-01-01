@@ -50,7 +50,7 @@ describe('pinned BSI editorial article', () => {
   const article = pinnedById(ARTICLE_ID);
 
   it('keeps the approved headlines and both language texts', () => {
-    assert.equal(PINNED_EDITORIAL_NEWS.length, 2);
+    assert.equal(PINNED_EDITORIAL_NEWS.length, 3);
     assert.equal(article.id, ARTICLE_ID);
     assert.equal(article.title, SQ_TITLE);
     assert.equal(article.title_sq, SQ_TITLE);
@@ -219,5 +219,103 @@ describe('pinned Montenegro Euro Model editorial article', () => {
     const english = urlSegments(`- Lexo në anglisht: ${ME_SOURCE_EN}`);
     assert.equal(english.find((segment) => segment.href)?.href, ME_SOURCE_EN);
     assert.equal(urlSegments('Pa lidhje.').every((segment) => !segment.href), true);
+  });
+});
+
+const ME_FOLLOWUP_ID = 'mali-i-zi-ligji-kontributeve-shpallur-botimi-pritet';
+const ME_FOLLOWUP_SQ_TITLE = 'Mali i Zi: Parlamenti e miratoi sërish ligjin për kontributet dhe Presidenti e shpalli; të gjashtë ligjet e Euro Modelit janë shpallur, por botimi në Fletoren Zyrtare ende pritet';
+const ME_FOLLOWUP_EN_TITLE = 'Montenegro: Parliament passes the contributions law again and the President promulgates it; all six Euro Model laws are promulgated, but Official Gazette publication is still awaited';
+const ME_FOLLOWUP_SOURCES = [
+  'https://zakoni.skupstina.me/download/4aa83862-82f7-4261-a4ca-c8ad046ad927',
+  'https://zakoni.skupstina.me/download/eed3c4c2-bc1f-4c80-a657-6eaa0773d316',
+  'https://zakoni.skupstina.me/download/b41a2865-d279-440e-8eea-6b5613d2c710',
+  'https://www.sluzbenilist.me/registri?type=0&year=2026',
+  'https://www.vijesti.me/vijesti/ekonomija/843915/skupstina-ponovo-izglasala-izmjene-zakona-kojim-se-ukidaju-doprinosi-za-pio',
+];
+
+describe('pinned Montenegro contributions-law follow-up editorial article', () => {
+  const article = pinnedById(ME_FOLLOWUP_ID);
+
+  it('keeps the approved headlines, figures, disclaimer, and both language texts', () => {
+    assert.equal(article.id, ME_FOLLOWUP_ID);
+    assert.equal(article.title, ME_FOLLOWUP_SQ_TITLE);
+    assert.equal(article.title_sq, ME_FOLLOWUP_SQ_TITLE);
+    assert.equal(article.title_en, ME_FOLLOWUP_EN_TITLE);
+    assert.equal(article.content, article.content_sq);
+    assert.match(article.content_sq || '', /^Më 30 dhjetor 2026, Kuvendi i Malit të Zi e miratoi sërish/);
+    assert.match(article.content_en || '', /^On 30 December 2026, the Parliament of Montenegro passed again/);
+    assert.match(article.content_sq || '', /Jakov MILATOVIĆ/);
+    assert.match(article.content_en || '', /Jakov MILATOVIĆ/);
+    assert.match(article.content_sq || '', /01-009\/26-2184\/2/);
+    assert.match(article.content_en || '', /01-009\/26-2184\/2/);
+    assert.match(article.content_sq || '', /49 vota pro/);
+    assert.match(article.content_en || '', /49 votes for/);
+    assert.match(article.content_sq || '', /1\.000 euro/);
+    assert.match(article.content_sq || '', /1\.250 euro/);
+    assert.match(article.content_sq || '', /1\.400 euro/);
+    assert.match(article.content_en || '', /€1,000/);
+    assert.match(article.content_en || '', /€1,250/);
+    assert.match(article.content_en || '', /€1,400/);
+    assert.match(article.content_sq || '', /198\/2026/);
+    assert.match(article.content_en || '', /198\/2026/);
+    assert.match(article.content_sq || '', /nuk përbën këshillë ligjore, tatimore ose financiare/);
+    assert.match(article.content_en || '', /does not constitute legal, tax or financial advice/);
+    for (const source of ME_FOLLOWUP_SOURCES) {
+      assert.equal((article.content_sq || '').includes(source), true);
+      assert.equal((article.content_en || '').includes(source), true);
+    }
+    assert.equal((article.content_sq || '').includes('**'), false);
+    assert.equal((article.content_en || '').includes('## '), false);
+    assert.equal((article.content_sq || '').includes('Foto arkivi'), false);
+    assert.equal((article.content_en || '').includes('Foto arkivi'), false);
+    assert.equal(article.sourceName, 'NOVARIC® AI-Powered News');
+    assert.equal(article.sourceType, 'regional');
+    assert.equal(article.shkoderNewsCategory, 'MALI I ZI / EKONOMI & PUNË');
+    assert.equal(article.publishedAt, '2027-01-01T09:45:00.000Z');
+    assert.equal(PINNED_EDITORIAL_NEWS[PINNED_EDITORIAL_NEWS.length - 1]?.id, ME_FOLLOWUP_ID);
+  });
+
+  it('reuses the Montenegro Parliament archive photo and credit', () => {
+    const credit = article.imageCredit;
+    assert.equal(article.imageUrl, '/news/skupstina-podgorica.jpg');
+    assert.equal(
+      credit?.text,
+      'Foto arkivi: Ndërtesa e Kuvendit të Malit të Zi, Podgoricë — Rasho992 / Wikimedia Commons, CC BY-SA 3.0'
+    );
+    const segments = creditSegments(credit);
+    const link = segments.find((segment) => segment.href);
+    assert.equal(link?.text, 'Wikimedia Commons');
+    assert.equal(link?.href, 'https://commons.wikimedia.org/wiki/File:Skup%C5%A1tina.JPG');
+    assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/news/skupstina-podgorica.jpg')), true);
+    assert.equal(
+      newsArticleSeo(article)?.image,
+      'https://media.novaric.al/news/skupstina-podgorica.jpg'
+    );
+    assert.equal(newsArticleSeo(article)?.url, `https://media.novaric.al/?page=newsArticle&id=${ME_FOLLOWUP_ID}`);
+  });
+
+  it('puts the article back when a feed sync drops it or collides on the headline', () => {
+    const restored = retainEditorialArticles([
+      wire({ id: 'rss-other', title: 'Another story', publishedAt: '2027-01-01T10:00:00.000Z' }),
+    ]);
+    assert.equal(restored.some((item) => item.id === ME_FOLLOWUP_ID), true);
+    assert.equal(restored.some((item) => item.id === ME_ARTICLE_ID), true);
+    assert.equal(restored.some((item) => item.id === ARTICLE_ID), true);
+
+    const collided = retainEditorialArticles([
+      wire({ id: 'rss-collision', title: ME_FOLLOWUP_SQ_TITLE, content: 'A shorter wire copy.', publishedAt: '2027-01-01T10:15:00.000Z' }),
+    ]);
+    assert.equal(collided.filter((item) => item.title === ME_FOLLOWUP_SQ_TITLE).length, 1);
+    assert.equal(collided.find((item) => item.title === ME_FOLLOWUP_SQ_TITLE)?.id, ME_FOLLOWUP_ID);
+    assert.match(String(collided.find((item) => item.id === ME_FOLLOWUP_ID)?.content_sq), /Kuvendi i Malit të Zi/);
+  });
+
+  it('exposes the English block and clickable source URLs', () => {
+    assert.equal(supplementalEnglishTitle(article), ME_FOLLOWUP_EN_TITLE);
+    assert.match(supplementalEnglishBody(article), /^On 30 December 2026/);
+    for (const source of ME_FOLLOWUP_SOURCES) {
+      const segments = urlSegments(`- Source: ${source}`);
+      assert.equal(segments.find((segment) => segment.href)?.href, source);
+    }
   });
 });
