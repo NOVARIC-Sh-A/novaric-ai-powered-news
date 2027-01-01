@@ -96,7 +96,7 @@ export const ChatBot: React.FC = () => {
         } absolute bottom-0 left-0 w-[350px] sm:w-[400px] h-[500px] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col transition-all duration-300 origin-bottom-left overflow-hidden`}
       >
         {/* Header */}
-        <div className="p-4 bg-primary-600 text-white flex justify-between items-center shadow-md">
+        <div className="shrink-0 p-4 bg-primary-600 text-white flex justify-between items-center shadow-md">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full border-2 border-white/30 overflow-hidden bg-slate-800">
               <AuthorAvatar name="Nora AI" fill className="rounded-none" />
@@ -111,8 +111,23 @@ export const ChatBot: React.FC = () => {
           </button>
         </div>
 
+        {/* EU AI Act Art. 50(1) interaction disclosure — always visible, outside the empty-state greeting */}
+        <p
+          role="note"
+          className="shrink-0 border-b border-slate-200 bg-slate-100 px-3 py-2 text-[11px] leading-snug text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+        >
+          Ju po flisni me Norën, një asistente të inteligjencës artificiale të NOVARIC<sup>®</sup>. Ajo është një mjet softuerik dhe nuk mund të marrë vendime për ju. Mund të kërkoni një person në çdo kohë duke dërguar email në{' '}
+          <a
+            href="mailto:contact@media.novaric.al"
+            className="font-medium text-primary-700 underline decoration-slate-400 underline-offset-2 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-200"
+          >
+            contact@media.novaric.al
+          </a>
+          .
+        </p>
+
         {/* Messages area */}
-        <div className="flex-grow overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-950/50">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50 dark:bg-slate-950/50">
           {messages.length === 0 && (
             <div className="text-center py-10 opacity-50 space-y-2">
               <CpuChipIcon className="w-12 h-12 mx-auto text-slate-400" />
@@ -147,7 +162,7 @@ export const ChatBot: React.FC = () => {
         </div>
 
         {/* Input Area */}
-        <form onSubmit={handleSend} className="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+        <form onSubmit={handleSend} className="shrink-0 p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2">
           <input
             type="text"
             value={input}
